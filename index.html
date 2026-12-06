@@ -606,14 +606,6 @@
       color: var(--muted);
     }
 
-    .coming-soon-box {
-      background: linear-gradient(135deg, #F0FDFA 0%, #E0F2F3 100%);
-      border: 2px dashed var(--teal);
-      border-radius: 14px;
-      padding: 22px;
-      text-align: center;
-    }
-
     pre.code-box {
       background: #132A2E;
       color: #E0F2F3;
@@ -640,7 +632,6 @@
           <span class="dot warn" id="cloudDot"></span>
           <span id="cloudStatusText">Connecting Cloud...</span>
         </div>
-        
         <button class="btn-secondary btn-sm hidden" id="logoutBtn" onclick="logout()">Sign Out</button>
       </div>
     </div>
@@ -661,7 +652,6 @@
           <input id="loginStudentPin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-primary" onclick="studentLogin()">Sign In as Student</button>
-            
           </div>
 
           <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
@@ -690,10 +680,9 @@
           <h2>Coach Admin Portal</h2>
           <p class="sub">Manage belt-ordered attendance, open or close grading sign-ups, update equipment prices/stock, and verify payments.</p>
           <label for="coachPinInput">Coach PIN</label>
-          <input id="coachPinInput" type="password" maxlength="8" inputmode="numeric" placeholder="Enter Coach PIN (default 1234)" />
+          <input id="coachPinInput" type="password" maxlength="8" inputmode="numeric" placeholder="Enter Coach PIN" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
             <button class="btn-primary" onclick="coachLogin()">Sign In as Coach</button>
-            
           </div>
 
           <div class="note-box">
@@ -923,17 +912,11 @@
         </div>
       </div>
 
-      <!-- STUDENT TAB 5: SYLLABUS & POOMSAE DOWNLOADS (COMING SOON) -->
+      <!-- STUDENT TAB 5: SYLLABUS & POOMSAE DOWNLOADS -->
       <div id="stab-syllabus" class="card hidden">
         <h2>Syllabus Guides &amp; Poomsae Videos</h2>
-        <p class="sub">Club grading syllabus PDFs and poomsae reference videos.</p>
-        <div class="coming-soon-box">
-          <span class="badge badge-info" style="margin-bottom:8px;">Coming Soon</span>
-          <h3 style="margin-bottom:6px;">Syllabus PDFs &amp; Poomsae Video Library</h3>
-          <p class="sub" style="max-width:480px;margin:0 auto;">
-            Your coach is preparing downloadable PDF grading syllabus guides and YouTube poomsae walkthrough links here. Check back soon!
-          </p>
-        </div>
+        <p class="sub">Open grading syllabus PDF guides and practice poomsae forms using the club playlist.</p>
+        <div id="stuSyllabusList" class="grid-2"></div>
       </div>
     </section>
 
@@ -1379,17 +1362,46 @@
         </div>
       </div>
 
-      <!-- COACH TAB 6: SYLLABUS & POOMSAE DOWNLOADS (COMING SOON) -->
+      <!-- COACH TAB 6: SYLLABUS & POOMSAE MANAGER -->
       <div id="tab-syllabus" class="card hidden">
         <h2>Syllabus Guides &amp; Poomsae Links</h2>
-        <p class="sub">Upload PDF syllabus documents and attach YouTube poomsae links for students.</p>
-        <div class="coming-soon-box">
-          <span class="badge badge-info" style="margin-bottom:8px;">Coming Soon</span>
-          <h3 style="margin-bottom:6px;">Coach Syllabus Uploader &amp; YouTube Links</h3>
-          <p class="sub" style="max-width:480px;margin:0 auto;">
-            This section is ready for your PDF syllabus uploads and YouTube poomsae video links whenever we set up that module next.
-          </p>
+        <p class="sub">Add or remove PDF syllabus guides and YouTube poomsae links for students. Changes sync live to Firestore.</p>
+
+        <div class="card alt" style="padding:14px;margin-bottom:16px;">
+          <h3>Add Syllabus / Video Resource</h3>
+          <div class="grid-3">
+            <div>
+              <label for="sylBelt">Belt / Section *</label>
+              <select id="sylBelt">
+                <option value="White">White</option>
+                <option value="Yellow" selected>Yellow</option>
+                <option value="Green">Green</option>
+                <option value="Blue">Blue</option>
+                <option value="Red">Red</option>
+                <option value="Dan / Black">Dan / Black</option>
+                <option value="All Belts">All Belts</option>
+              </select>
+            </div>
+            <div>
+              <label for="sylType">Resource Type</label>
+              <select id="sylType">
+                <option value="PDF Guide">PDF Guide</option>
+                <option value="YouTube Playlist / Video">YouTube Playlist / Video</option>
+              </select>
+            </div>
+            <div>
+              <label for="sylTitle">Title *</label>
+              <input id="sylTitle" placeholder="e.g. Blue Belt Syllabus PDF" />
+            </div>
+          </div>
+          <label for="sylUrl">Link URL (Google Drive PDF or YouTube) *</label>
+          <input id="sylUrl" type="url" placeholder="https://..." />
+          <label for="sylNotes">Short Notes for Students (optional)</label>
+          <input id="sylNotes" placeholder="e.g. Taegeuk 1 & 2 footwork and blocks" />
+          <button class="btn-primary" onclick="addSyllabusItem()">Add Resource</button>
         </div>
+
+        <div id="coachSyllabusList"></div>
       </div>
 
       <!-- COACH TAB 7: CLOUD & SETTINGS -->
@@ -1695,7 +1707,33 @@ service cloud.firestore {
             note: "Monthly room hire"
           }
         ],
-        attendanceQueries: []
+        attendanceQueries: [],
+        syllabusItems: [
+          {
+            id: "SYL-1",
+            belt: "All Belts",
+            type: "YouTube Playlist / Video",
+            title: "Club Poomsae Playlist",
+            url: "https://www.youtube.com/playlist?list=PLSFr5pEwo7gRNGXHlU-ZVxzha5A0c_M3i",
+            notes: "Full poomsae reference playlist for home practice."
+          },
+          {
+            id: "SYL-2",
+            belt: "Yellow",
+            type: "PDF Guide",
+            title: "Yellow Belt Grading Syllabus PDF",
+            url: "https://drive.google.com/file/d/1ukory5i-zZWQTJ8ui-p7BwZoTB2TgiYo/view?usp=drive_link",
+            notes: "Yellow belt syllabus guide."
+          },
+          {
+            id: "SYL-3",
+            belt: "Green",
+            type: "PDF Guide",
+            title: "Green Belt Grading Syllabus PDF",
+            url: "https://drive.google.com/file/d/1ix7XI8euk323nB-JQUfQG1fFak4lJuQh/view?usp=drive_link",
+            notes: "Green belt syllabus guide."
+          }
+        ]
       };
     }
 
@@ -1720,7 +1758,10 @@ service cloud.firestore {
         students: Array.isArray(obj.students) ? obj.students : base.students,
         payments: Array.isArray(obj.payments) ? obj.payments : base.payments,
         expenses: Array.isArray(obj.expenses) ? obj.expenses : [],
-        attendanceQueries: Array.isArray(obj.attendanceQueries) ? obj.attendanceQueries : []
+        attendanceQueries: Array.isArray(obj.attendanceQueries) ? obj.attendanceQueries : [],
+        syllabusItems: Array.isArray(obj.syllabusItems) && obj.syllabusItems.length
+          ? obj.syllabusItems
+          : base.syllabusItems
       };
     }
 
@@ -1940,8 +1981,6 @@ service cloud.firestore {
         });
       }
     }
-
-
 
     function isValidEmail(val) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
@@ -2655,6 +2694,82 @@ service cloud.firestore {
       saveState();
     }
 
+    function addSyllabusItem() {
+      const belt = document.getElementById("sylBelt").value;
+      const type = document.getElementById("sylType").value;
+      const title = document.getElementById("sylTitle").value.trim();
+      const url = document.getElementById("sylUrl").value.trim();
+      const notes = document.getElementById("sylNotes").value.trim();
+
+      if (!title || !/^https?:\/\//i.test(url)) {
+        showCenterModal({
+          badge: "Check Link",
+          title: "Enter Title and Valid URL",
+          message: "Provide a resource title and a link starting with https://",
+          tone: "low"
+        });
+        return;
+      }
+
+      state.syllabusItems.unshift({
+        id: "SYL-" + Date.now().toString().slice(-5),
+        belt,
+        type,
+        title,
+        url,
+        notes
+      });
+
+      document.getElementById("sylTitle").value = "";
+      document.getElementById("sylUrl").value = "";
+      document.getElementById("sylNotes").value = "";
+      saveState();
+    }
+
+    function deleteSyllabusItem(itemId) {
+      state.syllabusItems = (state.syllabusItems || []).filter(item => item.id !== itemId);
+      saveState();
+    }
+
+    function renderSyllabusViews() {
+      const items = state.syllabusItems || [];
+      const stuListEl = document.getElementById("stuSyllabusList");
+      const coachListEl = document.getElementById("coachSyllabusList");
+
+      if (stuListEl) {
+        stuListEl.innerHTML = items.length
+          ? items.map(item => {
+              const isPdf = String(item.type || "").toLowerCase().includes("pdf");
+              return `<div class="equip-card">
+                <div>
+                  <span class="badge ${isPdf ? "badge-info" : "badge-verified"}">${esc(item.belt)} • ${esc(item.type)}</span>
+                  <h3 style="margin-top:8px;">${esc(item.title)}</h3>
+                  <p class="sub" style="margin-bottom:8px;">${esc(item.notes || "")}</p>
+                </div>
+                <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;">
+                  ${isPdf ? "Open Syllabus PDF" : "Open YouTube Playlist"}
+                </a>
+              </div>`;
+            }).join("")
+          : `<p class="sub">No syllabus guides or videos posted yet.</p>`;
+      }
+
+      if (coachListEl) {
+        coachListEl.innerHTML = items.length
+          ? `<div class="table-wrap"><table>
+              <thead><tr><th>Belt</th><th>Type</th><th>Title</th><th>Link</th><th>Action</th></tr></thead>
+              <tbody>${items.map(item => `<tr>
+                <td><span class="badge badge-info">${esc(item.belt)}</span></td>
+                <td>${esc(item.type)}</td>
+                <td><strong>${esc(item.title)}</strong>${item.notes ? `<div style="font-size:12px;color:var(--muted);">${esc(item.notes)}</div>` : ""}</td>
+                <td><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open Link</a></td>
+                <td><button class="btn-danger btn-sm" onclick="deleteSyllabusItem('${esc(item.id)}')">Remove</button></td>
+              </tr>`).join("")}</tbody>
+            </table></div>`
+          : `<p class="sub">No syllabus items saved yet.</p>`;
+      }
+    }
+
     function exportFinanceCSV() {
       const lines = [["Type", "ID", "Date", "CategoryOrStudent", "PayeeOrMethod", "AmountGBP", "StatusOrNote"].join(",")];
       (state.payments || []).forEach(p => {
@@ -2700,13 +2815,11 @@ service cloud.firestore {
       const stuEl = document.getElementById("studentView");
       const coachEl = document.getElementById("coachView");
       const logoutBtn = document.getElementById("logoutBtn");
-     
 
       authEl.classList.toggle("hidden", session.role !== null);
       stuEl.classList.toggle("hidden", session.role !== "student");
       coachEl.classList.toggle("hidden", session.role !== "coach");
       logoutBtn.classList.toggle("hidden", session.role === null);
-      
 
       if (session.role === "student") renderStudent();
       if (session.role === "coach") renderCoach();
@@ -2841,6 +2954,8 @@ service cloud.firestore {
             <td><span class="badge ${q.status === "resolved" ? "badge-verified" : "badge-pending"}">${esc(q.status)}</span></td>
           </tr>`).join("")
         : `<tr><td colspan="4" style="color:var(--muted);">No lesson queries submitted yet.</td></tr>`;
+
+      renderSyllabusViews();
     }
 
     function renderCoach() {
@@ -3233,6 +3348,8 @@ service cloud.firestore {
 
       document.getElementById("setSinglePrice").value = state.settings.singlePrice;
       document.getElementById("setPack4Price").value = state.settings.pack4Price;
+
+      renderSyllabusViews();
     }
 
     function checkStripeReturnBanner() {
