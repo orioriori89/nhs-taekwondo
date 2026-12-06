@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NHS Taekwondo Club Manager</title>
+  <style>
+    :root {
+      --teal: #007A87;
+      --teal-dark: #005C66;
+      --teal-soft: #E0F2F3;
+      --bg-start: #D9EFEF;
+      --bg-end: #EAF6F6;
+      --card: #FBF8F3;
+      --card-alt: #F3F8F8;
+      --text: #163034;
+      --muted: #526B70;
+      --border: #CBE2E4;
+      --gold: #D9822B;
+      --green: #1E8E63;
+      --red: #C83E4D;
+      --shadow: 0 10px 28px rgba(0, 92, 102, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #CBE8EA 0%, transparent 45%),
+                  linear-gradient(160deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      color: #FFFFFF;
+      padding: 16px 18px;
+      box-shadow: 0 4px 16px rgba(0, 92, 102, 0.18);
+    }
+
+    .header-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .dot.warn { background: #FBBF24; }
+
+    main {
+      max-width: 1060px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card.alt { background: var(--card-alt); }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--teal-dark);
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      color: var(--teal-dark);
+    }
+
+    p.sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.4;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(0, 122, 135, 0.25);
+      border-color: var(--teal);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      min-height: 42px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: transform 0.05s ease, background 0.15s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--teal); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--teal-dark); }
+    .btn-secondary { background: var(--teal-soft); color: var(--teal-dark); }
+    .btn-secondary:hover { background: #CBE8EA; }
+    .btn-success { background: var(--green); color: #FFFFFF; }
+    .btn-danger { background: var(--red); color: #FFFFFF; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+    .btn-sm {
+      padding: 6px 11px;
+      min-height: 34px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Responsive Wrapping Tabs (Zero Horizontal Scroll on Mobile & Desktop) */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--teal-dark);
+      border: 1px solid var(--border);
+      text-align: center;
+      padding: 9px 10px;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .tab-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    @media (max-width: 520px) {
+      .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--teal-dark);
+    }
+
+    .stat-val.owed { color: var(--red); }
+    .stat-val.good { color: var(--green); }
+
+    .belt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #FFFFFF;
+    }
+
+    .belt-swatch {
+      width: 13px;
+      height: 9px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      flex-shrink: 0;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      min-height: auto;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-align: left;
+    }
+
+    .link-btn:hover { color: var(--teal); }
+
+    /* Mobile-First Belt-Sorted Attendance Rows */
+    .att-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .att-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .att-row.is-present {
+      border-color: #86EFAC;
+      background: #F0FDF4;
+    }
+
+    .att-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .att-name {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .att-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .att-action-btn {
+      flex-shrink: 0;
+      min-width: 112px;
+      min-height: 44px;
+      font-size: 13px;
+    }
+
+    /* Prior Class Matrix & Analytics */
+    .matrix-cell {
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 6px;
+      min-width: 58px;
+    }
+
+    .matrix-yes {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .matrix-no {
+      background: #F8FAFC;
+      color: #CBD5E1;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      height: 155px;
+      padding: 14px 10px 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    .chart-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 44px;
+      flex: 1;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .chart-bar {
+      width: 100%;
+      max-width: 34px;
+      background: linear-gradient(180deg, var(--teal), var(--teal-dark));
+      border-radius: 7px 7px 0 0;
+      min-height: 6px;
+      transition: height 0.2s ease;
+    }
+
+    .chart-val {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .chart-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      white-space: nowrap;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-pending { background: #FEF3C7; color: #92400E; }
+    .badge-verified { background: #D1FAE5; color: #065F46; }
+    .badge-med { background: #FEE2E2; color: #991B1B; }
+    .badge-info { background: #E0F2FE; color: #075985; }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      cursor: pointer;
+    }
+
+    .radio-card input[type="radio"] {
+      width: auto;
+      margin: 3px 0 0;
+      flex-shrink: 0;
+    }
+
+    .equip-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    .student-owed-low {
+      background: radial-gradient(circle at top right, #FDE68A 0%, transparent 45%),
+                  linear-gradient(160deg, #FEF3C7 0%, #FFFBEB 100%) !important;
+    }
+
+    .student-owed-high {
+      background: radial-gradient(circle at top right, #FECACA 0%, transparent 45%),
+                  linear-gradient(160deg, #FEE2E2 0%, #FFF5F5 100%) !important;
+    }
+
+    .owed-alert-banner {
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-top: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .owed-alert-banner.low { background: #FDE68A; color: #78350F; }
+    .owed-alert-banner.high { background: #FECACA; color: #7F1D1D; }
+
+    /* Centred Modal Pop-Up */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1500;
+    }
+
+    .modal-card {
+      max-width: 430px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+      border: 2px solid var(--border);
+      text-align: center;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-card.wide {
+      max-width: 680px;
+      text-align: left;
+    }
+
+    .modal-card.low { border-color: #F59E0B; }
+    .modal-card.high { border-color: #EF4444; }
+    .modal-card.success { border-color: var(--green); }
+
+    .modal-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .signup-welcome-box {
+      background: linear-gradient(135deg, #005C66 0%, #007A87 100%);
+      border: 2px solid #FACC15;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(0, 92, 102, 0.25);
+    }
+
+    .signup-welcome-box h3 { color: #FEF08A; font-size: 17px; margin: 0 0 6px; }
+    .signup-welcome-box p { color: #F0FDFA; font-size: 13.5px; margin: 0; }
+
+    .signup-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 4px;
+    }
+
+    .cred-chip {
+      background: #FFFFFF;
+      color: var(--text);
+      border: 2px solid #FACC15;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+
+    .cred-chip code {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .note-box {
+      background: #FFFFFF;
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .coming-soon-box {
+      background: linear-gradient(135deg, #F0FDFA 0%, #E0F2F3 100%);
+      border: 2px dashed var(--teal);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    pre.code-box {
+      background: #132A2E;
+      color: #E0F2F3;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-badge">TKD</div>
+        <div>
+          <h1>NHS Taekwondo Club Manager</h1>
+          <p>Attendance, Credits, Gradings &amp; Equipment Portal</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-pill" id="cloudStatusPill">
+          <span class="dot warn" id="cloudDot"></span>
+          <span id="cloudStatusText">Connecting Cloud...</span>
+        </div>
+        <button class="btn-ghost btn-sm" id="quickPreviewBtn" onclick="quickPreviewToggle()">Preview Coach</button>
+        <button class="btn-secondary btn-sm hidden" id="logoutBtn" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         AUTH / SIGN IN VIEW
+         ====================================================================== -->
+    <section id="authView">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Student Portal Login</h2>
+          <p class="sub">Sign in with your assigned Student ID (or Email) and 4-digit PIN to view your credits, gradings, equipment, and attendance.</p>
+          <label for="loginStudentId">Student ID or Email Address</label>
+          <input id="loginStudentId" placeholder="e.g. TKD01 or maya.patel@example.org" autocomplete="username" />
+          <label for="loginStudentPin">4-Digit PIN</label>
+          <input id="loginStudentPin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="studentLogin()">Sign In as Student</button>
+            <button class="btn-secondary" onclick="quickDemoStudent()">Demo Student (TKD01)</button>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+          <h3>New Student Self-Registration</h3>
+          <p class="sub">Create your PIN-protected club profile.</p>
+          <div class="grid-2" style="gap:10px;">
+            <div>
+              <label for="regName">Full Name *</label>
+              <input id="regName" placeholder="e.g. Alex Taylor" />
+            </div>
+            <div>
+              <label for="regPin">Choose 4-Digit PIN *</label>
+              <input id="regPin" type="password" maxlength="4" inputmode="numeric" placeholder="4 digits" />
+            </div>
+          </div>
+          <label for="regEmail">Email Address *</label>
+          <input id="regEmail" type="email" placeholder="e.g. alex.taylor@nhs.net" />
+          <label for="regEmergency">Emergency Contact (Name &amp; Phone)</label>
+          <input id="regEmergency" placeholder="e.g. Sam Taylor - 07700 900123" />
+          <label for="regMedical">Medical Conditions / Notes (optional)</label>
+          <input id="regMedical" placeholder="e.g. Asthma inhaler in bag / None" />
+          <button class="btn-secondary" onclick="registerStudent()">Create Student Account</button>
+        </div>
+
+        <div class="card alt">
+          <h2>Coach Admin Portal</h2>
+          <p class="sub">Manage belt-ordered attendance, open or close grading sign-ups, update equipment prices/stock, and verify payments.</p>
+          <label for="coachPinInput">Coach PIN</label>
+          <input id="coachPinInput" type="password" maxlength="8" inputmode="numeric" placeholder="Enter Coach PIN (default 1234)" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button class="btn-primary" onclick="coachLogin()">Sign In as Coach</button>
+            <button class="btn-secondary" onclick="quickDemoCoach()">Quick Demo Coach</button>
+          </div>
+
+          <div class="note-box">
+            <strong>Privacy &amp; Login Help:</strong><br />
+            Students only see their own data once signed in.<br />
+            If you forget your PIN or login details, please contact your coach directly at class or via the club group chat.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STUDENT PORTAL VIEW
+         ====================================================================== -->
+    <section id="studentView" class="hidden">
+      <div id="signupWelcomeBox" class="signup-welcome-box hidden" role="region" aria-label="New account login details">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h3>Your Account Is Ready — Save Your Login Details</h3>
+            <p>Sign back in anytime with your <strong>Student ID</strong> or <strong>Email</strong> and your <strong>4-Digit PIN</strong>.</p>
+          </div>
+          <button class="btn-secondary btn-sm" onclick="dismissSignupWelcome()">Dismiss</button>
+        </div>
+        <div class="signup-credentials">
+          <div class="cred-chip"><strong>Student ID:</strong> <code id="newAccountIdText"></code></div>
+          <div class="cred-chip"><strong>Email:</strong> <code id="newAccountEmailText"></code></div>
+          <div class="cred-chip"><strong>PIN:</strong> <code id="newAccountPinText"></code></div>
+        </div>
+      </div>
+
+      <!-- Student Summary Banner -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 id="stuWelcome">Welcome</h2>
+            <p class="sub" id="stuMeta" style="margin-bottom:6px;"></p>
+            <div id="stuBeltBadge"></div>
+          </div>
+        </div>
+
+        <div id="stuOwedBanner" class="owed-alert-banner hidden"></div>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="stat-box">
+            <div class="stat-label">Class Credits</div>
+            <div class="stat-val good" id="stuCredits">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Balance Owed</div>
+            <div class="stat-val owed" id="stuOwed">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Classes Attended</div>
+            <div class="stat-val" id="stuAttendedCount">0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Section Tabs (Responsive Wrapping Grid) -->
+      <div class="tabs" id="studentTabs">
+        <button class="tab-btn active" data-stab="lessons" onclick="switchStudentTab('lessons', this)">Lessons (£11 / £38)</button>
+        <button class="tab-btn" id="stuGradingTabBtn" data-stab="gradings" onclick="switchStudentTab('gradings', this)">Gradings (£14)</button>
+        <button class="tab-btn" data-stab="equipment" onclick="switchStudentTab('equipment', this)">Equipment</button>
+        <button class="tab-btn" data-stab="queries" onclick="switchStudentTab('queries', this)">Queries &amp; Info</button>
+        <button class="tab-btn" data-stab="syllabus" onclick="switchStudentTab('syllabus', this)">Syllabus</button>
+      </div>
+
+      <!-- STUDENT TAB 1: LESSON CREDITS (£11 Single / £38 4-Class Pack) -->
+      <div id="stab-lessons" class="card">
+        <h2>Buy Lesson Credits</h2>
+        <p class="sub">Purchase single classes or a discounted 4-class pack. Lesson credits apply only to regular training sessions.</p>
+
+        <div class="grid-2">
+          <div class="equip-card">
+            <div>
+              <span class="badge badge-verified">1 Class Credit</span>
+              <h3 style="margin-top:8px;">Single Lesson — £11</h3>
+              <p class="sub" style="margin-bottom:0;">Pay-as-you-go single session credit.</p>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="buyLessonPackage('single')">Pay £11 via Stripe</button>
+          </div>
+
+          <div class="equip-card">
+            <div>
+              <span class="badge badge-info">Save £6 • 4 Credits</span>
+              <h3 style="margin-top:8px;">4-Class Pack — £38</h3>
+              <p class="sub" style="margin-bottom:0;">4 session credits (£9.50 per class).</p>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="buyLessonPackage('pack4')">Pay £38 via Stripe</button>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+        <h3>My Lesson Payment History</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Credits</th><th>Status</th></tr></thead>
+            <tbody id="stuPaymentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- STUDENT TAB 2: GRADINGS (£14 Toggleable Sign-Up Form + Photo Consent) -->
+      <div id="stab-gradings" class="card hidden">
+        <div id="stuGradingClosedNotice">
+          <h2>Belt Grading Registration</h2>
+          <p class="sub">Grading registration and the £14 grading payment are currently closed. Your coach will open this form when the next grading window is announced.</p>
+        </div>
+
+        <div id="stuGradingOpenForm" class="hidden">
+          <span class="badge badge-verified" style="margin-bottom:8px;">Grading Open</span>
+          <h2 id="stuGradingHeading">Club Belt Grading — £14</h2>
+          <p class="sub" id="stuGradingDesc">Complete your grading sign-up details below, choose your photo consent preference, and pay the £14 grading fee.</p>
+
+          <div class="grid-2">
+            <div>
+              <label for="gradCurrentBelt">Current Belt *</label>
+              <select id="gradCurrentBelt"></select>
+            </div>
+            <div>
+              <label for="gradTargetBelt">Belt You Are Registering For *</label>
+              <select id="gradTargetBelt"></select>
+            </div>
+          </div>
+
+          <label for="gradRequests">Requests or Accommodations (optional)</label>
+          <textarea id="gradRequests" rows="3" placeholder="Flag any injuries, physical adaptations, accessibility needs, or timing requests..."></textarea>
+
+          <label>Photo &amp; Video Consent *</label>
+          <label class="radio-card" for="consentGiven">
+            <input type="radio" name="gradingPhotoConsent" id="consentGiven" value="Consent given" />
+            <span><strong>Consent given</strong> — I consent to photos/videos being taken and shared for club records and social media.</span>
+          </label>
+          <label class="radio-card" for="consentNone">
+            <input type="radio" name="gradingPhotoConsent" id="consentNone" value="No consent" />
+            <span><strong>No consent</strong> — Please do not take or share photos/videos of me.</span>
+          </label>
+          <label class="radio-card" for="consentAsk">
+            <input type="radio" name="gradingPhotoConsent" id="consentAsk" value="Consent to share, ask permission first" checked />
+            <span><strong>Consent to share, but need to ask permission first</strong> — Please check with me before taking or sharing photos.</span>
+          </label>
+
+          <button class="btn-primary" id="stuGradingPayBtn" style="width:100%;margin-top:6px;" onclick="submitGradingRegistration()">
+            Submit Grading Sign-Up &amp; Pay £14
+          </button>
+        </div>
+
+        <div style="margin-top:18px;">
+          <h3>My Grading Registrations</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Grading</th><th>Current &rarr; Target</th><th>Photo Consent</th><th>Fee</th><th>Status</th></tr></thead>
+              <tbody id="stuGradingHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT TAB 3: EQUIPMENT & GEAR (Separate Checkout & Size Selector) -->
+      <div id="stab-equipment" class="card hidden">
+        <h2>Club Equipment &amp; Protective Gear</h2>
+        <p class="sub">Separate from class credits and gradings. Choose your item and size below to order.</p>
+        <div class="grid-2" id="stuEquipmentGrid"></div>
+
+        <div style="margin-top:18px;">
+          <h3>My Equipment Orders</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Item</th><th>Size</th><th>Price</th><th>Status</th></tr></thead>
+              <tbody id="stuEquipmentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT TAB 4: QUERIES, ATTENDANCE LOG & WELFARE -->
+      <div id="stab-queries" class="card hidden">
+        <h2>Query a Lesson or Attendance</h2>
+        <p class="sub">Need to ask about a lesson, missed session, or credit balance? Send a message straight to your coach.</p>
+        <div class="grid-2">
+          <div>
+            <label for="attQueryDate">Session Date *</label>
+            <input id="attQueryDate" type="date" />
+          </div>
+          <div>
+            <label for="attQueryType">Query Type</label>
+            <select id="attQueryType">
+              <option value="Lesson question">Lesson question</option>
+              <option value="Add missing class">Add missing class (I attended)</option>
+              <option value="Remove incorrect class">Remove incorrect class (I was away)</option>
+              <option value="Credit / balance check">Credit or balance check</option>
+            </select>
+          </div>
+        </div>
+        <label for="attQueryNote">Message for Coach *</label>
+        <textarea id="attQueryNote" rows="2" placeholder="Write your question or lesson details..."></textarea>
+        <button class="btn-primary" onclick="submitAttendanceQuery()">Send Lesson Query</button>
+
+        <div style="margin-top:18px;">
+          <h3>My Lesson Queries</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Type</th><th>Message</th><th>Status</th></tr></thead>
+              <tbody id="stuAttQueriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+        <div class="grid-2">
+          <div>
+            <h3>My Attendance Log</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>#</th><th>Class Date</th></tr></thead>
+                <tbody id="stuAttendanceBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>My Welfare &amp; Emergency Details</h3>
+            <label for="stuEditEmergency">Emergency Contact</label>
+            <input id="stuEditEmergency" placeholder="Name &amp; phone number" />
+            <label for="stuEditMedical">Medical Notes</label>
+            <textarea id="stuEditMedical" rows="3" placeholder="Allergies, asthma, injuries, or None"></textarea>
+            <button class="btn-secondary" onclick="saveStudentWelfare()">Update Welfare Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDENT TAB 5: SYLLABUS & POOMSAE DOWNLOADS (COMING SOON) -->
+      <div id="stab-syllabus" class="card hidden">
+        <h2>Syllabus Guides &amp; Poomsae Videos</h2>
+        <p class="sub">Club grading syllabus PDFs and poomsae reference videos.</p>
+        <div class="coming-soon-box">
+          <span class="badge badge-info" style="margin-bottom:8px;">Coming Soon</span>
+          <h3 style="margin-bottom:6px;">Syllabus PDFs &amp; Poomsae Video Library</h3>
+          <p class="sub" style="max-width:480px;margin:0 auto;">
+            Your coach is preparing downloadable PDF grading syllabus guides and YouTube poomsae walkthrough links here. Check back soon!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         COACH PORTAL VIEW
+         ====================================================================== -->
+    <section id="coachView" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-ctab="overview" onclick="switchCoachTab('overview', this)">Overview</button>
+        <button class="tab-btn" data-ctab="attendance" onclick="switchCoachTab('attendance', this)">Attendance</button>
+        <button class="tab-btn" data-ctab="roster" onclick="switchCoachTab('roster', this)">Roster</button>
+        <button class="tab-btn" data-ctab="gradings-gear" onclick="switchCoachTab('gradings-gear', this)">Gradings &amp; Gear</button>
+        <button class="tab-btn" data-ctab="payments" onclick="switchCoachTab('payments', this)">Payments</button>
+        <button class="tab-btn" data-ctab="expenses" onclick="switchCoachTab('expenses', this)">Expenses</button>
+        <button class="tab-btn" data-ctab="syllabus" onclick="switchCoachTab('syllabus', this)">Syllabus</button>
+        <button class="tab-btn" data-ctab="settings" onclick="switchCoachTab('settings', this)">Settings</button>
+      </div>
+
+      <!-- COACH TAB 0: COACH OVERVIEW LANDING PAGE -->
+      <div id="tab-overview" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Coach Action Overview</h2>
+            <p class="sub" style="margin:0;">Tap any student name anywhere in the app to open their full profile. Here is what needs your attention.</p>
+          </div>
+          <button class="btn-primary btn-sm" onclick="switchCoachTab('attendance')">Open Today's Roll Call</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="stat-box">
+            <div class="stat-label">Equipment Orders</div>
+            <div class="stat-val" id="ovEquipCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Grading Sign-Ups</div>
+            <div class="stat-val good" id="ovGradingCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Open Queries</div>
+            <div class="stat-val owed" id="ovQueryCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Recent Registrations</div>
+            <div class="stat-val" id="ovNewStuCount">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">New Equipment Orders</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('gradings-gear')">Manage Gear</button>
+            </div>
+            <div id="ovEquipList"></div>
+          </div>
+
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Grading Sign-Ups</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('gradings-gear')">Manage Gradings</button>
+            </div>
+            <div id="ovGradingList"></div>
+          </div>
+
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Student Queries</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('attendance')">Go to Attendance</button>
+            </div>
+            <div id="ovQueriesList"></div>
+          </div>
+
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Recent Student Registrations</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('roster')">Full Roster</button>
+            </div>
+            <div id="ovNewStudentsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH TAB 1: ATTENDANCE (REGISTER VIEW + PRIOR CLASS MATRIX & 2-MONTH ANALYTICS) -->
+      <div id="tab-attendance" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2>Attendance &amp; Class History</h2>
+            <p class="sub" style="margin:0;">Switch between live mobile roll call and the prior class attendance matrix &amp; 2-month analytics.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary btn-sm" id="attSubRegisterBtn" onclick="switchAttendanceSubView('register')">Register View</button>
+            <button class="btn-secondary btn-sm" id="attSubHistoryBtn" onclick="switchAttendanceSubView('history')">Prior Class &amp; Analytics</button>
+          </div>
+        </div>
+
+        <!-- SUBVIEW A: REGISTER VIEW -->
+        <div id="attSubRegister">
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <label for="attDate">Session Date</label>
+              <input id="attDate" type="date" style="margin:0;" onchange="renderCoach()" />
+            </div>
+            <div style="flex:1;min-width:170px;">
+              <label for="attSearch">Filter Student</label>
+              <input id="attSearch" placeholder="Search name or belt..." style="margin:0;" oninput="renderCoach()" />
+            </div>
+          </div>
+
+          <div class="att-list" id="coachAttendanceList"></div>
+        </div>
+
+        <!-- SUBVIEW B: PRIOR CLASS MATRIX & 2-MONTH ANALYTICS -->
+        <div id="attSubHistory" class="hidden">
+          <div class="card alt" style="padding:14px;margin-bottom:16px;">
+            <h3>2-Month Attendance Analytics (2 Classes / Week)</h3>
+            <p class="sub" style="margin-bottom:10px;">Session turnout across recorded classes in the rolling 2-month window (17 expected sessions).</p>
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div class="stat-box">
+                <div class="stat-label">Avg Turnout / Class</div>
+                <div class="stat-val" id="analyticsAvgTurnout">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Club 2-Month Avg Rate</div>
+                <div class="stat-val good" id="analyticsClubRate">0%</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Sessions Logged (2 Mo)</div>
+                <div class="stat-val" id="analyticsSessionCount">0</div>
+              </div>
+            </div>
+            <div class="chart-bars" id="attendanceChartBars"></div>
+          </div>
+
+          <h3>Prior Class Attendance Matrix (Dates &times; Students)</h3>
+          <p class="sub">Ordered by belt rank (highest at top). Green ticks show attended dates.</p>
+          <div class="table-wrap">
+            <table>
+              <thead id="priorMatrixHead"></thead>
+              <tbody id="priorMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px;margin-top:18px;margin-bottom:0;">
+          <h3>Student Lesson &amp; Attendance Queries</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Date</th><th>Type</th><th>Message</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="coachAttQueriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH TAB 2: ROSTER, BELTS, STARTED DATE & 2-MONTH ROLLING ATTENDANCE -->
+      <div id="tab-roster" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Roster, Belts &amp; Rolling 2-Month Attendance</h2>
+            <p class="sub" style="margin:0;">Rolling 2-month attendance assumes 2 classes/week (17 sessions over 60 days). Click any name for their full profile.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="rosterSearch" placeholder="Search name, belt, medical..." style="width:200px;margin:0;" oninput="renderCoach()" />
+            <select id="rosterBeltFilter" style="width:auto;margin:0;" onchange="renderCoach()">
+              <option value="all">All Belts</option>
+            </select>
+            <button class="btn-secondary btn-sm" onclick="exportCSV()">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px;margin-bottom:16px;">
+          <h3>Add New Student</h3>
+          <div class="grid-3">
+            <div><label>Full Name *</label><input id="newStuName" placeholder="e.g. Jordan Lee" /></div>
+            <div><label>Email Address *</label><input id="newStuEmail" type="email" placeholder="e.g. jordan.lee@nhs.net" /></div>
+            <div><label>4-Digit PIN *</label><input id="newStuPin" maxlength="4" placeholder="e.g. 4321" /></div>
+          </div>
+          <div class="grid-4">
+            <div><label>Starting Belt</label><select id="newStuBelt"></select></div>
+            <div><label>Started Training</label><input id="newStuStartDate" type="date" /></div>
+            <div><label>Emergency Contact</label><input id="newStuEmergency" placeholder="Name &amp; Phone" /></div>
+            <div><label>Medical Notes</label><input id="newStuMedical" placeholder="Allergies, asthma, or None" /></div>
+          </div>
+          <button class="btn-primary" onclick="coachAddStudent()">Add Student to Roster</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student &amp; Started Date</th>
+                <th>Belt Rank</th>
+                <th>2-Mo Rolling Attendance</th>
+                <th>Credits / Owed</th>
+                <th>Emergency &amp; Medical</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="coachRosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COACH TAB 3: GRADINGS (PER-EVENT) & EQUIPMENT STOCK/PRICES -->
+      <div id="tab-gradings-gear" class="card hidden">
+        <div class="card alt" style="padding:16px;">
+          <h2>Grading Sessions (Create &amp; Toggle Events)</h2>
+          <p class="sub">Set up each grading as its own event. Only the active/open grading event appears to students for sign-up and £14 payment.</p>
+
+          <div class="grid-3">
+            <div>
+              <label for="newGradingTitle">New Grading Title *</label>
+              <input id="newGradingTitle" placeholder="e.g. Spring 2027 Coloured Belt Grading" />
+            </div>
+            <div>
+              <label for="newGradingDate">Grading Date *</label>
+              <input id="newGradingDate" type="date" />
+            </div>
+            <div>
+              <label for="newGradingPrice">Grading Fee (£)</label>
+              <input id="newGradingPrice" type="number" step="0.50" value="14" />
+            </div>
+          </div>
+          <label for="newGradingNotes">Grading Notes / Venue Info (optional)</label>
+          <input id="newGradingNotes" placeholder="e.g. Arrive 15 mins early in full white dobok" />
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;">
+            <input id="newGradingOpenNow" type="checkbox" checked style="width:auto;margin:0;" />
+            <span>Open this grading immediately (closes any previously open grading)</span>
+          </label>
+          <button class="btn-primary" onclick="createGradingEvent()">Create Grading Event</button>
+
+          <div style="margin-top:16px;" id="coachGradingEventsList"></div>
+        </div>
+
+        <div class="card alt" style="padding:16px;margin-bottom:0;">
+          <h2>Equipment Prices &amp; Stock by Size</h2>
+          <p class="sub">Update prices and stock counts for Doboks (150–190), Body Protectors (2–4), and Protective Gear/Paddles (Small/Medium/Large).</p>
+          <div id="coachEquipmentEditor"></div>
+          <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="saveCoachEquipmentCatalog()">Save Equipment Stock &amp; Prices</button>
+
+          <h3 style="margin-top:18px;">Recent Student Equipment Orders</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Student</th><th>Item</th><th>Size</th><th>Paid</th><th>Status</th></tr></thead>
+              <tbody id="coachEquipmentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH TAB 4: PAYMENTS & FUNDS -->
+      <div id="tab-payments" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Payments, Funds &amp; Verification</h2>
+            <p class="sub" style="margin:0;">Track verified income paid in, pending payments, expenses paid out, and net club funds.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="financePeriod" style="width:auto;margin:0;" onchange="syncFinancePeriod(this.value)">
+              <option value="current">Current Month</option>
+              <option value="all">All Time</option>
+            </select>
+            <select id="payFilter" style="width:auto;margin:0;" onchange="renderCoach()">
+              <option value="all">All Payments</option>
+              <option value="pending">Pending Verification</option>
+              <option value="verified">Verified Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">Verified Funds Paid In</div>
+            <div class="stat-val good" id="coachFundsIn">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="coachFundsPendingNote">Pending: £0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Money Owed to You (Unpaid Classes)</div>
+            <div class="stat-val owed" id="coachOwedToMe">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="coachOwedCountNote">0 students with balance owed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Expenses Paid Out</div>
+            <div class="stat-val owed" id="coachExpensesOut">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="coachExpenseCountNote">0 entries</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Net Club Balance</div>
+            <div class="stat-val" id="coachNetBalance">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Verified income minus expenses</div>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Money Owed to You by Students</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Belt</th><th>Credits</th><th>Owed Balance</th><th>Pending Payments</th></tr></thead>
+              <tbody id="owedToMeBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Log Verified Payment Directly</h3>
+          <div class="grid-3">
+            <div>
+              <label for="coachPayStudent">Student</label>
+              <select id="coachPayStudent"></select>
+            </div>
+            <div>
+              <label for="coachPayPreset">Package</label>
+              <select id="coachPayPreset" onchange="coachPresetChanged()">
+                <option value="single">Single Class (£11 / 1 credit)</option>
+                <option value="pack4">4-Class Pack (£38 / 4 credits)</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div>
+              <label for="coachPayDate">Date</label>
+              <input id="coachPayDate" type="date" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label for="coachPayAmount">Amount (£)</label>
+              <input id="coachPayAmount" type="number" value="11" />
+            </div>
+            <div>
+              <label for="coachPayCredits">Credits to Add</label>
+              <input id="coachPayCredits" type="number" value="1" />
+            </div>
+            <div>
+              <label for="coachPayMethod">Method</label>
+              <select id="coachPayMethod">
+                <option value="Stripe">Stripe</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="coachLogPayment()">Add Verified Payment</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Category</th><th>Amount</th><th>Credits</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="coachPaymentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COACH TAB 5: EXPENSES & RENT -->
+      <div id="tab-expenses" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Club Expenses &amp; Rent Log</h2>
+            <p class="sub" style="margin:0;">Record venue/hall rent, equipment, grading fees, insurance, and other club outgoings.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="expPeriod" style="width:auto;margin:0;" onchange="syncFinancePeriod(this.value)">
+              <option value="current">Current Month</option>
+              <option value="all">All Time</option>
+            </select>
+            <button class="btn-secondary btn-sm" onclick="exportFinanceCSV()">Export Finance CSV</button>
+          </div>
+        </div>
+
+        <div id="financePeriodBanner" style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px;">Showing: Current Month</div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">Verified Income</div>
+            <div class="stat-val good" id="expTabIncome">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-val owed" id="expTabTotal">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Net Balance</div>
+            <div class="stat-val" id="expTabNet">£0</div>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Monthly Breakdown</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Month</th><th>Verified Income</th><th>Expenses</th><th>Net</th><th>Action</th></tr></thead>
+              <tbody id="monthlySummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Log a Club Expense</h3>
+          <div class="grid-3">
+            <div>
+              <label for="expDate">Date</label>
+              <input id="expDate" type="date" />
+            </div>
+            <div>
+              <label for="expCategory">Category</label>
+              <select id="expCategory">
+                <option value="Hall / Venue Rent">Hall / Venue Rent</option>
+                <option value="Equipment &amp; Pads">Equipment &amp; Pads</option>
+                <option value="Belts &amp; Gradings">Belts &amp; Gradings</option>
+                <option value="Insurance &amp; Admin">Insurance &amp; Admin</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="expAmount">Amount (£)</label>
+              <input id="expAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 60" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label for="expPayee">Paid To / Venue</label>
+              <input id="expPayee" placeholder="e.g. St Paul's Church" />
+            </div>
+            <div>
+              <label for="expMethod">Payment Method</label>
+              <select id="expMethod">
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+              </select>
+            </div>
+            <div>
+              <label for="expNote">Description / Note</label>
+              <input id="expNote" placeholder="e.g. Monthly hall hire" />
+            </div>
+          </div>
+          <button class="btn-primary" onclick="addClubExpense()">Save Expense</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Category</th><th>Paid To</th><th>Amount</th><th>Method &amp; Note</th><th>Action</th></tr></thead>
+            <tbody id="coachExpensesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COACH TAB 6: SYLLABUS & POOMSAE DOWNLOADS (COMING SOON) -->
+      <div id="tab-syllabus" class="card hidden">
+        <h2>Syllabus Guides &amp; Poomsae Links</h2>
+        <p class="sub">Upload PDF syllabus documents and attach YouTube poomsae links for students.</p>
+        <div class="coming-soon-box">
+          <span class="badge badge-info" style="margin-bottom:8px;">Coming Soon</span>
+          <h3 style="margin-bottom:6px;">Coach Syllabus Uploader &amp; YouTube Links</h3>
+          <p class="sub" style="max-width:480px;margin:0 auto;">
+            This section is ready for your PDF syllabus uploads and YouTube poomsae video links whenever we set up that module next.
+          </p>
+        </div>
+      </div>
+
+      <!-- COACH TAB 7: CLOUD & SETTINGS -->
+      <div id="tab-settings" class="card hidden">
+        <h2>Cloud Sync &amp; Club Settings</h2>
+        <p class="sub">Your Firebase configuration is active for real-time sync across mobile and desktop devices.</p>
+
+        <div class="grid-2">
+          <div class="card alt">
+            <h3>Security &amp; Lesson Pricing</h3>
+            <label for="setCoachPin">Update Coach Admin PIN</label>
+            <input id="setCoachPin" placeholder="New Coach PIN" />
+            <div class="grid-2" style="gap:10px;">
+              <div>
+                <label for="setSinglePrice">Single Class (£)</label>
+                <input id="setSinglePrice" type="number" />
+              </div>
+              <div>
+                <label for="setPack4Price">4-Class Pack (£)</label>
+                <input id="setPack4Price" type="number" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="saveClubSettings()">Save Club Settings</button>
+            <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-secondary btn-sm" onclick="exportJSON()">Download JSON Backup</button>
+              <button class="btn-danger btn-sm" onclick="resetDemoData()">Reset to Sample Data</button>
+            </div>
+          </div>
+
+          <div class="card alt">
+            <h3>Recommended Firestore Security Rules</h3>
+            <p class="sub">Paste these rules in Firebase Console &rarr; Firestore Database &rarr; Rules:</p>
+            <pre class="code-box">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /clubs/nhs_taekwondo/{document=**} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CENTRED MODAL FOR PURCHASES, LESSON QUERIES & ALERTS -->
+  <div class="modal-backdrop hidden" id="centerModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle" onclick="handleBackdropClose(event, 'centerModalBackdrop')">
+    <div class="modal-card" id="centerModalCard">
+      <div class="modal-pill" id="centerModalBadge">Confirmed</div>
+      <h3 id="centerModalTitle" style="margin:0 0 8px;font-size:18px;">Notification</h3>
+      <p id="centerModalMessage" style="margin:0 0 18px;font-size:14.5px;line-height:1.45;color:var(--text);"></p>
+      <button class="btn-primary" style="width:100%;" onclick="closeCenterModal()">OK, Got It</button>
+    </div>
+  </div>
+
+  <!-- STUDENT PROFILE MODAL (CLICK ANY STUDENT NAME ANYWHERE) -->
+  <div class="modal-backdrop hidden" id="studentProfileBackdrop" role="dialog" aria-modal="true" aria-labelledby="stuProfileName" onclick="handleBackdropClose(event, 'studentProfileBackdrop')">
+    <div class="modal-card wide" id="studentProfileCard">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
+        <div>
+          <span class="modal-pill" id="stuProfileIdPill">TKD01</span>
+          <h2 id="stuProfileName" style="margin:2px 0 4px;">Student Profile</h2>
+          <div id="stuProfileBeltWrap"></div>
+        </div>
+        <button class="btn-secondary btn-sm" onclick="closeStudentProfile()">Close</button>
+      </div>
+      <div id="studentProfileBody"></div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import {
+      getFirestore, doc, setDoc, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const EMBEDDED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBcu_bb7JiqbKTz5gx7RZL-2gwS4ykh6g8",
+      authDomain: "nhs-taekwondo.firebaseapp.com",
+      projectId: "nhs-taekwondo",
+      storageBucket: "nhs-taekwondo.firebasestorage.app",
+      messagingSenderId: "970147674958",
+      appId: "1:970147674958:web:34c35c5b8190327a28fc1f",
+      measurementId: "G-GWXGF9FPT7"
+    };
+
+    try {
+      const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
+      try { getAnalytics(app); } catch (e) {}
+      const db = getFirestore(app);
+      const clubDocRef = doc(db, "clubs", "nhs_taekwondo");
+
+      window.__cloudSync = {
+        enabled: true,
+        push: async (stateObj) => {
+          try {
+            await setDoc(clubDocRef, { payload: JSON.stringify(stateObj), updatedAt: Date.now() }, { merge: true });
+          } catch (err) {
+            console.warn("Firestore write failed:", err);
+            window.setCloudStatus(false, "Cloud Write Error");
+          }
+        }
+      };
+
+      onSnapshot(clubDocRef, (snap) => {
+        window.setCloudStatus(true, "Cloud Synced (Live)");
+        if (snap.exists() && snap.data().payload) {
+          try {
+            const remoteState = JSON.parse(snap.data().payload);
+            window.applyRemoteState(remoteState);
+          } catch (e) {
+            console.warn("Parse error:", e);
+          }
+        } else {
+          window.__cloudSync.push(window.getAppState());
+        }
+      }, (err) => {
+        console.warn("Firestore listener error:", err);
+        window.setCloudStatus(false, "Local Mode");
+      });
+    } catch (err) {
+      console.warn("Firebase init error:", err);
+      window.setCloudStatus(false, "Local Storage Mode");
+    }
+  </script>
+
+  <script>
+    // Highest belt at top (index 0) -> White belt at bottom
+    const BELTS_HIGH_TO_LOW = [
+      { name: "2nd Dan", color: "#090D16" },
+      { name: "1st Dan", color: "#111827" },
+      { name: "Black Tag", color: "#4B5563" },
+      { name: "Red", color: "#DC2626" },
+      { name: "Red Tag", color: "#FCA5A5" },
+      { name: "Blue", color: "#2563EB" },
+      { name: "Blue Tag", color: "#93C5FD" },
+      { name: "Green", color: "#16A34A" },
+      { name: "Green Tag", color: "#86EFAC" },
+      { name: "Yellow", color: "#FACC15" },
+      { name: "White", color: "#FFFFFF" }
+    ];
+
+    const DEFAULT_EQUIPMENT = {
+      basic_dobok: {
+        id: "basic_dobok",
+        name: "Basic Dobok",
+        pricePounds: 25,
+        sizes: ["150", "160", "170", "180", "190"],
+        stockBySize: { "150": 3, "160": 4, "170": 4, "180": 3, "190": 2 }
+      },
+      lite_dobok: {
+        id: "lite_dobok",
+        name: "Lite Dobok",
+        pricePounds: 35,
+        sizes: ["150", "160", "170", "180", "190"],
+        stockBySize: { "150": 2, "160": 3, "170": 3, "180": 2, "190": 2 }
+      },
+      fighter_dobok: {
+        id: "fighter_dobok",
+        name: "Fighter Dobok",
+        pricePounds: 45,
+        sizes: ["150", "160", "170", "180", "190"],
+        stockBySize: { "150": 2, "160": 2, "170": 3, "180": 2, "190": 1 }
+      },
+      helmet: {
+        id: "helmet",
+        name: "Helmet",
+        pricePounds: 25,
+        sizes: ["Small", "Medium", "Large"],
+        stockBySize: { "Small": 2, "Medium": 3, "Large": 2 }
+      },
+      shin_guard: {
+        id: "shin_guard",
+        name: "Shin Guard",
+        pricePounds: 22,
+        sizes: ["Small", "Medium", "Large"],
+        stockBySize: { "Small": 3, "Medium": 4, "Large": 3 }
+      },
+      forearm_guard: {
+        id: "forearm_guard",
+        name: "Forearm Guard",
+        pricePounds: 22,
+        sizes: ["Small", "Medium", "Large"],
+        stockBySize: { "Small": 3, "Medium": 4, "Large": 3 }
+      },
+      body_protector: {
+        id: "body_protector",
+        name: "Body Protector",
+        pricePounds: 30,
+        sizes: ["2", "3", "4"],
+        stockBySize: { "2": 2, "3": 3, "4": 2 }
+      },
+      paddle: {
+        id: "paddle",
+        name: "Paddle",
+        pricePounds: 22,
+        sizes: ["Small", "Medium", "Large"],
+        stockBySize: { "Small": 2, "Medium": 4, "Large": 2 }
+      }
+    };
+
+    const STORAGE_KEY = "nhs_taekwondo_state_v3";
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function beltRankIndex(beltName) {
+      const idx = BELTS_HIGH_TO_LOW.findIndex(b => b.name === beltName);
+      return idx === -1 ? BELTS_HIGH_TO_LOW.length : idx;
+    }
+
+    function defaultState() {
+      return {
+        settings: {
+          coachPin: "1234",
+          singlePrice: 11,
+          pack4Price: 38
+        },
+        gradingEvents: [
+          {
+            id: "GEV-101",
+            title: "Winter Club Belt Grading",
+            date: "2026-12-20",
+            price: 14,
+            notes: "Arrive 15 minutes early in full white dobok.",
+            isOpen: false,
+            createdAt: "2026-11-25"
+          }
+        ],
+        gradingRegistrations: [],
+        equipmentCatalog: JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT)),
+        equipmentOrders: [],
+        students: [
+          {
+            id: "TKD01",
+            name: "Elena Vance",
+            email: "elena.vance@example.org",
+            pin: "3333",
+            belt: "2nd Dan",
+            startedDate: "2023-03-10",
+            beltDate: "2025-10-12",
+            credits: 4,
+            owed: 0,
+            emergency: "Mark Vance - 07700 900112",
+            medical: "None",
+            attendance: ["2026-12-03", "2026-11-26", "2026-11-19", "2026-11-12", "2026-11-05", "2026-10-29"]
+          },
+          {
+            id: "TKD02",
+            name: "Maya Patel",
+            email: "maya.patel@example.org",
+            pin: "1111",
+            belt: "Green",
+            startedDate: "2025-09-04",
+            beltDate: "2026-05-18",
+            credits: 3,
+            owed: 0,
+            emergency: "Raj Patel - 07700 900412",
+            medical: "None",
+            attendance: ["2026-12-03", "2026-11-26", "2026-11-18", "2026-11-11", "2026-11-04"]
+          },
+          {
+            id: "TKD03",
+            name: "Liam O'Connor",
+            email: "liam.oconnor@example.org",
+            pin: "2222",
+            belt: "White",
+            startedDate: "2026-10-15",
+            beltDate: "2026-10-15",
+            credits: 0,
+            owed: 11,
+            emergency: "Claire O'Connor - 07700 900881",
+            medical: "Mild exercise-induced asthma (carries blue inhaler)",
+            attendance: ["2026-11-18", "2026-11-11"]
+          }
+        ],
+        payments: [
+          {
+            id: "PAY-101",
+            studentId: "TKD02",
+            category: "lesson",
+            description: "4-Class Pack (£38)",
+            amount: 38,
+            credits: 4,
+            method: "Stripe",
+            date: "2026-11-01",
+            note: "4-class pack",
+            status: "verified"
+          }
+        ],
+        expenses: [
+          {
+            id: "EXP-101",
+            date: "2026-12-01",
+            category: "Hall / Venue Rent",
+            payee: "St Paul's Church",
+            amount: 60,
+            method: "Bank Transfer",
+            note: "Monthly room hire"
+          }
+        ],
+        attendanceQueries: []
+      };
+    }
+
+    let state = loadState();
+    let session = { role: null, studentId: null };
+    let pendingWelcomeCreds = null;
+    let activeProfileStudentId = null;
+
+    function normalizeState(obj) {
+      const base = defaultState();
+      if (!obj || typeof obj !== "object") return base;
+      const catalog = obj.equipmentCatalog && typeof obj.equipmentCatalog === "object"
+        ? { ...JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT)), ...obj.equipmentCatalog }
+        : JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT));
+
+      return {
+        settings: { ...base.settings, ...(obj.settings || {}) },
+        gradingEvents: Array.isArray(obj.gradingEvents) ? obj.gradingEvents : base.gradingEvents,
+        gradingRegistrations: Array.isArray(obj.gradingRegistrations) ? obj.gradingRegistrations : [],
+        equipmentCatalog: catalog,
+        equipmentOrders: Array.isArray(obj.equipmentOrders) ? obj.equipmentOrders : [],
+        students: Array.isArray(obj.students) ? obj.students : base.students,
+        payments: Array.isArray(obj.payments) ? obj.payments : base.payments,
+        expenses: Array.isArray(obj.expenses) ? obj.expenses : [],
+        attendanceQueries: Array.isArray(obj.attendanceQueries) ? obj.attendanceQueries : []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return defaultState();
+    }
+
+    window.getAppState = () => state;
+
+    window.applyRemoteState = (remote) => {
+      if (!remote || !Array.isArray(remote.students)) return;
+      state = normalizeState(remote);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+    };
+
+    window.setCloudStatus = (ok, label) => {
+      const dot = document.getElementById("cloudDot");
+      const txt = document.getElementById("cloudStatusText");
+      if (dot) dot.className = ok ? "dot" : "dot warn";
+      if (txt) txt.textContent = label;
+    };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (window.__cloudSync && window.__cloudSync.enabled) {
+        window.__cloudSync.push(state);
+      }
+      renderAll();
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatGBP(val) {
+      const num = Number(val || 0);
+      return "£" + (Number.isInteger(num) ? String(num) : num.toFixed(2));
+    }
+
+    function showCenterModal({ badge = "Confirmed", title = "Notification", message = "", tone = "" }) {
+      const card = document.getElementById("centerModalCard");
+      const badgeEl = document.getElementById("centerModalBadge");
+      card.className = `modal-card ${tone}`.trim();
+      badgeEl.textContent = badge;
+      document.getElementById("centerModalTitle").textContent = title;
+      document.getElementById("centerModalMessage").textContent = message;
+      document.getElementById("centerModalBackdrop").classList.remove("hidden");
+    }
+
+    function closeCenterModal() {
+      document.getElementById("centerModalBackdrop").classList.add("hidden");
+    }
+
+    function handleBackdropClose(e, id) {
+      if (e.target.id === id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeCenterModal();
+        closeStudentProfile();
+      }
+    });
+
+    function beltBadgeHTML(beltName) {
+      const found = BELTS_HIGH_TO_LOW.find(b => b.name === beltName) || BELTS_HIGH_TO_LOW[BELTS_HIGH_TO_LOW.length - 1];
+      return `<span class="belt-pill"><span class="belt-swatch" style="background:${found.color};"></span>${esc(found.name)}</span>`;
+    }
+
+    function studentLinkHTML(studentId, fallbackName = "") {
+      const stu = state.students.find(s => s.id === studentId);
+      const label = stu ? stu.name : (fallbackName || studentId);
+      return `<button type="button" class="link-btn" onclick="openStudentProfile('${esc(studentId)}')">${esc(label)}</button>`;
+    }
+
+    /* Rolling 2-Month Attendance (2 classes/week => ~17 expected classes over 60 days) */
+    function getRolling2MonthStats(stu) {
+      const cutoff = new Date();
+      cutoff.setDate(cutoff.getDate() - 60);
+      const cutoffISO = cutoff.toISOString().slice(0, 10);
+      const attendedInWindow = (stu.attendance || []).filter(d => d >= cutoffISO).length;
+      const expectedClasses = 17; // 2 classes/week across ~8.5 weeks (2 rolling months)
+      const pct = Math.min(100, Math.round((attendedInWindow / expectedClasses) * 100));
+      return { attended: attendedInWindow, expected: expectedClasses, pct };
+    }
+
+    /* ========================================================================
+       STUDENT PROFILE MODAL (CLICKABLE ANYWHERE IN APP)
+       ======================================================================== */
+    function openStudentProfile(studentId) {
+      const stu = state.students.find(s => s.id === studentId);
+      if (!stu) return;
+      activeProfileStudentId = stu.id;
+
+      const rolling = getRolling2MonthStats(stu);
+      const stuPays = (state.payments || []).filter(p => p.studentId === stu.id);
+      const stuOrders = (state.equipmentOrders || []).filter(o => o.studentId === stu.id);
+      const stuGrads = (state.gradingRegistrations || []).filter(r => r.studentId === stu.id);
+
+      document.getElementById("stuProfileIdPill").textContent = `${stu.id} • Started ${stu.startedDate || "N/A"}`;
+      document.getElementById("stuProfileName").textContent = stu.name;
+      document.getElementById("stuProfileBeltWrap").innerHTML = `${beltBadgeHTML(stu.belt)} <span style="font-size:12.5px;color:var(--muted);margin-left:6px;">Last graded: ${esc(stu.beltDate || "N/A")}</span>`;
+
+      document.getElementById("studentProfileBody").innerHTML = `
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="stat-box">
+            <div class="stat-label">Credits</div>
+            <div class="stat-val good">${stu.credits}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Balance Owed</div>
+            <div class="stat-val owed">${formatGBP(stu.owed || 0)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">2-Mo Attendance</div>
+            <div class="stat-val">${rolling.pct}%</div>
+            <div style="font-size:11px;color:var(--muted);">${rolling.attended}/${rolling.expected} classes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Sessions</div>
+            <div class="stat-val">${(stu.attendance || []).length}</div>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:12px;margin-bottom:12px;">
+          <h3 style="margin-bottom:6px;">Welfare &amp; Contact Info</h3>
+          <div style="font-size:13px;"><strong>Email:</strong> ${esc(stu.email || "Not provided")}</div>
+          <div style="font-size:13px;margin-top:3px;"><strong>Started Training:</strong> ${esc(stu.startedDate || "Not recorded")}</div>
+          <div style="font-size:13px;margin-top:3px;"><strong>Emergency Contact:</strong> ${esc(stu.emergency || "Not provided")}</div>
+          <div style="font-size:13px;margin-top:3px;"><strong>Medical Notes:</strong> ${esc(stu.medical || "None")}</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="card alt" style="padding:12px;margin-bottom:0;">
+            <h3>Recent Attendance</h3>
+            <div style="font-size:13px;color:var(--muted);">
+              ${(stu.attendance || []).length ? stu.attendance.slice(0, 12).map(d => `<span class="badge badge-verified" style="margin:2px;">${esc(d)}</span>`).join("") : "No classes logged yet."}
+            </div>
+          </div>
+          <div class="card alt" style="padding:12px;margin-bottom:0;">
+            <h3>Equipment &amp; Gradings</h3>
+            <div style="font-size:12.5px;">
+              <strong>Equipment Orders:</strong> ${stuOrders.length ? stuOrders.map(o => `${esc(o.itemName)} (${esc(o.size)})`).join(", ") : "None"}
+            </div>
+            <div style="font-size:12.5px;margin-top:6px;">
+              <strong>Gradings:</strong> ${stuGrads.length ? stuGrads.map(g => `${esc(g.targetBelt)} (${esc(g.status)})`).join(", ") : "None"}
+            </div>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:12px;margin-bottom:0;">
+          <h3>Payment History</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                ${stuPays.length ? stuPays.map(p => `<tr>
+                  <td>${esc(p.date)}</td>
+                  <td>${esc(p.description || p.note || p.category || "Payment")}</td>
+                  <td>${formatGBP(p.amount)}</td>
+                  <td><span class="badge ${p.status === "verified" ? "badge-verified" : "badge-pending"}">${esc(p.status)}</span></td>
+                </tr>`).join("") : `<tr><td colspan="4" style="color:var(--muted);">No payments recorded.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("studentProfileBackdrop").classList.remove("hidden");
+    }
+
+    function closeStudentProfile() {
+      activeProfileStudentId = null;
+      document.getElementById("studentProfileBackdrop").classList.add("hidden");
+    }
+
+    /* ========================================================================
+       AUTH & ROLE SWITCHING
+       ======================================================================== */
+    function studentLogin() {
+      const raw = document.getElementById("loginStudentId").value.trim();
+      const pin = document.getElementById("loginStudentPin").value.trim();
+      const stu = state.students.find(s =>
+        (s.id.toUpperCase() === raw.toUpperCase() || String(s.email || "").toLowerCase() === raw.toLowerCase()) &&
+        s.pin === pin
+      );
+      if (!stu) {
+        showCenterModal({
+          badge: "Sign-In Issue",
+          title: "Details Not Recognised",
+          message: "Check your Student ID / Email and 4-digit PIN, or contact your coach for help.",
+          tone: "low"
+        });
+        return;
+      }
+      session = { role: "student", studentId: stu.id };
+      document.getElementById("loginStudentPin").value = "";
+      renderAll();
+      if (Number(stu.owed || 0) > 0) {
+        const amt = Number(stu.owed);
+        showCenterModal({
+          badge: "Balance Reminder",
+          title: amt <= 20 ? "Friendly Balance Reminder" : "Balance Due Reminder",
+          message: `You currently owe ${formatGBP(amt)} for classes attended. You can top up in Lessons anytime, or speak to your coach if you'd like to arrange a payment plan.`,
+          tone: amt <= 20 ? "low" : "high"
+        });
+      }
+    }
+
+    function quickDemoStudent() {
+      const first = state.students[0];
+      if (!first) return;
+      session = { role: "student", studentId: first.id };
+      renderAll();
+    }
+
+    function quickDemoCoach() {
+      session = { role: "coach", studentId: null };
+      renderAll();
+    }
+
+    function quickPreviewToggle() {
+      if (session.role === "coach") {
+        const first = state.students[0];
+        session = first ? { role: "student", studentId: first.id } : { role: null, studentId: null };
+      } else {
+        session = { role: "coach", studentId: null };
+      }
+      renderAll();
+    }
+
+    function isValidEmail(val) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    }
+
+    function generateUniqueStudentId() {
+      const used = new Set(state.students.map(s => String(s.id || "").toUpperCase()));
+      let num = state.students.length + 1;
+      let candidate = "";
+      do {
+        candidate = "TKD" + String(num).padStart(2, "0");
+        num += 1;
+      } while (used.has(candidate));
+      return candidate;
+    }
+
+    function registerStudent() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const pin = document.getElementById("regPin").value.trim();
+      const emergency = document.getElementById("regEmergency").value.trim();
+      const medical = document.getElementById("regMedical").value.trim() || "None";
+
+      if (!name || !email || !isValidEmail(email) || !/^\d{4}$/.test(pin)) {
+        showCenterModal({
+          badge: "Missing Details",
+          title: "Complete Required Fields",
+          message: "Please enter your full name, a valid email address, and a 4-digit PIN.",
+          tone: "low"
+        });
+        return;
+      }
+      if (state.students.some(s => String(s.email || "").toLowerCase() === email)) {
+        showCenterModal({
+          badge: "Already Registered",
+          title: "Email Already Exists",
+          message: "An account with this email address already exists. Please sign in above or ask your coach for your PIN.",
+          tone: "low"
+        });
+        return;
+      }
+
+      const id = generateUniqueStudentId();
+      state.students.push({
+        id,
+        name,
+        email,
+        pin,
+        belt: "White",
+        startedDate: todayISO(),
+        beltDate: todayISO(),
+        credits: 0,
+        owed: 0,
+        emergency: emergency || "Not provided",
+        medical,
+        attendance: []
+      });
+
+      ["regName", "regEmail", "regPin", "regEmergency", "regMedical"].forEach(fid => {
+        document.getElementById(fid).value = "";
+      });
+
+      session = { role: "student", studentId: id };
+      pendingWelcomeCreds = { id, email, pin };
+      saveState();
+      showCenterModal({
+        badge: "Welcome",
+        title: "Account Created!",
+        message: `Your Student ID is ${id}. Keep your Student ID and 4-digit PIN safe so you can sign in anytime.`,
+        tone: "success"
+      });
+    }
+
+    function coachLogin() {
+      const pin = document.getElementById("coachPinInput").value.trim();
+      if (pin !== String(state.settings.coachPin)) {
+        showCenterModal({
+          badge: "Access Denied",
+          title: "Incorrect Coach PIN",
+          message: "Please enter the valid Coach PIN to open Coach Mode.",
+          tone: "high"
+        });
+        return;
+      }
+      session = { role: "coach", studentId: null };
+      document.getElementById("coachPinInput").value = "";
+      renderAll();
+    }
+
+    function dismissSignupWelcome() {
+      pendingWelcomeCreds = null;
+      document.getElementById("signupWelcomeBox").classList.add("hidden");
+    }
+
+    function logout() {
+      session = { role: null, studentId: null };
+      pendingWelcomeCreds = null;
+      closeCenterModal();
+      closeStudentProfile();
+      document.body.classList.remove("student-owed-low", "student-owed-high");
+      renderAll();
+    }
+
+    /* ========================================================================
+       STUDENT NAVIGATION & ACTIONS
+       ======================================================================== */
+    function switchStudentTab(tabName, btn) {
+      ["lessons", "gradings", "equipment", "queries", "syllabus"].forEach(t => {
+        document.getElementById("stab-" + t).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll("#studentTabs .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.stab === tabName);
+      });
+    }
+
+    async function buyLessonPackage(packageKey) {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return;
+
+      const singlePrice = Number(state.settings.singlePrice || 11);
+      const pack4Price = Number(state.settings.pack4Price || 38);
+      const isPack = packageKey === "pack4";
+      const amount = isPack ? pack4Price : singlePrice;
+      const credits = isPack ? 4 : 1;
+      const desc = isPack ? `4-Class Pack (£${pack4Price})` : `Single Class (£${singlePrice})`;
+
+      try {
+        const res = await fetch("/.netlify/functions/create-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: "lesson",
+            packageKey,
+            studentId: stu.id,
+            studentName: stu.name,
+            returnUrl: window.location.origin + window.location.pathname
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.url) {
+            window.location.href = data.url;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Local / Preview fallback confirmation
+      state.payments.unshift({
+        id: "PAY-" + Date.now().toString().slice(-5),
+        studentId: stu.id,
+        category: "lesson",
+        description: desc,
+        amount,
+        credits,
+        method: "Stripe",
+        date: todayISO(),
+        note: desc,
+        status: "verified"
+      });
+      applyCreditsToStudent(stu, credits);
+      saveState();
+
+      showCenterModal({
+        badge: "Purchase Confirmed",
+        title: `${desc} Added!`,
+        message: `${credits} class ${credits === 1 ? "credit has" : "credits have"} been added to ${stu.name}'s account. You now have ${stu.credits} credits remaining.`,
+        tone: "success"
+      });
+    }
+
+    async function submitGradingRegistration() {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return;
+      const openEvent = state.gradingEvents.find(ev => ev.isOpen);
+      if (!openEvent) {
+        showCenterModal({
+          badge: "Closed",
+          title: "Grading Not Open",
+          message: "There is currently no open grading window.",
+          tone: "low"
+        });
+        return;
+      }
+
+      const currentBelt = document.getElementById("gradCurrentBelt").value;
+      const targetBelt = document.getElementById("gradTargetBelt").value;
+      const requests = document.getElementById("gradRequests").value.trim();
+      const consentRadio = document.querySelector('input[name="gradingPhotoConsent"]:checked');
+      const photoConsent = consentRadio ? consentRadio.value : "Consent to share, ask permission first";
+      const fee = Number(openEvent.price || 14);
+      const regId = "GREG-" + Date.now().toString().slice(-5);
+
+      const registration = {
+        id: regId,
+        eventId: openEvent.id,
+        eventTitle: openEvent.title,
+        studentId: stu.id,
+        studentName: stu.name,
+        currentBelt,
+        targetBelt,
+        requests,
+        photoConsent,
+        amount: fee,
+        status: "paid_verified",
+        createdAt: todayISO()
+      };
+
+      try {
+        const res = await fetch("/.netlify/functions/create-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: "grading",
+            registrationId: regId,
+            eventId: openEvent.id,
+            studentId: stu.id,
+            studentName: stu.name,
+            currentBelt,
+            targetBelt,
+            photoConsent,
+            returnUrl: window.location.origin + window.location.pathname
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.url) {
+            state.gradingRegistrations.unshift({ ...registration, status: "pending_payment" });
+            saveState();
+            window.location.href = data.url;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      state.gradingRegistrations.unshift(registration);
+      state.payments.unshift({
+        id: "PAY-" + Date.now().toString().slice(-5),
+        studentId: stu.id,
+        category: "grading",
+        description: `${openEvent.title} (${targetBelt})`,
+        amount: fee,
+        credits: 0,
+        method: "Stripe",
+        date: todayISO(),
+        note: `Photo: ${photoConsent}`,
+        status: "verified"
+      });
+      document.getElementById("gradRequests").value = "";
+      saveState();
+
+      showCenterModal({
+        badge: "Grading Registered",
+        title: `${openEvent.title} Confirmed`,
+        message: `You are registered for ${targetBelt} (${formatGBP(fee)} paid). Photo preference saved as: "${photoConsent}".`,
+        tone: "success"
+      });
+    }
+
+    async function buyEquipmentItem(itemId) {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return;
+      const item = state.equipmentCatalog[itemId];
+      if (!item) return;
+
+      const sizeSel = document.getElementById(`stu-eq-size-${itemId}`);
+      const size = sizeSel ? sizeSel.value : "";
+      const stock = Number(item.stockBySize?.[size] ?? 0);
+      if (!size || stock <= 0) {
+        showCenterModal({
+          badge: "Out of Stock",
+          title: "Size Unavailable",
+          message: "Please choose a size that is currently in stock.",
+          tone: "low"
+        });
+        return;
+      }
+
+      const price = Number(item.pricePounds || 0);
+
+      try {
+        const res = await fetch("/.netlify/functions/create-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category: "equipment",
+            itemId,
+            size,
+            quantity: 1,
+            studentId: stu.id,
+            studentName: stu.name,
+            returnUrl: window.location.origin + window.location.pathname
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.url) {
+            window.location.href = data.url;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      item.stockBySize[size] = Math.max(0, stock - 1);
+      state.equipmentOrders.unshift({
+        id: "ORD-" + Date.now().toString().slice(-5),
+        studentId: stu.id,
+        studentName: stu.name,
+        itemId: item.id,
+        itemName: item.name,
+        size,
+        amount: price,
+        status: "paid_verified",
+        date: todayISO()
+      });
+      state.payments.unshift({
+        id: "PAY-" + Date.now().toString().slice(-5),
+        studentId: stu.id,
+        category: "equipment",
+        description: `${item.name} (Size ${size})`,
+        amount: price,
+        credits: 0,
+        method: "Stripe",
+        date: todayISO(),
+        note: `Equipment size ${size}`,
+        status: "verified"
+      });
+      saveState();
+
+      showCenterModal({
+        badge: "Order Confirmed",
+        title: `${item.name} Ordered!`,
+        message: `Your order for ${item.name} (Size ${size}) for ${formatGBP(price)} is confirmed. Your coach will bring it to class.`,
+        tone: "success"
+      });
+    }
+
+    function submitAttendanceQuery() {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return;
+      const date = document.getElementById("attQueryDate").value || todayISO();
+      const requestType = document.getElementById("attQueryType").value;
+      const note = document.getElementById("attQueryNote").value.trim();
+
+      if (!note) {
+        showCenterModal({
+          badge: "Note Required",
+          title: "Enter Your Question",
+          message: "Please write a brief message so your coach knows what to check.",
+          tone: "low"
+        });
+        return;
+      }
+
+      state.attendanceQueries.unshift({
+        id: "ATQ-" + Date.now().toString().slice(-5),
+        studentId: stu.id,
+        studentName: stu.name,
+        date,
+        requestType,
+        note,
+        submittedAt: todayISO(),
+        status: "pending"
+      });
+
+      document.getElementById("attQueryNote").value = "";
+      saveState();
+
+      showCenterModal({
+        badge: "Query Sent",
+        title: "Lesson Query Sent to Coach",
+        message: `Your "${requestType}" query for ${date} has been logged for your coach to review.`,
+        tone: "success"
+      });
+    }
+
+    function saveStudentWelfare() {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return;
+      stu.emergency = document.getElementById("stuEditEmergency").value.trim() || "Not provided";
+      stu.medical = document.getElementById("stuEditMedical").value.trim() || "None";
+      saveState();
+      showCenterModal({
+        badge: "Saved",
+        title: "Welfare Details Updated",
+        message: "Your emergency contact and medical notes have been updated.",
+        tone: "success"
+      });
+    }
+
+    /* ========================================================================
+       COACH NAVIGATION & ACTIONS
+       ======================================================================== */
+    function switchCoachTab(tabName, btn) {
+      ["overview", "attendance", "roster", "gradings-gear", "payments", "expenses", "syllabus", "settings"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll("#coachView .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.ctab === tabName);
+      });
+    }
+
+    function switchAttendanceSubView(viewName) {
+      const isReg = viewName === "register";
+      document.getElementById("attSubRegister").classList.toggle("hidden", !isReg);
+      document.getElementById("attSubHistory").classList.toggle("hidden", isReg);
+      document.getElementById("attSubRegisterBtn").className = isReg ? "btn-primary btn-sm" : "btn-secondary btn-sm";
+      document.getElementById("attSubHistoryBtn").className = !isReg ? "btn-primary btn-sm" : "btn-secondary btn-sm";
+    }
+
+    function toggleAttendance(studentId) {
+      const date = document.getElementById("attDate").value || todayISO();
+      const stu = state.students.find(s => s.id === studentId);
+      if (!stu) return;
+      const idx = stu.attendance.indexOf(date);
+      const singlePrice = Number(state.settings.singlePrice || 11);
+      if (idx === -1) {
+        stu.attendance.push(date);
+        stu.attendance.sort().reverse();
+        if (stu.credits > 0) {
+          stu.credits -= 1;
+        } else {
+          stu.owed = Number(stu.owed || 0) + singlePrice;
+        }
+      } else {
+        stu.attendance.splice(idx, 1);
+        if (Number(stu.owed || 0) >= singlePrice) {
+          stu.owed -= singlePrice;
+        } else {
+          stu.credits += 1;
+        }
+      }
+      saveState();
+    }
+
+    function applyCreditsToStudent(stu, creditsToAdd) {
+      const singlePrice = Number(state.settings.singlePrice || 11);
+      let remaining = Number(creditsToAdd || 0);
+      while (remaining > 0 && Number(stu.owed || 0) >= singlePrice) {
+        stu.owed -= singlePrice;
+        remaining -= 1;
+      }
+      stu.credits = Number(stu.credits || 0) + remaining;
+    }
+
+    function createGradingEvent() {
+      const title = document.getElementById("newGradingTitle").value.trim();
+      const date = document.getElementById("newGradingDate").value || todayISO();
+      const price = Number(document.getElementById("newGradingPrice").value || 14);
+      const notes = document.getElementById("newGradingNotes").value.trim();
+      const openNow = document.getElementById("newGradingOpenNow").checked;
+
+      if (!title) {
+        showCenterModal({
+          badge: "Title Required",
+          title: "Enter Grading Title",
+          message: "Give this grading session a name (e.g. Spring Belt Grading).",
+          tone: "low"
+        });
+        return;
+      }
+
+      if (openNow) {
+        state.gradingEvents.forEach(ev => { ev.isOpen = false; });
+      }
+
+      state.gradingEvents.unshift({
+        id: "GEV-" + Date.now().toString().slice(-5),
+        title,
+        date,
+        price,
+        notes,
+        isOpen: openNow,
+        createdAt: todayISO()
+      });
+
+      document.getElementById("newGradingTitle").value = "";
+      document.getElementById("newGradingNotes").value = "";
+      saveState();
+      showCenterModal({
+        badge: "Grading Created",
+        title: title,
+        message: openNow ? `This grading (${formatGBP(price)}) is now OPEN to students.` : "Saved as closed until you toggle it open.",
+        tone: "success"
+      });
+    }
+
+    function toggleGradingEventOpen(eventId) {
+      const target = state.gradingEvents.find(ev => ev.id === eventId);
+      if (!target) return;
+      const nextState = !target.isOpen;
+      state.gradingEvents.forEach(ev => { ev.isOpen = false; });
+      target.isOpen = nextState;
+      saveState();
+    }
+
+    function saveCoachEquipmentCatalog() {
+      Object.values(state.equipmentCatalog).forEach(item => {
+        const pInput = document.getElementById(`coach-eq-price-${item.id}`);
+        if (pInput) item.pricePounds = Math.max(0, Number(pInput.value || item.pricePounds));
+        (item.sizes || []).forEach(sz => {
+          const sInput = document.getElementById(`coach-eq-stock-${item.id}-${sz}`);
+          if (sInput) item.stockBySize[sz] = Math.max(0, parseInt(sInput.value || "0", 10));
+        });
+      });
+      saveState();
+      showCenterModal({
+        badge: "Updated",
+        title: "Equipment Stock & Prices Saved",
+        message: "Live equipment prices and per-size stock counts are now updated for students.",
+        tone: "success"
+      });
+    }
+
+    function markEquipmentOrderFulfilled(orderId) {
+      const ord = (state.equipmentOrders || []).find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = "handed_over";
+      saveState();
+    }
+
+    function resolveAttendanceQuery(queryId, newStatus) {
+      const q = (state.attendanceQueries || []).find(item => item.id === queryId);
+      if (!q) return;
+      q.status = newStatus;
+      saveState();
+    }
+
+    function deleteAttendanceQuery(queryId) {
+      state.attendanceQueries = (state.attendanceQueries || []).filter(item => item.id !== queryId);
+      saveState();
+    }
+
+    function jumpToAttendanceDate(dateStr) {
+      switchCoachTab("attendance");
+      switchAttendanceSubView("register");
+      const attDateInput = document.getElementById("attDate");
+      if (attDateInput && dateStr) {
+        attDateInput.value = dateStr;
+        renderCoach();
+      }
+    }
+
+    function verifyPayment(payId) {
+      const pay = state.payments.find(p => p.id === payId);
+      if (!pay || pay.status === "verified") return;
+      const stu = state.students.find(s => s.id === pay.studentId);
+      pay.status = "verified";
+      if (stu && pay.credits > 0) applyCreditsToStudent(stu, pay.credits);
+      saveState();
+    }
+
+    function deletePayment(payId) {
+      state.payments = state.payments.filter(p => p.id !== payId);
+      saveState();
+    }
+
+    function coachPresetChanged() {
+      const p = document.getElementById("coachPayPreset").value;
+      if (p === "single") {
+        document.getElementById("coachPayAmount").value = state.settings.singlePrice || 11;
+        document.getElementById("coachPayCredits").value = 1;
+      } else if (p === "pack4") {
+        document.getElementById("coachPayAmount").value = state.settings.pack4Price || 38;
+        document.getElementById("coachPayCredits").value = 4;
+      }
+    }
+
+    function coachLogPayment() {
+      const studentId = document.getElementById("coachPayStudent").value;
+      const stu = state.students.find(s => s.id === studentId);
+      if (!stu) return;
+      const amount = Number(document.getElementById("coachPayAmount").value || 0);
+      const credits = Number(document.getElementById("coachPayCredits").value || 0);
+      const method = document.getElementById("coachPayMethod").value;
+      const date = document.getElementById("coachPayDate").value || todayISO();
+      state.payments.unshift({
+        id: "PAY-" + Date.now().toString().slice(-5),
+        studentId: stu.id,
+        category: "lesson",
+        description: credits === 4 ? `4-Class Pack (£${amount})` : `Lesson Payment (£${amount})`,
+        amount,
+        credits,
+        method,
+        date,
+        note: "Logged by coach",
+        status: "verified"
+      });
+      applyCreditsToStudent(stu, credits);
+      saveState();
+    }
+
+    function coachAddStudent() {
+      const name = document.getElementById("newStuName").value.trim();
+      const email = document.getElementById("newStuEmail").value.trim().toLowerCase();
+      const pin = document.getElementById("newStuPin").value.trim();
+      const belt = document.getElementById("newStuBelt").value;
+      const startedDate = document.getElementById("newStuStartDate").value || todayISO();
+      const emergency = document.getElementById("newStuEmergency").value.trim() || "Not provided";
+      const medical = document.getElementById("newStuMedical").value.trim() || "None";
+
+      if (!name || !email || !isValidEmail(email) || !/^\d{4}$/.test(pin)) {
+        showCenterModal({
+          badge: "Missing Info",
+          title: "Check Student Details",
+          message: "Provide Full Name, valid Email Address, and a 4-digit PIN.",
+          tone: "low"
+        });
+        return;
+      }
+
+      const id = generateUniqueStudentId();
+      state.students.push({
+        id, name, email, pin, belt, startedDate, beltDate: todayISO(),
+        credits: 0, owed: 0, emergency, medical, attendance: []
+      });
+      ["newStuName", "newStuEmail", "newStuPin", "newStuEmergency", "newStuMedical"].forEach(fid => {
+        document.getElementById(fid).value = "";
+      });
+      saveState();
+    }
+
+    function updateStudentStartDate(studentId, newDate) {
+      const stu = state.students.find(s => s.id === studentId);
+      if (!stu || !newDate) return;
+      stu.startedDate = newDate;
+      saveState();
+    }
+
+    function updateStudentBelt(studentId, newBelt) {
+      const stu = state.students.find(s => s.id === studentId);
+      if (!stu) return;
+      stu.belt = newBelt;
+      stu.beltDate = todayISO();
+      saveState();
+    }
+
+    function adjustCredits(studentId, delta) {
+      const stu = state.students.find(s => s.id === studentId);
+      if (!stu) return;
+      if (delta > 0) {
+        applyCreditsToStudent(stu, delta);
+      } else {
+        stu.credits = Math.max(0, Number(stu.credits || 0) + delta);
+      }
+      saveState();
+    }
+
+    function deleteStudent(studentId) {
+      state.students = state.students.filter(s => s.id !== studentId);
+      state.payments = (state.payments || []).filter(p => p.studentId !== studentId);
+      state.attendanceQueries = (state.attendanceQueries || []).filter(q => q.studentId !== studentId);
+      saveState();
+    }
+
+    function saveClubSettings() {
+      const newPin = document.getElementById("setCoachPin").value.trim();
+      if (newPin) state.settings.coachPin = newPin;
+      state.settings.singlePrice = Number(document.getElementById("setSinglePrice").value || 11);
+      state.settings.pack4Price = Number(document.getElementById("setPack4Price").value || 38);
+      document.getElementById("setCoachPin").value = "";
+      saveState();
+      showCenterModal({
+        badge: "Saved",
+        title: "Settings Updated",
+        message: "Club PIN and lesson prices have been saved.",
+        tone: "success"
+      });
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || ym.length < 7) return ym || "";
+      const [y, m] = ym.split("-");
+      const d = new Date(Number(y), Number(m) - 1, 1);
+      if (Number.isNaN(d.getTime())) return ym;
+      return d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    }
+
+    function syncFinancePeriod(val) {
+      const a = document.getElementById("financePeriod");
+      const b = document.getElementById("expPeriod");
+      if (a) a.value = val;
+      if (b) b.value = val;
+      renderCoach();
+    }
+
+    function selectFinanceMonth(val) {
+      syncFinancePeriod(val);
+    }
+
+    function addClubExpense() {
+      const date = document.getElementById("expDate").value || todayISO();
+      const category = document.getElementById("expCategory").value;
+      const amount = Number(document.getElementById("expAmount").value || 0);
+      const payee = document.getElementById("expPayee").value.trim() || "General";
+      const method = document.getElementById("expMethod").value;
+      const note = document.getElementById("expNote").value.trim();
+      if (!(amount > 0)) return;
+      state.expenses.unshift({
+        id: "EXP-" + Date.now().toString().slice(-5),
+        date, category, payee, amount, method, note
+      });
+      document.getElementById("expAmount").value = "";
+      document.getElementById("expPayee").value = "";
+      document.getElementById("expNote").value = "";
+      saveState();
+    }
+
+    function deleteExpense(expId) {
+      state.expenses = (state.expenses || []).filter(e => e.id !== expId);
+      saveState();
+    }
+
+    function exportFinanceCSV() {
+      const lines = [["Type", "ID", "Date", "CategoryOrStudent", "PayeeOrMethod", "AmountGBP", "StatusOrNote"].join(",")];
+      (state.payments || []).forEach(p => {
+        lines.push(["Income", p.id, p.date, p.studentId, p.method, p.amount, p.status].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      });
+      (state.expenses || []).forEach(e => {
+        lines.push(["Expense", e.id, e.date, e.category, e.payee, -Math.abs(Number(e.amount || 0)), e.note || ""].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+      });
+      downloadBlob(lines.join("\n"), "nhs-taekwondo-finances.csv", "text/csv");
+    }
+
+    function exportCSV() {
+      const headers = ["StudentID", "Name", "StartedTraining", "Belt", "2MoAttendancePct", "Credits", "OwedGBP", "EmergencyContact", "MedicalNotes"];
+      const rows = state.students.map(s => {
+        const r = getRolling2MonthStats(s);
+        return [s.id, s.name, s.startedDate || "", s.belt, `${r.pct}%`, s.credits, s.owed, s.emergency, s.medical]
+          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",");
+      });
+      downloadBlob([headers.join(","), ...rows].join("\n"), "nhs-taekwondo-roster.csv", "text/csv");
+    }
+
+    function exportJSON() {
+      downloadBlob(JSON.stringify(state, null, 2), "nhs-taekwondo-backup.json", "application/json");
+    }
+
+    function downloadBlob(content, filename, type) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = filename;
+      a.click();
+    }
+
+    function resetDemoData() {
+      state = defaultState();
+      saveState();
+    }
+
+    /* ========================================================================
+       RENDERING
+       ======================================================================== */
+    function renderAll() {
+      const authEl = document.getElementById("authView");
+      const stuEl = document.getElementById("studentView");
+      const coachEl = document.getElementById("coachView");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const previewBtn = document.getElementById("quickPreviewBtn");
+
+      authEl.classList.toggle("hidden", session.role !== null);
+      stuEl.classList.toggle("hidden", session.role !== "student");
+      coachEl.classList.toggle("hidden", session.role !== "coach");
+      logoutBtn.classList.toggle("hidden", session.role === null);
+      previewBtn.textContent = session.role === "coach" ? "Preview Student" : "Preview Coach";
+
+      if (session.role === "student") renderStudent();
+      if (session.role === "coach") renderCoach();
+      if (activeProfileStudentId) openStudentProfile(activeProfileStudentId);
+    }
+
+    function renderStudent() {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return logout();
+
+      const welcomeBox = document.getElementById("signupWelcomeBox");
+      if (pendingWelcomeCreds && pendingWelcomeCreds.id === stu.id) {
+        document.getElementById("newAccountIdText").textContent = pendingWelcomeCreds.id;
+        document.getElementById("newAccountEmailText").textContent = pendingWelcomeCreds.email || stu.email || "";
+        document.getElementById("newAccountPinText").textContent = pendingWelcomeCreds.pin;
+        welcomeBox.classList.remove("hidden");
+      } else {
+        welcomeBox.classList.add("hidden");
+      }
+
+      document.getElementById("stuWelcome").textContent = `Welcome, ${stu.name}`;
+      document.getElementById("stuMeta").textContent = `ID: ${stu.id} • Started: ${stu.startedDate || "N/A"} • Last graded: ${stu.beltDate || "N/A"}`;
+      document.getElementById("stuBeltBadge").innerHTML = beltBadgeHTML(stu.belt);
+
+      const owedVal = Number(stu.owed || 0);
+      document.body.classList.remove("student-owed-low", "student-owed-high");
+      const banner = document.getElementById("stuOwedBanner");
+      if (owedVal > 0) {
+        const tier = owedVal <= 20 ? "low" : "high";
+        document.body.classList.add(tier === "low" ? "student-owed-low" : "student-owed-high");
+        banner.className = `owed-alert-banner ${tier}`;
+        banner.textContent = `Balance due: ${formatGBP(owedVal)}. Top up in Lessons anytime or speak to your coach about a payment plan.`;
+      } else {
+        banner.className = "owed-alert-banner hidden";
+      }
+
+      document.getElementById("stuCredits").textContent = stu.credits;
+      document.getElementById("stuOwed").textContent = formatGBP(owedVal);
+      document.getElementById("stuAttendedCount").textContent = (stu.attendance || []).length;
+      document.getElementById("stuEditEmergency").value = stu.emergency || "";
+      document.getElementById("stuEditMedical").value = stu.medical || "";
+
+      // Lesson payments
+      const myPays = (state.payments || []).filter(p => p.studentId === stu.id);
+      document.getElementById("stuPaymentsBody").innerHTML = myPays.length
+        ? myPays.map(p => `<tr>
+            <td>${esc(p.date)}</td>
+            <td>${esc(p.description || p.note || "Lesson")}</td>
+            <td>${formatGBP(p.amount)}</td>
+            <td>+${esc(p.credits)}</td>
+            <td><span class="badge ${p.status === "verified" ? "badge-verified" : "badge-pending"}">${esc(p.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">No payments recorded yet.</td></tr>`;
+
+      // Gradings Tab (Open Event Check)
+      const openEvent = state.gradingEvents.find(ev => ev.isOpen);
+      document.getElementById("stuGradingClosedNotice").classList.toggle("hidden", Boolean(openEvent));
+      document.getElementById("stuGradingOpenForm").classList.toggle("hidden", !openEvent);
+      document.getElementById("stuGradingTabBtn").textContent = openEvent ? `Gradings (${formatGBP(openEvent.price || 14)} • OPEN)` : "Gradings (Closed)";
+
+      if (openEvent) {
+        const fee = Number(openEvent.price || 14);
+        document.getElementById("stuGradingHeading").textContent = `${openEvent.title} (${openEvent.date}) — ${formatGBP(fee)}`;
+        document.getElementById("stuGradingDesc").textContent = openEvent.notes || "Complete your grading details and photo consent below.";
+        document.getElementById("stuGradingPayBtn").textContent = `Submit Grading Sign-Up & Pay ${formatGBP(fee)}`;
+
+        const lowToHigh = BELTS_HIGH_TO_LOW.slice().reverse();
+        const curSel = document.getElementById("gradCurrentBelt");
+        const tgtSel = document.getElementById("gradTargetBelt");
+        curSel.innerHTML = lowToHigh.map(b => `<option value="${esc(b.name)}" ${b.name === stu.belt ? "selected" : ""}>${esc(b.name)}</option>`).join("");
+        const curIdx = lowToHigh.findIndex(b => b.name === stu.belt);
+        const nextBelt = lowToHigh[Math.min(lowToHigh.length - 1, Math.max(0, curIdx + 1))]?.name || stu.belt;
+        tgtSel.innerHTML = lowToHigh.map(b => `<option value="${esc(b.name)}" ${b.name === nextBelt ? "selected" : ""}>${esc(b.name)}</option>`).join("");
+      }
+
+      const myGrads = (state.gradingRegistrations || []).filter(r => r.studentId === stu.id);
+      document.getElementById("stuGradingHistoryBody").innerHTML = myGrads.length
+        ? myGrads.map(r => `<tr>
+            <td><strong>${esc(r.eventTitle)}</strong></td>
+            <td>${esc(r.currentBelt)} &rarr; ${esc(r.targetBelt)}</td>
+            <td>${esc(r.photoConsent)}</td>
+            <td>${formatGBP(r.amount)}</td>
+            <td><span class="badge ${r.status === "paid_verified" ? "badge-verified" : "badge-pending"}">${esc(r.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">No grading sign-ups yet.</td></tr>`;
+
+      // Equipment Catalog
+      const eqGrid = document.getElementById("stuEquipmentGrid");
+      eqGrid.innerHTML = Object.values(state.equipmentCatalog).map(item => {
+        const opts = (item.sizes || []).map(sz => {
+          const st = Number(item.stockBySize?.[sz] ?? 0);
+          return `<option value="${esc(sz)}" ${st <= 0 ? "disabled" : ""}>Size ${esc(sz)} (${st} in stock)</option>`;
+        }).join("");
+        const inStock = (item.sizes || []).some(sz => Number(item.stockBySize?.[sz] ?? 0) > 0);
+        return `<div class="equip-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="margin:0;">${esc(item.name)}</h3>
+              <span class="badge badge-info">${formatGBP(item.pricePounds)}</span>
+            </div>
+            <label for="stu-eq-size-${esc(item.id)}" style="margin-top:8px;">Select Size</label>
+            <select id="stu-eq-size-${esc(item.id)}" style="margin-bottom:4px;" ${!inStock ? "disabled" : ""}>${opts}</select>
+          </div>
+          <button class="btn-primary" style="width:100%;" ${!inStock ? "disabled" : ""} onclick="buyEquipmentItem('${esc(item.id)}')">
+            ${inStock ? `Order ${esc(item.name)} (${formatGBP(item.pricePounds)})` : "Out of Stock"}
+          </button>
+        </div>`;
+      }).join("");
+
+      const myOrders = (state.equipmentOrders || []).filter(o => o.studentId === stu.id);
+      document.getElementById("stuEquipmentOrdersBody").innerHTML = myOrders.length
+        ? myOrders.map(o => `<tr>
+            <td>${esc(o.date)}</td>
+            <td>${esc(o.itemName)}</td>
+            <td>${esc(o.size)}</td>
+            <td>${formatGBP(o.amount)}</td>
+            <td><span class="badge badge-verified">${esc(o.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">No equipment orders yet.</td></tr>`;
+
+      // Attendance Log & Queries
+      document.getElementById("stuAttendanceBody").innerHTML = (stu.attendance || []).length
+        ? stu.attendance.map((d, i) => `<tr><td>${stu.attendance.length - i}</td><td>${esc(d)}</td></tr>`).join("")
+        : `<tr><td colspan="2" style="color:var(--muted);">No classes attended yet.</td></tr>`;
+
+      const myQueries = (state.attendanceQueries || []).filter(q => q.studentId === stu.id);
+      document.getElementById("stuAttQueriesBody").innerHTML = myQueries.length
+        ? myQueries.map(q => `<tr>
+            <td>${esc(q.date)}</td>
+            <td><strong>${esc(q.requestType)}</strong></td>
+            <td>${esc(q.note)}</td>
+            <td><span class="badge ${q.status === "resolved" ? "badge-verified" : "badge-pending"}">${esc(q.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="4" style="color:var(--muted);">No lesson queries submitted yet.</td></tr>`;
+    }
+
+    function renderCoach() {
+      // Sort students highest belt at top (2nd Dan -> White Belt)
+      const sortedStudents = [...state.students].sort((a, b) => {
+        const diff = beltRankIndex(a.belt) - beltRankIndex(b.belt);
+        if (diff !== 0) return diff;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      });
+
+      // 0. COACH OVERVIEW LANDING PAGE
+      const newOrders = (state.equipmentOrders || []).filter(o => o.status !== "handed_over");
+      const openQueries = (state.attendanceQueries || []).filter(q => q.status === "pending");
+      const recentSignups = [...state.students]
+        .sort((a, b) => String(b.startedDate || "").localeCompare(String(a.startedDate || "")))
+        .slice(0, 5);
+      const gradRegs = state.gradingRegistrations || [];
+
+      document.getElementById("ovEquipCount").textContent = newOrders.length;
+      document.getElementById("ovGradingCount").textContent = gradRegs.length;
+      document.getElementById("ovQueryCount").textContent = openQueries.length;
+      document.getElementById("ovNewStuCount").textContent = recentSignups.length;
+
+      document.getElementById("ovEquipList").innerHTML = newOrders.length
+        ? newOrders.slice(0, 6).map(o => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <div>
+              ${studentLinkHTML(o.studentId, o.studentName)} — <strong>${esc(o.itemName)}</strong> (Size ${esc(o.size)})
+              <div style="font-size:11.5px;color:var(--muted);">${esc(o.date)} • ${formatGBP(o.amount)}</div>
+            </div>
+            <button class="btn-success btn-sm" onclick="markEquipmentOrderFulfilled('${esc(o.id)}')">Handed Over</button>
+          </div>`).join("")
+        : `<p class="sub" style="margin:0;">No unfulfilled equipment orders right now.</p>`;
+
+      document.getElementById("ovGradingList").innerHTML = gradRegs.length
+        ? gradRegs.slice(0, 6).map(r => `<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <div>${studentLinkHTML(r.studentId, r.studentName)} &rarr; <strong>${esc(r.targetBelt)}</strong> <span class="badge badge-verified">${formatGBP(r.amount)}</span></div>
+            <div style="font-size:11.5px;color:var(--muted);">${esc(r.eventTitle)} • Photo: ${esc(r.photoConsent)}</div>
+          </div>`).join("")
+        : `<p class="sub" style="margin:0;">No grading sign-ups yet.</p>`;
+
+      document.getElementById("ovQueriesList").innerHTML = openQueries.length
+        ? openQueries.slice(0, 6).map(q => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <div>
+              ${studentLinkHTML(q.studentId, q.studentName)} — <strong>${esc(q.requestType)}</strong> (${esc(q.date)})
+              <div style="font-size:11.5px;color:var(--muted);">${esc(q.note)}</div>
+            </div>
+            <button class="btn-success btn-sm" onclick="resolveAttendanceQuery('${esc(q.id)}', 'resolved')">Resolve</button>
+          </div>`).join("")
+        : `<p class="sub" style="margin:0;">No open student queries.</p>`;
+
+      document.getElementById("ovNewStudentsList").innerHTML = recentSignups.length
+        ? recentSignups.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <div>${studentLinkHTML(s.id, s.name)} <span style="font-size:11.5px;color:var(--muted);">(${esc(s.id)})</span></div>
+            <div>${beltBadgeHTML(s.belt)} <span style="font-size:11.5px;color:var(--muted);">Started ${esc(s.startedDate || "N/A")}</span></div>
+          </div>`).join("")
+        : `<p class="sub" style="margin:0;">No students registered yet.</p>`;
+
+      // 1A. ATTENDANCE REGISTER VIEW (BELT-SORTED MOBILE ROWS)
+      const attDate = document.getElementById("attDate").value || todayISO();
+      const attQuery = (document.getElementById("attSearch").value || "").toLowerCase();
+      const filteredAtt = sortedStudents.filter(s =>
+        s.name.toLowerCase().includes(attQuery) || s.belt.toLowerCase().includes(attQuery) || s.id.toLowerCase().includes(attQuery)
+      );
+
+      document.getElementById("coachAttendanceList").innerHTML = filteredAtt.map(s => {
+        const present = (s.attendance || []).includes(attDate);
+        return `<div class="att-row ${present ? "is-present" : ""}">
+          <div class="att-left">
+            <div class="att-name">${studentLinkHTML(s.id, s.name)}</div>
+            <div class="att-meta">
+              ${beltBadgeHTML(s.belt)}
+              <span class="badge ${s.credits > 0 ? "badge-verified" : "badge-pending"}">${s.credits} cr</span>
+              ${Number(s.owed || 0) > 0 ? `<span class="badge badge-med">Owes ${formatGBP(s.owed)}</span>` : ""}
+            </div>
+          </div>
+          <button class="att-action-btn ${present ? "btn-success" : "btn-primary"}" onclick="toggleAttendance('${esc(s.id)}')">
+            ${present ? "✓ Present" : "Mark Present"}
+          </button>
+        </div>`;
+      }).join("");
+
+      // 1B. PRIOR CLASS MATRIX & 2-MONTH ANALYTICS
+      const cutoff60 = new Date();
+      cutoff60.setDate(cutoff60.getDate() - 60);
+      const cutoffISO = cutoff60.toISOString().slice(0, 10);
+
+      const allDatesSet = new Set();
+      sortedStudents.forEach(s => {
+        (s.attendance || []).forEach(d => {
+          if (d >= cutoffISO) allDatesSet.add(d);
+        });
+      });
+      const recentDates = Array.from(allDatesSet).sort().reverse(); // Newest date column first
+
+      const sessionCounts = recentDates.map(d => ({
+        date: d,
+        count: sortedStudents.filter(s => (s.attendance || []).includes(d)).length
+      }));
+
+      const totalTurns = sessionCounts.reduce((sum, x) => sum + x.count, 0);
+      const avgTurnout = sessionCounts.length ? (totalTurns / sessionCounts.length).toFixed(1) : "0";
+      const avgClubRate = sortedStudents.length
+        ? Math.round(sortedStudents.reduce((sum, s) => sum + getRolling2MonthStats(s).pct, 0) / sortedStudents.length)
+        : 0;
+
+      document.getElementById("analyticsAvgTurnout").textContent = avgTurnout;
+      document.getElementById("analyticsClubRate").textContent = `${avgClubRate}%`;
+      document.getElementById("analyticsSessionCount").textContent = sessionCounts.length;
+
+      const maxBar = Math.max(1, ...sessionCounts.map(x => x.count));
+      const chartAsc = sessionCounts.slice().reverse();
+      document.getElementById("attendanceChartBars").innerHTML = chartAsc.length
+        ? chartAsc.map(item => {
+            const hPct = Math.max(8, Math.round((item.count / maxBar) * 100));
+            return `<div class="chart-col">
+              <div class="chart-val">${item.count}</div>
+              <div class="chart-bar" style="height:${hPct}%;"></div>
+              <div class="chart-lbl">${esc(item.date.slice(5))}</div>
+            </div>`;
+          }).join("")
+        : `<div style="color:var(--muted);font-size:13px;padding:12px;">No sessions recorded in the last 2 months yet.</div>`;
+
+      document.getElementById("priorMatrixHead").innerHTML = `<tr>
+        <th>Student (Belt Order)</th>
+        ${recentDates.map(d => `<th class="matrix-cell">${esc(d.slice(5))}</th>`).join("")}
+      </tr>`;
+
+      document.getElementById("priorMatrixBody").innerHTML = sortedStudents.map(s => `<tr>
+        <td>
+          ${studentLinkHTML(s.id, s.name)}<br />
+          ${beltBadgeHTML(s.belt)}
+        </td>
+        ${recentDates.map(d => {
+          const hit = (s.attendance || []).includes(d);
+          return `<td class="matrix-cell ${hit ? "matrix-yes" : "matrix-no"}">${hit ? "✓" : "—"}</td>`;
+        }).join("")}
+      </tr>`).join("");
+
+      // Queries table on attendance page
+      const allQueries = state.attendanceQueries || [];
+      document.getElementById("coachAttQueriesBody").innerHTML = allQueries.length
+        ? allQueries.map(q => `<tr>
+            <td>${studentLinkHTML(q.studentId, q.studentName)}</td>
+            <td>${esc(q.date)}</td>
+            <td><strong>${esc(q.requestType)}</strong></td>
+            <td>${esc(q.note)}</td>
+            <td><span class="badge ${q.status === "resolved" ? "badge-verified" : "badge-pending"}">${esc(q.status)}</span></td>
+            <td class="row-actions">
+              <button class="btn-secondary btn-sm" onclick="jumpToAttendanceDate('${esc(q.date)}')">Jump to Date</button>
+              ${q.status === "pending" ? `<button class="btn-success btn-sm" onclick="resolveAttendanceQuery('${esc(q.id)}', 'resolved')">Resolve</button>` : ""}
+              <button class="btn-danger btn-sm" onclick="deleteAttendanceQuery('${esc(q.id)}')">Delete</button>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">No student queries right now.</td></tr>`;
+
+      // 2. ROSTER TAB (WITH STARTED DATE & ROLLING 2-MONTH ATTENDANCE)
+      const rSearch = (document.getElementById("rosterSearch").value || "").toLowerCase();
+      const rBelt = document.getElementById("rosterBeltFilter").value;
+      const rosterList = sortedStudents.filter(s => {
+        const matchBelt = rBelt === "all" || s.belt === rBelt;
+        const hay = `${s.name} ${s.id} ${s.belt} ${s.medical} ${s.emergency}`.toLowerCase();
+        return matchBelt && hay.includes(rSearch);
+      });
+
+      document.getElementById("coachRosterBody").innerHTML = rosterList.map(s => {
+        const hasMed = s.medical && s.medical.toLowerCase() !== "none";
+        const rolling = getRolling2MonthStats(s);
+        return `<tr>
+          <td>
+            ${studentLinkHTML(s.id, s.name)}<br />
+            <span style="font-size:12px;color:var(--muted);">ID: ${esc(s.id)} • PIN: ${esc(s.pin)}</span>
+            <div style="margin-top:6px;">
+              <label style="font-size:11px;margin-bottom:2px;">Started Training</label>
+              <input type="date" value="${esc(s.startedDate || "")}" style="margin:0;padding:4px 7px;font-size:12px;" onchange="updateStudentStartDate('${esc(s.id)}', this.value)" />
+            </div>
+          </td>
+          <td>
+            ${beltBadgeHTML(s.belt)}
+            <select style="margin-top:6px;margin-bottom:0;padding:5px 8px;font-size:12.5px;" onchange="updateStudentBelt('${esc(s.id)}', this.value)">
+              ${BELTS_HIGH_TO_LOW.map(b => `<option value="${esc(b.name)}" ${b.name === s.belt ? "selected" : ""}>${esc(b.name)}</option>`).join("")}
+            </select>
+          </td>
+          <td>
+            <strong>${rolling.pct}%</strong> (${rolling.attended}/${rolling.expected})<br />
+            <span style="font-size:11.5px;color:var(--muted);">Rolling 2 mos (2/wk)</span>
+          </td>
+          <td>
+            <strong>${s.credits}</strong> credits<br />
+            ${Number(s.owed || 0) > 0 ? `<span style="color:var(--red);font-weight:700;">Owes ${formatGBP(s.owed)}</span>` : `<span style="color:var(--green);font-size:12px;">Settled</span>`}
+            <div class="row-actions" style="margin-top:5px;">
+              <button class="btn-secondary btn-sm" onclick="adjustCredits('${esc(s.id)}', 1)">+1</button>
+              <button class="btn-secondary btn-sm" onclick="adjustCredits('${esc(s.id)}', 4)">+4</button>
+              <button class="btn-secondary btn-sm" onclick="adjustCredits('${esc(s.id)}', -1)">-1</button>
+            </div>
+          </td>
+          <td>
+            <div style="font-size:12px;"><strong>Emergency:</strong> ${esc(s.emergency)}</div>
+            <div style="font-size:12px;margin-top:3px;"><strong>Medical:</strong> ${hasMed ? `<span class="badge badge-med">${esc(s.medical)}</span>` : esc(s.medical)}</div>
+          </td>
+          <td class="row-actions">
+            <button class="btn-secondary btn-sm" onclick="openStudentProfile('${esc(s.id)}')">Profile</button>
+            <button class="btn-danger btn-sm" onclick="deleteStudent('${esc(s.id)}')">Remove</button>
+          </td>
+        </tr>`;
+      }).join("");
+
+      // 3. GRADINGS & EQUIPMENT TAB
+      document.getElementById("coachGradingEventsList").innerHTML = state.gradingEvents.map(ev => {
+        const eventRegs = (state.gradingRegistrations || []).filter(r => r.eventId === ev.id);
+        return `<div class="card" style="padding:14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;">${esc(ev.title)} (${esc(ev.date)}) — ${formatGBP(ev.price || 14)}</h3>
+              <div style="font-size:12.5px;color:var(--muted);">${esc(ev.notes || "No extra notes")}</div>
+            </div>
+            <button class="btn-sm ${ev.isOpen ? "btn-success" : "btn-secondary"}" onclick="toggleGradingEventOpen('${esc(ev.id)}')">
+              ${ev.isOpen ? "OPEN (Tap to Close)" : "Closed (Tap to Open)"}
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Candidate</th><th>Current &rarr; Target</th><th>Photo Consent</th><th>Accommodations</th><th>Fee</th></tr></thead>
+              <tbody>
+                ${eventRegs.length ? eventRegs.map(r => `<tr>
+                  <td>${studentLinkHTML(r.studentId, r.studentName)}</td>
+                  <td>${esc(r.currentBelt)} &rarr; <strong>${esc(r.targetBelt)}</strong></td>
+                  <td>${esc(r.photoConsent)}</td>
+                  <td>${esc(r.requests || "None")}</td>
+                  <td><span class="badge badge-verified">${formatGBP(r.amount)}</span></td>
+                </tr>`).join("") : `<tr><td colspan="5" style="color:var(--muted);">No candidates signed up for this grading yet.</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("coachEquipmentEditor").innerHTML = Object.values(state.equipmentCatalog).map(item => `
+        <div class="card" style="padding:12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>${esc(item.name)}</strong>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <label style="margin:0;">Price (£):</label>
+              <input type="number" step="0.50" id="coach-eq-price-${esc(item.id)}" value="${Number(item.pricePounds)}" style="width:90px;margin:0;padding:5px 8px;" />
+            </div>
+          </div>
+          <div class="grid-4">
+            ${(item.sizes || []).map(sz => `<div>
+              <label style="font-size:11.5px;">Size ${esc(sz)} Stock</label>
+              <input type="number" min="0" id="coach-eq-stock-${esc(item.id)}-${esc(sz)}" value="${Number(item.stockBySize?.[sz] ?? 0)}" style="margin:0;padding:6px 8px;" />
+            </div>`).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("coachEquipmentOrdersBody").innerHTML = (state.equipmentOrders || []).length
+        ? state.equipmentOrders.map(o => `<tr>
+            <td>${esc(o.date)}</td>
+            <td>${studentLinkHTML(o.studentId, o.studentName)}</td>
+            <td>${esc(o.itemName)}</td>
+            <td>${esc(o.size)}</td>
+            <td>${formatGBP(o.amount)}</td>
+            <td><span class="badge ${o.status === "handed_over" ? "badge-verified" : "badge-pending"}">${esc(o.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">No equipment orders logged yet.</td></tr>`;
+
+      // 4 & 5. PAYMENTS & EXPENSES
+      const stuSelect = document.getElementById("coachPayStudent");
+      const prevSelected = stuSelect.value;
+      stuSelect.innerHTML = sortedStudents.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join("");
+      if (prevSelected) stuSelect.value = prevSelected;
+
+      const allPayments = state.payments || [];
+      const allExpenses = state.expenses || [];
+      const monthKeysSet = new Set([todayISO().slice(0, 7)]);
+      allPayments.forEach(p => { if (p.date && p.date.length >= 7) monthKeysSet.add(p.date.slice(0, 7)); });
+      allExpenses.forEach(e => { if (e.date && e.date.length >= 7) monthKeysSet.add(e.date.slice(0, 7)); });
+      const sortedMonths = Array.from(monthKeysSet).sort().reverse();
+
+      const periodSelectA = document.getElementById("financePeriod");
+      const periodSelectB = document.getElementById("expPeriod");
+      const currentSelectedPeriod = periodSelectA.value || "current";
+
+      const buildPeriodOptions = (selectedVal) => {
+        const curYm = todayISO().slice(0, 7);
+        const prevMonths = sortedMonths.filter(ym => ym !== curYm);
+        return [
+          `<option value="current" ${selectedVal === "current" ? "selected" : ""}>Current Month (${formatMonthLabel(curYm)})</option>`,
+          `<option value="all" ${selectedVal === "all" ? "selected" : ""}>All Time</option>`,
+          ...prevMonths.map(ym => `<option value="${esc(ym)}" ${selectedVal === ym ? "selected" : ""}>Previous: ${esc(formatMonthLabel(ym))}</option>`)
+        ].join("");
+      };
+
+      periodSelectA.innerHTML = buildPeriodOptions(currentSelectedPeriod);
+      periodSelectB.innerHTML = buildPeriodOptions(currentSelectedPeriod);
+
+      const activePeriod = periodSelectA.value;
+      const matchesPeriod = (dateStr) => {
+        if (activePeriod === "all") return true;
+        const targetYm = activePeriod === "current" ? todayISO().slice(0, 7) : activePeriod;
+        return String(dateStr || "").startsWith(targetYm);
+      };
+
+      const periodPayments = allPayments.filter(p => matchesPeriod(p.date));
+      const expensesList = allExpenses.filter(e => matchesPeriod(e.date));
+      const verifiedIn = periodPayments.filter(p => p.status === "verified").reduce((sum, p) => sum + Number(p.amount || 0), 0);
+      const pendingIn = periodPayments.filter(p => p.status !== "verified").reduce((sum, p) => sum + Number(p.amount || 0), 0);
+      const totalOut = expensesList.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const netBalance = verifiedIn - totalOut;
+
+      const periodLabel = activePeriod === "all"
+        ? "All Time"
+        : activePeriod === "current"
+          ? `Current Month (${formatMonthLabel(todayISO().slice(0, 7))})`
+          : formatMonthLabel(activePeriod);
+
+      const studentsOwedList = sortedStudents.filter(s => Number(s.owed || 0) > 0);
+      const totalOwedToMe = studentsOwedList.reduce((sum, s) => sum + Number(s.owed || 0), 0);
+
+      document.getElementById("financePeriodBanner").textContent = `Showing summary for: ${periodLabel}`;
+      document.getElementById("coachFundsIn").textContent = formatGBP(verifiedIn);
+      document.getElementById("coachOwedToMe").textContent = formatGBP(totalOwedToMe);
+      document.getElementById("coachOwedCountNote").textContent = `${studentsOwedList.length} ${studentsOwedList.length === 1 ? "student" : "students"} with balance owed`;
+
+      document.getElementById("owedToMeBody").innerHTML = studentsOwedList.length
+        ? studentsOwedList.map(s => `<tr>
+            <td>${studentLinkHTML(s.id, s.name)}</td>
+            <td>${beltBadgeHTML(s.belt)}</td>
+            <td>${s.credits}</td>
+            <td style="color:var(--red);font-weight:700;">${formatGBP(s.owed)}</td>
+            <td><span style="color:var(--muted);">Unpaid sessions</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="color:var(--green);font-weight:600;">All student balances are settled.</td></tr>`;
+
+      document.getElementById("coachFundsPendingNote").textContent = `Pending: ${formatGBP(pendingIn)}`;
+      document.getElementById("coachExpensesOut").textContent = formatGBP(totalOut);
+      document.getElementById("coachExpenseCountNote").textContent = `${expensesList.length} entries`;
+      const netEl = document.getElementById("coachNetBalance");
+      netEl.textContent = formatGBP(netBalance);
+      netEl.className = "stat-val " + (netBalance >= 0 ? "good" : "owed");
+
+      document.getElementById("expTabIncome").textContent = formatGBP(verifiedIn);
+      document.getElementById("expTabTotal").textContent = formatGBP(totalOut);
+      const expNetEl = document.getElementById("expTabNet");
+      expNetEl.textContent = formatGBP(netBalance);
+      expNetEl.className = "stat-val " + (netBalance >= 0 ? "good" : "owed");
+
+      document.getElementById("monthlySummaryBody").innerHTML = sortedMonths.map(ym => {
+        const mInc = allPayments.filter(p => p.status === "verified" && String(p.date || "").startsWith(ym)).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+        const mExp = allExpenses.filter(e => String(e.date || "").startsWith(ym)).reduce((sum, e) => sum + Number(e.amount || 0), 0);
+        const mNet = mInc - mExp;
+        const isCurrent = ym === todayISO().slice(0, 7);
+        const targetVal = isCurrent ? "current" : ym;
+        const isSelected = activePeriod === ym || (isCurrent && activePeriod === "current");
+        return `<tr>
+          <td><strong>${esc(formatMonthLabel(ym))}</strong></td>
+          <td style="color:var(--green);font-weight:700;">${formatGBP(mInc)}</td>
+          <td style="color:var(--red);font-weight:700;">-${formatGBP(mExp)}</td>
+          <td style="font-weight:700;color:${mNet >= 0 ? "var(--green)" : "var(--red)"};">${formatGBP(mNet)}</td>
+          <td><button class="btn-sm ${isSelected ? "btn-primary" : "btn-secondary"}" onclick="selectFinanceMonth('${esc(targetVal)}')">${isSelected ? "Viewing" : "View"}</button></td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("coachExpensesBody").innerHTML = expensesList.length
+        ? expensesList.map(e => `<tr>
+            <td>${esc(e.date)}</td>
+            <td><strong>${esc(e.category)}</strong></td>
+            <td>${esc(e.payee)}</td>
+            <td style="color:var(--red);font-weight:700;">-${formatGBP(e.amount)}</td>
+            <td>${esc(e.method)}${e.note ? ` (${esc(e.note)})` : ""}</td>
+            <td><button class="btn-danger btn-sm" onclick="deleteExpense('${esc(e.id)}')">Delete</button></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">No expenses logged for ${esc(periodLabel)}.</td></tr>`;
+
+      const pFilter = document.getElementById("payFilter").value;
+      const pays = periodPayments.filter(p => pFilter === "all" || p.status === pFilter);
+      document.getElementById("coachPaymentsBody").innerHTML = pays.length
+        ? pays.map(p => `<tr>
+            <td>${esc(p.date)}</td>
+            <td>${studentLinkHTML(p.studentId)}</td>
+            <td>${esc(p.description || p.category || "Payment")}</td>
+            <td>${formatGBP(p.amount)}</td>
+            <td>+${esc(p.credits)}</td>
+            <td><span class="badge ${p.status === "verified" ? "badge-verified" : "badge-pending"}">${esc(p.status)}</span></td>
+            <td class="row-actions">
+              ${p.status === "pending" ? `<button class="btn-success btn-sm" onclick="verifyPayment('${esc(p.id)}')">Verify</button>` : ""}
+              <button class="btn-danger btn-sm" onclick="deletePayment('${esc(p.id)}')">Delete</button>
+            </td>
+          </tr>`).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">No payments match filter.</td></tr>`;
+
+      document.getElementById("setSinglePrice").value = state.settings.singlePrice;
+      document.getElementById("setPack4Price").value = state.settings.pack4Price;
+    }
+
+    function checkStripeReturnBanner() {
+      const params = new URLSearchParams(window.location.search);
+      const status = params.get("stripe_status");
+      const category = params.get("category");
+      if (!status) return;
+
+      if (status === "success") {
+        const msg =
+          category === "grading"
+            ? "Your grading registration and payment are confirmed! Your coach can now see your entry."
+            : category === "equipment"
+            ? "Your equipment order payment is confirmed! Your coach will bring your gear to class."
+            : "Your lesson payment is confirmed and your class credits have been updated.";
+        showCenterModal({
+          badge: "Stripe Payment Confirmed",
+          title: "Payment Complete",
+          message: msg,
+          tone: "success"
+        });
+      } else if (status === "cancelled") {
+        showCenterModal({
+          badge: "Payment Cancelled",
+          title: "Checkout Cancelled",
+          message: "No money was taken. You can complete your purchase anytime.",
+          tone: "low"
+        });
+      }
+
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+
+    (function init() {
+      const today = todayISO();
+      ["attDate", "coachPayDate", "expDate", "attQueryDate", "newStuStartDate", "newGradingDate"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+      });
+      const beltOptions = BELTS_HIGH_TO_LOW.map(b => `<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("");
+      document.getElementById("newStuBelt").innerHTML = BELTS_HIGH_TO_LOW.slice().reverse().map(b => `<option value="${esc(b.name)}">${esc(b.name)}</option>`).join("");
+      document.getElementById("rosterBeltFilter").innerHTML = `<option value="all">All Belts</option>` + beltOptions;
+      renderAll();
+      checkStripeReturnBanner();
+    })();
+  </script>
+</body>
+</html>
