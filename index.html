@@ -640,7 +640,7 @@
           <span class="dot warn" id="cloudDot"></span>
           <span id="cloudStatusText">Connecting Cloud...</span>
         </div>
-        <button class="btn-ghost btn-sm" id="quickPreviewBtn" onclick="quickPreviewToggle()">Preview Coach</button>
+        
         <button class="btn-secondary btn-sm hidden" id="logoutBtn" onclick="logout()">Sign Out</button>
       </div>
     </div>
@@ -661,7 +661,7 @@
           <input id="loginStudentPin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn-primary" onclick="studentLogin()">Sign In as Student</button>
-            <button class="btn-secondary" onclick="quickDemoStudent()">Demo Student (TKD01)</button>
+            
           </div>
 
           <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
@@ -693,7 +693,7 @@
           <input id="coachPinInput" type="password" maxlength="8" inputmode="numeric" placeholder="Enter Coach PIN (default 1234)" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
             <button class="btn-primary" onclick="coachLogin()">Sign In as Coach</button>
-            <button class="btn-secondary" onclick="quickDemoCoach()">Quick Demo Coach</button>
+            
           </div>
 
           <div class="note-box">
@@ -1941,27 +1941,7 @@ service cloud.firestore {
       }
     }
 
-    function quickDemoStudent() {
-      const first = state.students[0];
-      if (!first) return;
-      session = { role: "student", studentId: first.id };
-      renderAll();
-    }
 
-    function quickDemoCoach() {
-      session = { role: "coach", studentId: null };
-      renderAll();
-    }
-
-    function quickPreviewToggle() {
-      if (session.role === "coach") {
-        const first = state.students[0];
-        session = first ? { role: "student", studentId: first.id } : { role: null, studentId: null };
-      } else {
-        session = { role: "coach", studentId: null };
-      }
-      renderAll();
-    }
 
     function isValidEmail(val) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
@@ -2720,13 +2700,13 @@ service cloud.firestore {
       const stuEl = document.getElementById("studentView");
       const coachEl = document.getElementById("coachView");
       const logoutBtn = document.getElementById("logoutBtn");
-      const previewBtn = document.getElementById("quickPreviewBtn");
+     
 
       authEl.classList.toggle("hidden", session.role !== null);
       stuEl.classList.toggle("hidden", session.role !== "student");
       coachEl.classList.toggle("hidden", session.role !== "coach");
       logoutBtn.classList.toggle("hidden", session.role === null);
-      previewBtn.textContent = session.role === "coach" ? "Preview Student" : "Preview Coach";
+      
 
       if (session.role === "student") renderStudent();
       if (session.role === "coach") renderCoach();
