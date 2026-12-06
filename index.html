@@ -949,3 +949,408 @@
         <button class="tab-btn" data-ctab="expenses" onclick="switchCoachTab('expenses', this)">Expenses</button>
         <button class="tab-btn" data-ctab="syllabus" onclick="switchCoachTab('syllabus', this)">Syllabus</button>
         <button class="tab-btn" data-ctab="settings" onclick
+</div>
+
+      <!-- COACH TAB 0: COACH OVERVIEW LANDING PAGE -->
+      <div id="tab-overview" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Coach Action Overview</h2>
+            <p class="sub" style="margin:0;">Tap any student name anywhere in the app to open their full profile. Here is what needs your attention.</p>
+          </div>
+          <button class="btn-primary btn-sm" onclick="switchCoachTab('attendance')">Open Today's Roll Call</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="stat-box">
+            <div class="stat-label">Equipment Orders</div>
+            <div class="stat-val" id="ovEquipCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Grading Sign-Ups</div>
+            <div class="stat-val good" id="ovGradingCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Open Queries</div>
+            <div class="stat-val owed" id="ovQueryCount">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Recent Registrations</div>
+            <div class="stat-val" id="ovNewStuCount">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">New Equipment Orders</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('gradings-gear')">Manage Gear</button>
+            </div>
+            <div id="ovEquipList"></div>
+          </div>
+
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Grading Sign-Ups</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('gradings-gear')">Manage Gradings</button>
+            </div>
+            <div id="ovGradingList"></div>
+          </div>
+
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Student Queries</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('attendance')">Go to Attendance</button>
+            </div>
+            <div id="ovQueriesList"></div>
+          </div>
+
+          <div class="card alt" style="padding:14px;margin-bottom:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <h3 style="margin:0;">Recent Student Registrations</h3>
+              <button class="btn-secondary btn-sm" onclick="switchCoachTab('roster')">Full Roster</button>
+            </div>
+            <div id="ovNewStudentsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH TAB 1: ATTENDANCE (REGISTER VIEW + PRIOR CLASS MATRIX & 2-MONTH ANALYTICS) -->
+      <div id="tab-attendance" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div>
+            <h2>Attendance &amp; Class History</h2>
+            <p class="sub" style="margin:0;">Switch between live mobile roll call and the prior class attendance matrix &amp; 2-month analytics.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary btn-sm" id="attSubRegisterBtn" onclick="switchAttendanceSubView('register')">Register View</button>
+            <button class="btn-secondary btn-sm" id="attSubHistoryBtn" onclick="switchAttendanceSubView('history')">Prior Class &amp; Analytics</button>
+          </div>
+        </div>
+
+        <!-- SUBVIEW A: REGISTER VIEW -->
+        <div id="attSubRegister">
+          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
+            <div>
+              <label for="attDate">Session Date</label>
+              <input id="attDate" type="date" style="margin:0;" onchange="renderCoach()" />
+            </div>
+            <div style="flex:1;min-width:170px;">
+              <label for="attSearch">Filter Student</label>
+              <input id="attSearch" placeholder="Search name or belt..." style="margin:0;" oninput="renderCoach()" />
+            </div>
+          </div>
+
+          <div class="att-list" id="coachAttendanceList"></div>
+        </div>
+
+        <!-- SUBVIEW B: PRIOR CLASS MATRIX & 2-MONTH ANALYTICS -->
+        <div id="attSubHistory" class="hidden">
+          <div class="card alt" style="padding:14px;margin-bottom:16px;">
+            <h3>2-Month Attendance Analytics (2 Classes / Week)</h3>
+            <p class="sub" style="margin-bottom:10px;">Session turnout across recorded classes in the rolling 2-month window (17 expected sessions).</p>
+            <div class="grid-3" style="margin-bottom:12px;">
+              <div class="stat-box">
+                <div class="stat-label">Avg Turnout / Class</div>
+                <div class="stat-val" id="analyticsAvgTurnout">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Club 2-Month Avg Rate</div>
+                <div class="stat-val good" id="analyticsClubRate">0%</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Sessions Logged (2 Mo)</div>
+                <div class="stat-val" id="analyticsSessionCount">0</div>
+              </div>
+            </div>
+            <div class="chart-bars" id="attendanceChartBars"></div>
+          </div>
+
+          <h3>Prior Class Attendance Matrix (Dates &times; Students)</h3>
+          <p class="sub">Ordered by belt rank (highest at top). Green ticks show attended dates.</p>
+          <div class="table-wrap">
+            <table>
+              <thead id="priorMatrixHead"></thead>
+              <tbody id="priorMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px;margin-top:18px;margin-bottom:0;">
+          <h3>Student Lesson &amp; Attendance Queries</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Date</th><th>Type</th><th>Message</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="coachAttQueriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH TAB 2: ROSTER, BELTS, STARTED DATE & 2-MONTH ROLLING ATTENDANCE -->
+      <div id="tab-roster" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Roster, Belts &amp; Rolling 2-Month Attendance</h2>
+            <p class="sub" style="margin:0;">Rolling 2-month attendance assumes 2 classes/week (17 sessions over 60 days). Click any name for their full profile.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="rosterSearch" placeholder="Search name, belt, medical..." style="width:200px;margin:0;" oninput="renderCoach()" />
+            <select id="rosterBeltFilter" style="width:auto;margin:0;" onchange="renderCoach()">
+              <option value="all">All Belts</option>
+            </select>
+            <button class="btn-secondary btn-sm" onclick="exportCSV()">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px;margin-bottom:16px;">
+          <h3>Add New Student</h3>
+          <div class="grid-3">
+            <div><label>Full Name *</label><input id="newStuName" placeholder="e.g. Jordan Lee" /></div>
+            <div><label>Email Address *</label><input id="newStuEmail" type="email" placeholder="e.g. jordan.lee@nhs.net" /></div>
+            <div><label>4-Digit PIN *</label><input id="newStuPin" maxlength="4" placeholder="e.g. 4321" /></div>
+          </div>
+          <div class="grid-4">
+            <div><label>Starting Belt</label><select id="newStuBelt"></select></div>
+            <div><label>Started Training</label><input id="newStuStartDate" type="date" /></div>
+            <div><label>Emergency Contact</label><input id="newStuEmergency" placeholder="Name &amp; Phone" /></div>
+            <div><label>Medical Notes</label><input id="newStuMedical" placeholder="Allergies, asthma, or None" /></div>
+          </div>
+          <button class="btn-primary" onclick="coachAddStudent()">Add Student to Roster</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student &amp; Started Date</th>
+                <th>Belt Rank</th>
+                <th>2-Mo Rolling Attendance</th>
+                <th>Credits / Owed</th>
+                <th>Emergency &amp; Medical</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="coachRosterBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COACH TAB 3: GRADINGS (PER-EVENT) & EQUIPMENT STOCK/PRICES -->
+      <div id="tab-gradings-gear" class="card hidden">
+        <div class="card alt" style="padding:16px;">
+          <h2>Grading Sessions (Create &amp; Toggle Events)</h2>
+          <p class="sub">Set up each grading as its own event. Only the active/open grading event appears to students for sign-up and £14 payment.</p>
+
+          <div class="grid-3">
+            <div>
+              <label for="newGradingTitle">New Grading Title *</label>
+              <input id="newGradingTitle" placeholder="e.g. Spring 2027 Coloured Belt Grading" />
+            </div>
+            <div>
+              <label for="newGradingDate">Grading Date *</label>
+              <input id="newGradingDate" type="date" />
+            </div>
+            <div>
+              <label for="newGradingPrice">Grading Fee (£)</label>
+              <input id="newGradingPrice" type="number" step="0.50" value="14" />
+            </div>
+          </div>
+          <label for="newGradingNotes">Grading Notes / Venue Info (optional)</label>
+          <input id="newGradingNotes" placeholder="e.g. Arrive 15 mins early in full white dobok" />
+          <label style="display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer;">
+            <input id="newGradingOpenNow" type="checkbox" checked style="width:auto;margin:0;" />
+            <span>Open this grading immediately (closes any previously open grading)</span>
+          </label>
+          <button class="btn-primary" onclick="createGradingEvent()">Create Grading Event</button>
+
+          <div style="margin-top:16px;" id="coachGradingEventsList"></div>
+        </div>
+
+        <div class="card alt" style="padding:16px;margin-bottom:0;">
+          <h2>Equipment Prices &amp; Stock by Size</h2>
+          <p class="sub">Update prices and stock counts for Doboks (150–190), Body Protectors (2–4), and Protective Gear/Paddles (Small/Medium/Large).</p>
+          <div id="coachEquipmentEditor"></div>
+          <button class="btn-primary" style="width:100%;margin-top:8px;" onclick="saveCoachEquipmentCatalog()">Save Equipment Stock &amp; Prices</button>
+
+          <h3 style="margin-top:18px;">Recent Student Equipment Orders</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Student</th><th>Item</th><th>Size</th><th>Paid</th><th>Status</th></tr></thead>
+              <tbody id="coachEquipmentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- COACH TAB 4: PAYMENTS & FUNDS -->
+      <div id="tab-payments" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Payments, Funds &amp; Verification</h2>
+            <p class="sub" style="margin:0;">Track verified income paid in, pending payments, expenses paid out, and net club funds.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="financePeriod" style="width:auto;margin:0;" onchange="syncFinancePeriod(this.value)">
+              <option value="current">Current Month</option>
+              <option value="all">All Time</option>
+            </select>
+            <select id="payFilter" style="width:auto;margin:0;" onchange="renderCoach()">
+              <option value="all">All Payments</option>
+              <option value="pending">Pending Verification</option>
+              <option value="verified">Verified Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">Verified Funds Paid In</div>
+            <div class="stat-val good" id="coachFundsIn">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="coachFundsPendingNote">Pending: £0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Money Owed to You (Unpaid Classes)</div>
+            <div class="stat-val owed" id="coachOwedToMe">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="coachOwedCountNote">0 students with balance owed</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Expenses Paid Out</div>
+            <div class="stat-val owed" id="coachExpensesOut">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;" id="coachExpenseCountNote">0 entries</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Net Club Balance</div>
+            <div class="stat-val" id="coachNetBalance">£0</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px;">Verified income minus expenses</div>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Money Owed to You by Students</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Belt</th><th>Credits</th><th>Owed Balance</th><th>Pending Payments</th></tr></thead>
+              <tbody id="owedToMeBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Log Verified Payment Directly</h3>
+          <div class="grid-3">
+            <div>
+              <label for="coachPayStudent">Student</label>
+              <select id="coachPayStudent"></select>
+            </div>
+            <div>
+              <label for="coachPayPreset">Package</label>
+              <select id="coachPayPreset" onchange="coachPresetChanged()">
+                <option value="single">Single Class (£11 / 1 credit)</option>
+                <option value="pack4">4-Class Pack (£38 / 4 credits)</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div>
+              <label for="coachPayDate">Date</label>
+              <input id="coachPayDate" type="date" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label for="coachPayAmount">Amount (£)</label>
+              <input id="coachPayAmount" type="number" value="11" />
+            </div>
+            <div>
+              <label for="coachPayCredits">Credits to Add</label>
+              <input id="coachPayCredits" type="number" value="1" />
+            </div>
+            <div>
+              <label for="coachPayMethod">Method</label>
+              <select id="coachPayMethod">
+                <option value="Stripe">Stripe</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="coachLogPayment()">Add Verified Payment</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Category</th><th>Amount</th><th>Credits</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="coachPaymentsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COACH TAB 5: EXPENSES & RENT -->
+      <div id="tab-expenses" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Club Expenses &amp; Rent Log</h2>
+            <p class="sub" style="margin:0;">Record venue/hall rent, equipment, grading fees, insurance, and other club outgoings.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="expPeriod" style="width:auto;margin:0;" onchange="syncFinancePeriod(this.value)">
+              <option value="current">Current Month</option>
+              <option value="all">All Time</option>
+            </select>
+            <button class="btn-secondary btn-sm" onclick="exportFinanceCSV()">Export Finance CSV</button>
+          </div>
+        </div>
+
+        <div id="financePeriodBanner" style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px;">Showing: Current Month</div>
+        <div class="grid-3" style="margin-bottom:16px;">
+          <div class="stat-box">
+            <div class="stat-label">Verified Income</div>
+            <div class="stat-val good" id="expTabIncome">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Expenses</div>
+            <div class="stat-val owed" id="expTabTotal">£0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Net Balance</div>
+            <div class="stat-val" id="expTabNet">£0</div>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Monthly Breakdown</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Month</th><th>Verified Income</th><th>Expenses</th><th>Net</th><th>Action</th></tr></thead>
+              <tbody id="monthlySummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card alt" style="padding:14px 16px;margin-bottom:16px;">
+          <h3>Log a Club Expense</h3>
+          <div class="grid-3">
+            <div>
+              <label for="expDate">Date</label>
+              <input id="expDate" type="date" />
+            </div>
+            <div>
+              <label for="expCategory">Category</label>
+              <select id="expCategory">
+                <option value="Hall / Venue Rent">Hall / Venue Rent</option>
+                <option value="Equipment &amp; Pads">Equipment &amp; Pads</option>
+                <option value="Belts &amp; Gradings">Belts &amp; Gradings</option>
+                <option value="Insurance &amp; Admin">Insurance &amp; Admin</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="expAmount">Amount (£)</label>
+              <input id="expAmount" type="number" min="0.01" step="0.01" placeholder="e.g. 60" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label for="expPayee">Paid To / Venue</label>
+              <input id="expPayee" placeholder="e.g. St Paul's Church" />
+            </div>
