@@ -640,47 +640,61 @@
   <main>
     <!-- ======================================================================
          AUTH / SIGN IN VIEW
-         ====================================================================== -->
-    <section id="authView">
+  <section id="authView">
       <div class="grid-2">
         <div class="card">
           <h2>Student Portal Login</h2>
-          <p class="sub">Sign in with your assigned Student ID (or Email) and 4-digit PIN to view your credits, gradings, equipment, and attendance.</p>
-          <label for="loginStudentId">Student ID or Email Address</label>
-          <input id="loginStudentId" placeholder="e.g. TKD01 or maya.patel@example.org" autocomplete="username" />
-          <label for="loginStudentPin">4-Digit PIN</label>
-          <input id="loginStudentPin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" />
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <p class="sub">Sign in with your email address and password to view your credits, gradings, equipment, and attendance.</p>
+
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="e.g. maya.patel@example.org" autocomplete="username" />
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Your password" autocomplete="current-password" />
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button class="btn-primary" onclick="studentLogin()">Sign In as Student</button>
+            <button type="button" class="link-btn" onclick="sendAuthPasswordReset()">Forgot Password?</button>
           </div>
 
           <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+
           <h3>New Student Self-Registration</h3>
-          <p class="sub">Create your PIN-protected club profile.</p>
+          <p class="sub">Create your account (minimum 6 characters for the password).</p>
+
           <div class="grid-2" style="gap:10px;">
             <div>
               <label for="regName">Full Name *</label>
               <input id="regName" placeholder="e.g. Alex Taylor" />
             </div>
             <div>
-              <label for="regPin">Choose 4-Digit PIN *</label>
-              <input id="regPin" type="password" maxlength="4" inputmode="numeric" placeholder="4 digits" />
+              <label for="regPassword">Password (6+ chars) *</label>
+              <input id="regPassword" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password" />
             </div>
           </div>
+
           <label for="regEmail">Email Address *</label>
-          <input id="regEmail" type="email" placeholder="e.g. alex.taylor@nhs.net" />
+          <input id="regEmail" type="email" placeholder="e.g. alex.taylor@nhs.net" autocomplete="email" />
+
           <label for="regEmergency">Emergency Contact (Name &amp; Phone)</label>
           <input id="regEmergency" placeholder="e.g. Sam Taylor - 07700 900123" />
+
           <label for="regMedical">Medical Conditions / Notes (optional)</label>
           <input id="regMedical" placeholder="e.g. Asthma inhaler in bag / None" />
+
           <button class="btn-secondary" onclick="registerStudent()">Create Student Account</button>
         </div>
 
         <div class="card alt">
           <h2>Coach Admin Portal</h2>
-          <p class="sub">Manage belt-ordered attendance, open or close grading sign-ups, update equipment prices/stock, and verify payments.</p>
-          <label for="coachPinInput">Coach PIN</label>
-          <input id="coachPinInput" type="password" maxlength="8" inputmode="numeric" placeholder="Enter Coach PIN" />
+          <p class="sub">Sign in with the coach email and password you created in Firebase Authentication.</p>
+
+          <label for="coachEmailInput">Coach Email</label>
+          <input id="coachEmailInput" type="email" placeholder="coach@example.org" autocomplete="username" />
+
+          <label for="coachPasswordInput">Coach Password</label>
+          <input id="coachPasswordInput" type="password" placeholder="Enter Coach Password" autocomplete="current-password" />
+
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
             <button class="btn-primary" onclick="coachLogin()">Sign In as Coach</button>
           </div>
@@ -688,7 +702,7 @@
           <div class="note-box">
             <strong>Privacy &amp; Login Help:</strong><br />
             Students only see their own data once signed in.<br />
-            If you forget your PIN or login details, please contact your coach directly at class or via the club group chat.
+            If a student forgets their password, they can enter their email on the left and click <strong>Forgot Password?</strong>.
           </div>
         </div>
       </div>
