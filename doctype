@@ -222,7 +222,6 @@
       border-radius: 8px;
     }
 
-    /* Responsive Wrapping Tabs (Zero Horizontal Scroll on Mobile & Desktop) */
     .tabs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -310,7 +309,6 @@
 
     .link-btn:hover { color: var(--teal); }
 
-    /* Mobile-First Belt-Sorted Attendance Rows */
     .att-list {
       display: flex;
       flex-direction: column;
@@ -361,7 +359,6 @@
       font-size: 13px;
     }
 
-    /* Prior Class Matrix & Analytics */
     .matrix-cell {
       text-align: center;
       font-weight: 800;
@@ -515,7 +512,6 @@
     .owed-alert-banner.low { background: #FDE68A; color: #78350F; }
     .owed-alert-banner.high { background: #FECACA; color: #7F1D1D; }
 
-    /* Centred Modal Pop-Up */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -640,7 +636,8 @@
   <main>
     <!-- ======================================================================
          AUTH / SIGN IN VIEW
-  <section id="authView">
+         ====================================================================== -->
+    <section id="authView">
       <div class="grid-2">
         <div class="card">
           <h2>Student Portal Login</h2>
@@ -715,15 +712,15 @@
       <div id="signupWelcomeBox" class="signup-welcome-box hidden" role="region" aria-label="New account login details">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
           <div>
-            <h3>Your Account Is Ready — Save Your Login Details</h3>
-            <p>Sign back in anytime with your <strong>Student ID</strong> or <strong>Email</strong> and your <strong>4-Digit PIN</strong>.</p>
+            <h3>Your Account Is Ready</h3>
+            <p>Sign back in anytime with your <strong>Email Address</strong> and the password you chose.</p>
           </div>
           <button class="btn-secondary btn-sm" onclick="dismissSignupWelcome()">Dismiss</button>
         </div>
         <div class="signup-credentials">
           <div class="cred-chip"><strong>Student ID:</strong> <code id="newAccountIdText"></code></div>
           <div class="cred-chip"><strong>Email:</strong> <code id="newAccountEmailText"></code></div>
-          <div class="cred-chip"><strong>PIN:</strong> <code id="newAccountPinText"></code></div>
+          <div class="cred-chip"><strong>Password:</strong> <code id="newAccountPinText"></code></div>
         </div>
       </div>
 
@@ -754,7 +751,7 @@
         </div>
       </div>
 
-      <!-- Student Section Tabs (Responsive Wrapping Grid) -->
+      <!-- Student Section Tabs -->
       <div class="tabs" id="studentTabs">
         <button class="tab-btn active" data-stab="lessons" onclick="switchStudentTab('lessons', this)">Lessons (£11 / £38)</button>
         <button class="tab-btn" id="stuGradingTabBtn" data-stab="gradings" onclick="switchStudentTab('gradings', this)">Gradings (£14)</button>
@@ -763,7 +760,7 @@
         <button class="tab-btn" data-stab="syllabus" onclick="switchStudentTab('syllabus', this)">Syllabus</button>
       </div>
 
-      <!-- STUDENT TAB 1: LESSON CREDITS (£11 Single / £38 4-Class Pack) -->
+      <!-- STUDENT TAB 1: LESSON CREDITS -->
       <div id="stab-lessons" class="card">
         <h2>Buy Lesson Credits</h2>
         <p class="sub">Purchase single classes or a discounted 4-class pack. Lesson credits apply only to regular training sessions.</p>
@@ -798,7 +795,7 @@
         </div>
       </div>
 
-      <!-- STUDENT TAB 2: GRADINGS (£14 Toggleable Sign-Up Form + Photo Consent) -->
+      <!-- STUDENT TAB 2: GRADINGS -->
       <div id="stab-gradings" class="card hidden">
         <div id="stuGradingClosedNotice">
           <h2>Belt Grading Registration</h2>
@@ -854,7 +851,7 @@
         </div>
       </div>
 
-      <!-- STUDENT TAB 3: EQUIPMENT & GEAR (Separate Checkout & Size Selector) -->
+      <!-- STUDENT TAB 3: EQUIPMENT & GEAR -->
       <div id="stab-equipment" class="card hidden">
         <h2>Club Equipment &amp; Protective Gear</h2>
         <p class="sub">Separate from class credits and gradings. Choose your item and size below to order.</p>
@@ -949,7 +946,7 @@
         <button class="tab-btn" data-ctab="settings" onclick="switchCoachTab('settings', this)">Settings</button>
       </div>
 
-      <!-- COACH TAB 0: COACH OVERVIEW LANDING PAGE -->
+      <!-- COACH TAB 0: OVERVIEW -->
       <div id="tab-overview" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
@@ -1013,7 +1010,7 @@
         </div>
       </div>
 
-      <!-- COACH TAB 1: ATTENDANCE (REGISTER VIEW + PRIOR CLASS MATRIX & 2-MONTH ANALYTICS) -->
+      <!-- COACH TAB 1: ATTENDANCE -->
       <div id="tab-attendance" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
@@ -1026,7 +1023,6 @@
           </div>
         </div>
 
-        <!-- SUBVIEW A: REGISTER VIEW -->
         <div id="attSubRegister">
           <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
             <div>
@@ -1042,7 +1038,6 @@
           <div class="att-list" id="coachAttendanceList"></div>
         </div>
 
-        <!-- SUBVIEW B: PRIOR CLASS MATRIX & 2-MONTH ANALYTICS -->
         <div id="attSubHistory" class="hidden">
           <div class="card alt" style="padding:14px;margin-bottom:16px;">
             <h3>2-Month Attendance Analytics (2 Classes / Week)</h3>
@@ -1085,7 +1080,7 @@
         </div>
       </div>
 
-      <!-- COACH TAB 2: ROSTER, BELTS, STARTED DATE & 2-MONTH ROLLING ATTENDANCE -->
+      <!-- COACH TAB 2: ROSTER -->
       <div id="tab-roster" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
@@ -1102,14 +1097,14 @@
         </div>
 
         <div class="card alt" style="padding:14px;margin-bottom:16px;">
-          <h3>Add New Student</h3>
+          <h3>Add Student Record</h3>
+          <p class="sub" style="margin-bottom:10px;">For self-registered accounts, students appear here automatically. You can also add a record directly below.</p>
           <div class="grid-3">
             <div><label>Full Name *</label><input id="newStuName" placeholder="e.g. Jordan Lee" /></div>
             <div><label>Email Address *</label><input id="newStuEmail" type="email" placeholder="e.g. jordan.lee@nhs.net" /></div>
-            <div><label>4-Digit PIN *</label><input id="newStuPin" maxlength="4" placeholder="e.g. 4321" /></div>
-          </div>
-          <div class="grid-4">
             <div><label>Starting Belt</label><select id="newStuBelt"></select></div>
+          </div>
+          <div class="grid-3">
             <div><label>Started Training</label><input id="newStuStartDate" type="date" /></div>
             <div><label>Emergency Contact</label><input id="newStuEmergency" placeholder="Name &amp; Phone" /></div>
             <div><label>Medical Notes</label><input id="newStuMedical" placeholder="Allergies, asthma, or None" /></div>
@@ -1134,7 +1129,7 @@
         </div>
       </div>
 
-      <!-- COACH TAB 3: GRADINGS (PER-EVENT) & EQUIPMENT STOCK/PRICES -->
+      <!-- COACH TAB 3: GRADINGS & GEAR -->
       <div id="tab-gradings-gear" class="card hidden">
         <div class="card alt" style="padding:16px;">
           <h2>Grading Sessions (Create &amp; Toggle Events)</h2>
@@ -1181,7 +1176,7 @@
         </div>
       </div>
 
-      <!-- COACH TAB 4: PAYMENTS & FUNDS -->
+      <!-- COACH TAB 4: PAYMENTS -->
       <div id="tab-payments" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
@@ -1283,7 +1278,7 @@
         </div>
       </div>
 
-      <!-- COACH TAB 5: EXPENSES & RENT -->
+      <!-- COACH TAB 5: EXPENSES -->
       <div id="tab-expenses" class="card hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
@@ -1376,7 +1371,7 @@
         </div>
       </div>
 
-      <!-- COACH TAB 6: SYLLABUS & POOMSAE MANAGER -->
+      <!-- COACH TAB 6: SYLLABUS -->
       <div id="tab-syllabus" class="card hidden">
         <h2>Syllabus Guides &amp; Poomsae Links</h2>
         <p class="sub">Add or remove PDF syllabus guides and YouTube poomsae links for students. Changes sync live to Firestore.</p>
@@ -1418,16 +1413,14 @@
         <div id="coachSyllabusList"></div>
       </div>
 
-      <!-- COACH TAB 7: CLOUD & SETTINGS -->
+      <!-- COACH TAB 7: SETTINGS -->
       <div id="tab-settings" class="card hidden">
         <h2>Cloud Sync &amp; Club Settings</h2>
-        <p class="sub">Your Firebase configuration is active for real-time sync across mobile and desktop devices.</p>
+        <p class="sub">Your Firebase configuration is active for real-time sync across mobile and desktop devices using Firebase Authentication and scoped Firestore rules.</p>
 
         <div class="grid-2">
           <div class="card alt">
-            <h3>Security &amp; Lesson Pricing</h3>
-            <label for="setCoachPin">Update Coach Admin PIN</label>
-            <input id="setCoachPin" placeholder="New Coach PIN" />
+            <h3>Lesson Pricing &amp; Backups</h3>
             <div class="grid-2" style="gap:10px;">
               <div>
                 <label for="setSinglePrice">Single Class (£)</label>
@@ -1441,18 +1434,41 @@
             <button class="btn-primary" onclick="saveClubSettings()">Save Club Settings</button>
             <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn-secondary btn-sm" onclick="exportJSON()">Download JSON Backup</button>
-              <button class="btn-danger btn-sm" onclick="resetDemoData()">Reset to Sample Data</button>
+              <button class="btn-danger btn-sm" onclick="resetDemoData()">Reset Local Sample Data</button>
             </div>
           </div>
 
           <div class="card alt">
-            <h3>Recommended Firestore Security Rules</h3>
-            <p class="sub">Paste these rules in Firebase Console &rarr; Firestore Database &rarr; Rules:</p>
+            <h3>Active Scoped Firestore Rules</h3>
+            <p class="sub">Use these rules in Firebase Console &rarr; Firestore Database &rarr; Rules:</p>
             <pre class="code-box">rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /clubs/nhs_taekwondo/{document=**} {
-      allow read, write: if true;
+    function isCoach(clubId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/clubs/$(clubId))
+        && request.auth.uid in get(/databases/$(database)/documents/clubs/$(clubId)).data.coachUids;
+    }
+
+    match /clubs/{clubId} {
+      allow read: if true;
+      allow write: if isCoach(clubId);
+
+      match /students/{studentUid} {
+        allow read: if isCoach(clubId) || (request.auth != null && request.auth.uid == studentUid);
+        allow create: if isCoach(clubId) || (request.auth != null && request.auth.uid == studentUid
+                      && request.resource.data.credits == 0
+                      && request.resource.data.owed == 0);
+        allow update: if isCoach(clubId) || (request.auth != null && request.auth.uid == studentUid
+                      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["emergency", "medical"]));
+        allow delete: if isCoach(clubId);
+      }
+
+      match /{subcollection}/{docId} {
+        allow read: if isCoach(clubId)
+                    || (request.auth != null && resource.data.studentUid == request.auth.uid);
+        allow write: if isCoach(clubId);
+      }
     }
   }
 }</pre>
@@ -1462,7 +1478,7 @@ service cloud.firestore {
     </section>
   </main>
 
-  <!-- CENTRED MODAL FOR PURCHASES, LESSON QUERIES & ALERTS -->
+  <!-- CENTRED MODAL -->
   <div class="modal-backdrop hidden" id="centerModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="centerModalTitle" onclick="handleBackdropClose(event, 'centerModalBackdrop')">
     <div class="modal-card" id="centerModalCard">
       <div class="modal-pill" id="centerModalBadge">Confirmed</div>
@@ -1472,7 +1488,7 @@ service cloud.firestore {
     </div>
   </div>
 
-  <!-- STUDENT PROFILE MODAL (CLICK ANY STUDENT NAME ANYWHERE) -->
+  <!-- STUDENT PROFILE MODAL -->
   <div class="modal-backdrop hidden" id="studentProfileBackdrop" role="dialog" aria-modal="true" aria-labelledby="stuProfileName" onclick="handleBackdropClose(event, 'studentProfileBackdrop')">
     <div class="modal-card wide" id="studentProfileCard">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;">
@@ -1487,13 +1503,21 @@ service cloud.firestore {
     </div>
   </div>
 
-  <!-- Firebase SDK -->
+  <!-- Firebase SDK (Auth + Scoped Firestore) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
     import {
-      getFirestore, doc, setDoc, onSnapshot
+      getFirestore, doc, getDoc, setDoc, deleteDoc, collection, query, where, getDocs, onSnapshot
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBcu_bb7JiqbKTz5gx7RZL-2gwS4ykh6g8",
@@ -1505,48 +1529,169 @@ service cloud.firestore {
       measurementId: "G-GWXGF9FPT7"
     };
 
+    const CLUB_ID = "nhs_taekwondo";
+
     try {
       const app = initializeApp(EMBEDDED_FIREBASE_CONFIG);
       try { getAnalytics(app); } catch (e) {}
+
       const db = getFirestore(app);
-      const clubDocRef = doc(db, "clubs", "nhs_taekwondo");
+      const auth = getAuth(app);
+      const clubDocRef = doc(db, "clubs", CLUB_ID);
 
-      window.__cloudSync = {
-        enabled: true,
-        push: async (stateObj) => {
-          try {
-            await setDoc(clubDocRef, { payload: JSON.stringify(stateObj), updatedAt: Date.now() }, { merge: true });
-          } catch (err) {
-            console.warn("Firestore write failed:", err);
-            window.setCloudStatus(false, "Cloud Write Error");
-          }
+      let unsubStudentDoc = null;
+
+      function clearListeners() {
+        if (unsubStudentDoc) {
+          unsubStudentDoc();
+          unsubStudentDoc = null;
         }
-      };
+      }
 
+      async function isUserCoach(uid) {
+        try {
+          const snap = await getDoc(clubDocRef);
+          if (!snap.exists()) return false;
+          const coachUids = Array.isArray(snap.data().coachUids) ? snap.data().coachUids : [];
+          return coachUids.includes(uid);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Public club config (prices, grading events, equipment, syllabus, expenses)
       onSnapshot(clubDocRef, (snap) => {
-        window.setCloudStatus(true, "Cloud Synced (Live)");
-        if (snap.exists() && snap.data().payload) {
-          try {
-            const remoteState = JSON.parse(snap.data().payload);
-            window.applyRemoteState(remoteState);
-          } catch (e) {
-            console.warn("Parse error:", e);
-          }
-        } else {
-          window.__cloudSync.push(window.getAppState());
+        if (window.setCloudStatus) window.setCloudStatus(true, "Cloud Synced (Live)");
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (window.applyPublicClubConfig) {
+          window.applyPublicClubConfig({
+            settings: data.settings,
+            gradingEvents: data.gradingEvents,
+            equipmentCatalog: data.equipmentCatalog,
+            syllabusItems: data.syllabusItems,
+            expenses: data.expenses
+          });
         }
       }, (err) => {
-        console.warn("Firestore listener error:", err);
-        window.setCloudStatus(false, "Local Mode");
+        console.warn("Club config listener error:", err);
+        if (window.setCloudStatus) window.setCloudStatus(false, "Local Mode");
       });
+
+      // Auth session listener
+      onAuthStateChanged(auth, async (user) => {
+        clearListeners();
+        if (!user) {
+          if (window.setAuthSession) window.setAuthSession(null, null);
+          return;
+        }
+
+        const coach = await isUserCoach(user.uid);
+        if (coach) {
+          if (window.setAuthSession) window.setAuthSession("coach", user.uid);
+          try {
+            const [stuSnap, paySnap, ordSnap, gradSnap, qSnap] = await Promise.all([
+              getDocs(collection(db, "clubs", CLUB_ID, "students")),
+              getDocs(collection(db, "clubs", CLUB_ID, "payments")),
+              getDocs(collection(db, "clubs", CLUB_ID, "equipmentOrders")),
+              getDocs(collection(db, "clubs", CLUB_ID, "gradingRegistrations")),
+              getDocs(collection(db, "clubs", CLUB_ID, "attendanceQueries"))
+            ]);
+            if (window.applyCoachScopedData) {
+              window.applyCoachScopedData({
+                students: stuSnap.docs.map(d => ({ uid: d.id, id: d.data().id || d.id, ...d.data() })),
+                payments: paySnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                equipmentOrders: ordSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                gradingRegistrations: gradSnap.docs.map(d => ({ id: d.id, ...d.data() })),
+                attendanceQueries: qSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+              });
+            }
+          } catch (err) {
+            console.warn("Coach scoped fetch error:", err);
+          }
+        } else {
+          if (window.setAuthSession) window.setAuthSession("student", user.uid);
+          const stuRef = doc(db, "clubs", CLUB_ID, "students", user.uid);
+          unsubStudentDoc = onSnapshot(stuRef, (snap) => {
+            if (snap.exists() && window.applyStudentScopedDoc) {
+              window.applyStudentScopedDoc({ uid: snap.id, id: snap.data().id || snap.id, ...snap.data() });
+            }
+          }, (err) => console.warn("Student doc listener error:", err));
+
+          try {
+            const payQ = query(collection(db, "clubs", CLUB_ID, "payments"), where("studentUid", "==", user.uid));
+            const paySnap = await getDocs(payQ);
+            if (window.applyStudentPayments) {
+              window.applyStudentPayments(paySnap.docs.map(d => ({ id: d.id, ...d.data() })));
+            }
+          } catch (err) {
+            console.warn("Student payments fetch error:", err);
+          }
+        }
+      });
+
+      window.__authApi = {
+        signInEmail: (email, password) => signInWithEmailAndPassword(auth, email, password),
+        resetPassword: (email) => sendPasswordResetEmail(auth, email),
+        signOutUser: () => signOut(auth),
+        registerStudent: async ({ email, password, name, emergency, medical, id }) => {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          const uid = cred.user.uid;
+          const record = {
+            id,
+            studentUid: uid,
+            name,
+            email,
+            belt: "White",
+            startedDate: new Date().toISOString().slice(0, 10),
+            beltDate: new Date().toISOString().slice(0, 10),
+            credits: 0,
+            owed: 0,
+            emergency: emergency || "Not provided",
+            medical: medical || "None",
+            attendance: []
+          };
+          await setDoc(doc(db, "clubs", CLUB_ID, "students", uid), record);
+          return { uid, ...record };
+        },
+        saveStudentWelfare: async (uid, emergency, medical) => {
+          await setDoc(doc(db, "clubs", CLUB_ID, "students", uid), { emergency, medical }, { merge: true });
+        },
+        saveClubConfig: async (payload) => {
+          await setDoc(clubDocRef, payload, { merge: true });
+        },
+        upsertStudentDoc: async (uid, data) => {
+          await setDoc(doc(db, "clubs", CLUB_ID, "students", uid), data, { merge: true });
+        },
+        deleteStudentDoc: async (uid) => {
+          await deleteDoc(doc(db, "clubs", CLUB_ID, "students", uid));
+        },
+        upsertPaymentDoc: async (payId, data) => {
+          await setDoc(doc(db, "clubs", CLUB_ID, "payments", payId), data, { merge: true });
+        },
+        deletePaymentDoc: async (payId) => {
+          await deleteDoc(doc(db, "clubs", CLUB_ID, "payments", payId));
+        },
+        upsertQueryDoc: async (qId, data) => {
+          await setDoc(doc(db, "clubs", CLUB_ID, "attendanceQueries", qId), data, { merge: true });
+        },
+        deleteQueryDoc: async (qId) => {
+          await deleteDoc(doc(db, "clubs", CLUB_ID, "attendanceQueries", qId));
+        },
+        upsertOrderDoc: async (ordId, data) => {
+          await setDoc(doc(db, "clubs", CLUB_ID, "equipmentOrders", ordId), data, { merge: true });
+        },
+        upsertGradingRegDoc: async (regId, data) => {
+          await setDoc(doc(db, "clubs", CLUB_ID, "gradingRegistrations", regId), data, { merge: true });
+        }
+      };
     } catch (err) {
       console.warn("Firebase init error:", err);
-      window.setCloudStatus(false, "Local Storage Mode");
+      if (window.setCloudStatus) window.setCloudStatus(false, "Local Storage Mode");
     }
   </script>
 
   <script>
-    // Highest belt at top (index 0) -> White belt at bottom
     const BELTS_HIGH_TO_LOW = [
       { name: "2nd Dan", color: "#090D16" },
       { name: "1st Dan", color: "#111827" },
@@ -1620,7 +1765,7 @@ service cloud.firestore {
       }
     };
 
-    const STORAGE_KEY = "nhs_taekwondo_state_v3";
+    const STORAGE_KEY = "nhs_taekwondo_state_v4";
 
     function todayISO() {
       return new Date().toISOString().slice(0, 10);
@@ -1634,7 +1779,6 @@ service cloud.firestore {
     function defaultState() {
       return {
         settings: {
-          coachPin: "1234",
           singlePrice: 11,
           pack4Price: 38
         },
@@ -1652,75 +1796,9 @@ service cloud.firestore {
         gradingRegistrations: [],
         equipmentCatalog: JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT)),
         equipmentOrders: [],
-        students: [
-          {
-            id: "TKD01",
-            name: "Elena Vance",
-            email: "elena.vance@example.org",
-            pin: "3333",
-            belt: "2nd Dan",
-            startedDate: "2023-03-10",
-            beltDate: "2025-10-12",
-            credits: 4,
-            owed: 0,
-            emergency: "Mark Vance - 07700 900112",
-            medical: "None",
-            attendance: ["2026-12-03", "2026-11-26", "2026-11-19", "2026-11-12", "2026-11-05", "2026-10-29"]
-          },
-          {
-            id: "TKD02",
-            name: "Maya Patel",
-            email: "maya.patel@example.org",
-            pin: "1111",
-            belt: "Green",
-            startedDate: "2025-09-04",
-            beltDate: "2026-05-18",
-            credits: 3,
-            owed: 0,
-            emergency: "Raj Patel - 07700 900412",
-            medical: "None",
-            attendance: ["2026-12-03", "2026-11-26", "2026-11-18", "2026-11-11", "2026-11-04"]
-          },
-          {
-            id: "TKD03",
-            name: "Liam O'Connor",
-            email: "liam.oconnor@example.org",
-            pin: "2222",
-            belt: "White",
-            startedDate: "2026-10-15",
-            beltDate: "2026-10-15",
-            credits: 0,
-            owed: 11,
-            emergency: "Claire O'Connor - 07700 900881",
-            medical: "Mild exercise-induced asthma (carries blue inhaler)",
-            attendance: ["2026-11-18", "2026-11-11"]
-          }
-        ],
-        payments: [
-          {
-            id: "PAY-101",
-            studentId: "TKD02",
-            category: "lesson",
-            description: "4-Class Pack (£38)",
-            amount: 38,
-            credits: 4,
-            method: "Stripe",
-            date: "2026-11-01",
-            note: "4-class pack",
-            status: "verified"
-          }
-        ],
-        expenses: [
-          {
-            id: "EXP-101",
-            date: "2026-12-01",
-            category: "Hall / Venue Rent",
-            payee: "St Paul's Church",
-            amount: 60,
-            method: "Bank Transfer",
-            note: "Monthly room hire"
-          }
-        ],
+        students: [],
+        payments: [],
+        expenses: [],
         attendanceQueries: [],
         syllabusItems: [
           {
@@ -1751,50 +1829,16 @@ service cloud.firestore {
       };
     }
 
-    let state = loadState();
+    let state = defaultState();
     let session = { role: null, studentId: null };
     let pendingWelcomeCreds = null;
     let activeProfileStudentId = null;
 
-    function normalizeState(obj) {
-      const base = defaultState();
-      if (!obj || typeof obj !== "object") return base;
-      const catalog = obj.equipmentCatalog && typeof obj.equipmentCatalog === "object"
-        ? { ...JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT)), ...obj.equipmentCatalog }
-        : JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT));
-
-      return {
-        settings: { ...base.settings, ...(obj.settings || {}) },
-        gradingEvents: Array.isArray(obj.gradingEvents) ? obj.gradingEvents : base.gradingEvents,
-        gradingRegistrations: Array.isArray(obj.gradingRegistrations) ? obj.gradingRegistrations : [],
-        equipmentCatalog: catalog,
-        equipmentOrders: Array.isArray(obj.equipmentOrders) ? obj.equipmentOrders : [],
-        students: Array.isArray(obj.students) ? obj.students : base.students,
-        payments: Array.isArray(obj.payments) ? obj.payments : base.payments,
-        expenses: Array.isArray(obj.expenses) ? obj.expenses : [],
-        attendanceQueries: Array.isArray(obj.attendanceQueries) ? obj.attendanceQueries : [],
-        syllabusItems: Array.isArray(obj.syllabusItems) && obj.syllabusItems.length
-          ? obj.syllabusItems
-          : base.syllabusItems
-      };
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return normalizeState(JSON.parse(raw));
-      } catch (e) {}
-      return defaultState();
+    function getStudentByKey(key) {
+      return state.students.find(s => s.uid === key || s.id === key);
     }
 
     window.getAppState = () => state;
-
-    window.applyRemoteState = (remote) => {
-      if (!remote || !Array.isArray(remote.students)) return;
-      state = normalizeState(remote);
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      renderAll();
-    };
 
     window.setCloudStatus = (ok, label) => {
       const dot = document.getElementById("cloudDot");
@@ -1803,11 +1847,63 @@ service cloud.firestore {
       if (txt) txt.textContent = label;
     };
 
+    window.setAuthSession = (role, uid) => {
+      session = { role, studentId: uid };
+      if (!role) {
+        state.students = [];
+        state.payments = [];
+        state.equipmentOrders = [];
+        state.gradingRegistrations = [];
+        state.attendanceQueries = [];
+      }
+      renderAll();
+    };
+
+    window.applyPublicClubConfig = (cfg) => {
+      if (cfg.settings) state.settings = { ...state.settings, ...cfg.settings };
+      if (Array.isArray(cfg.gradingEvents)) state.gradingEvents = cfg.gradingEvents;
+      if (cfg.equipmentCatalog) state.equipmentCatalog = { ...JSON.parse(JSON.stringify(DEFAULT_EQUIPMENT)), ...cfg.equipmentCatalog };
+      if (Array.isArray(cfg.syllabusItems) && cfg.syllabusItems.length) state.syllabusItems = cfg.syllabusItems;
+      if (Array.isArray(cfg.expenses)) state.expenses = cfg.expenses;
+      renderAll();
+    };
+
+    window.applyCoachScopedData = (data) => {
+      state.students = data.students || [];
+      state.payments = data.payments || [];
+      state.equipmentOrders = data.equipmentOrders || [];
+      state.gradingRegistrations = data.gradingRegistrations || [];
+      state.attendanceQueries = data.attendanceQueries || [];
+      renderAll();
+    };
+
+    window.applyStudentScopedDoc = (stuDoc) => {
+      const idx = state.students.findIndex(s => (s.uid && s.uid === stuDoc.uid) || s.id === stuDoc.id);
+      if (idx === -1) state.students.push(stuDoc);
+      else state.students[idx] = { ...state.students[idx], ...stuDoc };
+      renderAll();
+    };
+
+    window.applyStudentPayments = (pays) => {
+      state.payments = pays || [];
+      renderAll();
+    };
+
+    function syncClubConfigToCloud() {
+      if (session.role === "coach" && window.__authApi) {
+        window.__authApi.saveClubConfig({
+          settings: state.settings,
+          gradingEvents: state.gradingEvents,
+          equipmentCatalog: state.equipmentCatalog,
+          syllabusItems: state.syllabusItems,
+          expenses: state.expenses
+        }).catch(err => console.warn("saveClubConfig failed:", err));
+      }
+    }
+
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      if (window.__cloudSync && window.__cloudSync.enabled) {
-        window.__cloudSync.push(state);
-      }
+      syncClubConfigToCloud();
       renderAll();
     }
 
@@ -1857,34 +1953,33 @@ service cloud.firestore {
     }
 
     function studentLinkHTML(studentId, fallbackName = "") {
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       const label = stu ? stu.name : (fallbackName || studentId);
       return `<button type="button" class="link-btn" onclick="openStudentProfile('${esc(studentId)}')">${esc(label)}</button>`;
     }
 
-    /* Rolling 2-Month Attendance (2 classes/week => ~17 expected classes over 60 days) */
     function getRolling2MonthStats(stu) {
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - 60);
       const cutoffISO = cutoff.toISOString().slice(0, 10);
       const attendedInWindow = (stu.attendance || []).filter(d => d >= cutoffISO).length;
-      const expectedClasses = 17; // 2 classes/week across ~8.5 weeks (2 rolling months)
+      const expectedClasses = 17;
       const pct = Math.min(100, Math.round((attendedInWindow / expectedClasses) * 100));
       return { attended: attendedInWindow, expected: expectedClasses, pct };
     }
 
     /* ========================================================================
-       STUDENT PROFILE MODAL (CLICKABLE ANYWHERE IN APP)
+       STUDENT PROFILE MODAL
        ======================================================================== */
     function openStudentProfile(studentId) {
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       if (!stu) return;
       activeProfileStudentId = stu.id;
 
       const rolling = getRolling2MonthStats(stu);
-      const stuPays = (state.payments || []).filter(p => p.studentId === stu.id);
-      const stuOrders = (state.equipmentOrders || []).filter(o => o.studentId === stu.id);
-      const stuGrads = (state.gradingRegistrations || []).filter(r => r.studentId === stu.id);
+      const stuPays = (state.payments || []).filter(p => p.studentId === stu.id || (stu.uid && p.studentUid === stu.uid));
+      const stuOrders = (state.equipmentOrders || []).filter(o => o.studentId === stu.id || (stu.uid && o.studentUid === stu.uid));
+      const stuGrads = (state.gradingRegistrations || []).filter(r => r.studentId === stu.id || (stu.uid && r.studentUid === stu.uid));
 
       document.getElementById("stuProfileIdPill").textContent = `${stu.id} • Started ${stu.startedDate || "N/A"}`;
       document.getElementById("stuProfileName").textContent = stu.name;
@@ -1964,38 +2059,8 @@ service cloud.firestore {
     }
 
     /* ========================================================================
-       AUTH & ROLE SWITCHING
+       AUTH & ROLE SWITCHING (FIREBASE EMAIL/PASSWORD)
        ======================================================================== */
-    function studentLogin() {
-      const raw = document.getElementById("loginStudentId").value.trim();
-      const pin = document.getElementById("loginStudentPin").value.trim();
-      const stu = state.students.find(s =>
-        (s.id.toUpperCase() === raw.toUpperCase() || String(s.email || "").toLowerCase() === raw.toLowerCase()) &&
-        s.pin === pin
-      );
-      if (!stu) {
-        showCenterModal({
-          badge: "Sign-In Issue",
-          title: "Details Not Recognised",
-          message: "Check your Student ID / Email and 4-digit PIN, or contact your coach for help.",
-          tone: "low"
-        });
-        return;
-      }
-      session = { role: "student", studentId: stu.id };
-      document.getElementById("loginStudentPin").value = "";
-      renderAll();
-      if (Number(stu.owed || 0) > 0) {
-        const amt = Number(stu.owed);
-        showCenterModal({
-          badge: "Balance Reminder",
-          title: amt <= 20 ? "Friendly Balance Reminder" : "Balance Due Reminder",
-          message: `You currently owe ${formatGBP(amt)} for classes attended. You can top up in Lessons anytime, or speak to your coach if you'd like to arrange a payment plan.`,
-          tone: amt <= 20 ? "low" : "high"
-        });
-      }
-    }
-
     function isValidEmail(val) {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
     }
@@ -2011,77 +2076,105 @@ service cloud.firestore {
       return candidate;
     }
 
-    function registerStudent() {
+    async function studentLogin() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      if (!email || !password) {
+        showCenterModal({ badge: "Missing Details", title: "Enter Email & Password", message: "Please enter both your email address and password.", tone: "low" });
+        return;
+      }
+      if (!window.__authApi) {
+        showCenterModal({ badge: "Connection Error", title: "Auth Not Ready", message: "Firebase Authentication is still loading. Please try again in a moment.", tone: "low" });
+        return;
+      }
+      try {
+        await window.__authApi.signInEmail(email, password);
+        document.getElementById("loginPassword").value = "";
+      } catch (err) {
+        showCenterModal({ badge: "Sign-In Failed", title: "Check Email & Password", message: err.message || "Could not sign in.", tone: "low" });
+      }
+    }
+
+    async function coachLogin() {
+      const email = document.getElementById("coachEmailInput").value.trim();
+      const password = document.getElementById("coachPasswordInput").value;
+      if (!email || !password) {
+        showCenterModal({ badge: "Missing Details", title: "Enter Coach Email & Password", message: "Please enter your coach email and password.", tone: "low" });
+        return;
+      }
+      if (!window.__authApi) {
+        showCenterModal({ badge: "Connection Error", title: "Auth Not Ready", message: "Firebase Authentication is still loading. Please try again in a moment.", tone: "low" });
+        return;
+      }
+      try {
+        await window.__authApi.signInEmail(email, password);
+        document.getElementById("coachPasswordInput").value = "";
+      } catch (err) {
+        showCenterModal({ badge: "Access Denied", title: "Coach Sign-In Failed", message: err.message || "Invalid coach credentials.", tone: "high" });
+      }
+    }
+
+    async function registerStudent() {
       const name = document.getElementById("regName").value.trim();
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const pin = document.getElementById("regPin").value.trim();
+      const password = document.getElementById("regPassword").value;
       const emergency = document.getElementById("regEmergency").value.trim();
       const medical = document.getElementById("regMedical").value.trim() || "None";
 
-      if (!name || !email || !isValidEmail(email) || !/^\d{4}$/.test(pin)) {
+      if (!name || !isValidEmail(email) || password.length < 6) {
         showCenterModal({
-          badge: "Missing Details",
-          title: "Complete Required Fields",
-          message: "Please enter your full name, a valid email address, and a 4-digit PIN.",
+          badge: "Check Details",
+          title: "Name, Email & 6+ Char Password Required",
+          message: "Please enter your full name, a valid email address, and a password of at least 6 characters.",
           tone: "low"
         });
         return;
       }
-      if (state.students.some(s => String(s.email || "").toLowerCase() === email)) {
-        showCenterModal({
-          badge: "Already Registered",
-          title: "Email Already Exists",
-          message: "An account with this email address already exists. Please sign in above or ask your coach for your PIN.",
-          tone: "low"
-        });
+      if (!window.__authApi) {
+        showCenterModal({ badge: "Connection Error", title: "Auth Not Ready", message: "Firebase Authentication is still loading.", tone: "low" });
         return;
       }
 
-      const id = generateUniqueStudentId();
-      state.students.push({
-        id,
-        name,
-        email,
-        pin,
-        belt: "White",
-        startedDate: todayISO(),
-        beltDate: todayISO(),
-        credits: 0,
-        owed: 0,
-        emergency: emergency || "Not provided",
-        medical,
-        attendance: []
-      });
-
-      ["regName", "regEmail", "regPin", "regEmergency", "regMedical"].forEach(fid => {
-        document.getElementById(fid).value = "";
-      });
-
-      session = { role: "student", studentId: id };
-      pendingWelcomeCreds = { id, email, pin };
-      saveState();
-      showCenterModal({
-        badge: "Welcome",
-        title: "Account Created!",
-        message: `Your Student ID is ${id}. Keep your Student ID and 4-digit PIN safe so you can sign in anytime.`,
-        tone: "success"
-      });
+      try {
+        const id = generateUniqueStudentId();
+        const created = await window.__authApi.registerStudent({ email, password, name, emergency, medical, id });
+        pendingWelcomeCreds = { id: created.id, email, label: "Set by you" };
+        ["regName", "regEmail", "regPassword", "regEmergency", "regMedical"].forEach(fid => {
+          document.getElementById(fid).value = "";
+        });
+        showCenterModal({
+          badge: "Welcome",
+          title: "Account Created!",
+          message: `Your account (${email}) is ready and signed in.`,
+          tone: "success"
+        });
+      } catch (err) {
+        showCenterModal({ badge: "Registration Error", title: "Could Not Create Account", message: err.message || "Registration failed.", tone: "low" });
+      }
     }
 
-    function coachLogin() {
-      const pin = document.getElementById("coachPinInput").value.trim();
-      if (pin !== String(state.settings.coachPin)) {
+    async function sendAuthPasswordReset() {
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!isValidEmail(email)) {
         showCenterModal({
-          badge: "Access Denied",
-          title: "Incorrect Coach PIN",
-          message: "Please enter the valid Coach PIN to open Coach Mode.",
-          tone: "high"
+          badge: "Email Needed",
+          title: "Enter Your Email First",
+          message: "Type your account email in the login box, then click Forgot Password?.",
+          tone: "low"
         });
         return;
       }
-      session = { role: "coach", studentId: null };
-      document.getElementById("coachPinInput").value = "";
-      renderAll();
+      try {
+        await window.__authApi.resetPassword(email);
+        showCenterModal({
+          badge: "Reset Sent",
+          title: "Check Your Inbox",
+          message: `If an account exists for ${email}, a password reset link has been sent.`,
+          tone: "success"
+        });
+      } catch (err) {
+        showCenterModal({ badge: "Reset Error", title: "Could Not Send Reset", message: err.message || "Try again shortly.", tone: "low" });
+      }
     }
 
     function dismissSignupWelcome() {
@@ -2089,7 +2182,10 @@ service cloud.firestore {
       document.getElementById("signupWelcomeBox").classList.add("hidden");
     }
 
-    function logout() {
+    async function logout() {
+      if (window.__authApi) {
+        try { await window.__authApi.signOutUser(); } catch (e) {}
+      }
       session = { role: null, studentId: null };
       pendingWelcomeCreds = null;
       closeCenterModal();
@@ -2101,7 +2197,7 @@ service cloud.firestore {
     /* ========================================================================
        STUDENT NAVIGATION & ACTIONS
        ======================================================================== */
-    function switchStudentTab(tabName, btn) {
+    function switchStudentTab(tabName) {
       ["lessons", "gradings", "equipment", "queries", "syllabus"].forEach(t => {
         document.getElementById("stab-" + t).classList.toggle("hidden", t !== tabName);
       });
@@ -2111,15 +2207,8 @@ service cloud.firestore {
     }
 
     async function buyLessonPackage(packageKey) {
-      const stu = state.students.find(s => s.id === session.studentId);
+      const stu = getStudentByKey(session.studentId);
       if (!stu) return;
-
-      const singlePrice = Number(state.settings.singlePrice || 11);
-      const pack4Price = Number(state.settings.pack4Price || 38);
-      const isPack = packageKey === "pack4";
-      const amount = isPack ? pack4Price : singlePrice;
-      const credits = isPack ? 4 : 1;
-      const desc = isPack ? `4-Class Pack (£${pack4Price})` : `Single Class (£${singlePrice})`;
 
       try {
         const res = await fetch("/.netlify/functions/create-checkout", {
@@ -2129,6 +2218,7 @@ service cloud.firestore {
             category: "lesson",
             packageKey,
             studentId: stu.id,
+            studentUid: stu.uid || session.studentId,
             studentName: stu.name,
             returnUrl: window.location.origin + window.location.pathname
           })
@@ -2142,66 +2232,28 @@ service cloud.firestore {
         }
       } catch (e) {}
 
-      // Local / Preview fallback confirmation
-      state.payments.unshift({
-        id: "PAY-" + Date.now().toString().slice(-5),
-        studentId: stu.id,
-        category: "lesson",
-        description: desc,
-        amount,
-        credits,
-        method: "Stripe",
-        date: todayISO(),
-        note: desc,
-        status: "verified"
-      });
-      applyCreditsToStudent(stu, credits);
-      saveState();
-
       showCenterModal({
-        badge: "Purchase Confirmed",
-        title: `${desc} Added!`,
-        message: `${credits} class ${credits === 1 ? "credit has" : "credits have"} been added to ${stu.name}'s account. You now have ${stu.credits} credits remaining.`,
-        tone: "success"
+        badge: "Checkout Unavailable",
+        title: "Could Not Start Payment",
+        message: "Stripe checkout could not be opened right now. No money was taken and no credits were added. Please try again in a moment.",
+        tone: "low"
       });
     }
 
     async function submitGradingRegistration() {
-      const stu = state.students.find(s => s.id === session.studentId);
+      const stu = getStudentByKey(session.studentId);
       if (!stu) return;
       const openEvent = state.gradingEvents.find(ev => ev.isOpen);
       if (!openEvent) {
-        showCenterModal({
-          badge: "Closed",
-          title: "Grading Not Open",
-          message: "There is currently no open grading window.",
-          tone: "low"
-        });
+        showCenterModal({ badge: "Closed", title: "Grading Not Open", message: "There is currently no open grading window.", tone: "low" });
         return;
       }
 
       const currentBelt = document.getElementById("gradCurrentBelt").value;
       const targetBelt = document.getElementById("gradTargetBelt").value;
-      const requests = document.getElementById("gradRequests").value.trim();
       const consentRadio = document.querySelector('input[name="gradingPhotoConsent"]:checked');
       const photoConsent = consentRadio ? consentRadio.value : "Consent to share, ask permission first";
-      const fee = Number(openEvent.price || 14);
       const regId = "GREG-" + Date.now().toString().slice(-5);
-
-      const registration = {
-        id: regId,
-        eventId: openEvent.id,
-        eventTitle: openEvent.title,
-        studentId: stu.id,
-        studentName: stu.name,
-        currentBelt,
-        targetBelt,
-        requests,
-        photoConsent,
-        amount: fee,
-        status: "paid_verified",
-        createdAt: todayISO()
-      };
 
       try {
         const res = await fetch("/.netlify/functions/create-checkout", {
@@ -2212,6 +2264,7 @@ service cloud.firestore {
             registrationId: regId,
             eventId: openEvent.id,
             studentId: stu.id,
+            studentUid: stu.uid || session.studentId,
             studentName: stu.name,
             currentBelt,
             targetBelt,
@@ -2222,40 +2275,22 @@ service cloud.firestore {
         if (res.ok) {
           const data = await res.json();
           if (data && data.url) {
-            state.gradingRegistrations.unshift({ ...registration, status: "pending_payment" });
-            saveState();
             window.location.href = data.url;
             return;
           }
         }
       } catch (e) {}
 
-      state.gradingRegistrations.unshift(registration);
-      state.payments.unshift({
-        id: "PAY-" + Date.now().toString().slice(-5),
-        studentId: stu.id,
-        category: "grading",
-        description: `${openEvent.title} (${targetBelt})`,
-        amount: fee,
-        credits: 0,
-        method: "Stripe",
-        date: todayISO(),
-        note: `Photo: ${photoConsent}`,
-        status: "verified"
-      });
-      document.getElementById("gradRequests").value = "";
-      saveState();
-
       showCenterModal({
-        badge: "Grading Registered",
-        title: `${openEvent.title} Confirmed`,
-        message: `You are registered for ${targetBelt} (${formatGBP(fee)} paid). Photo preference saved as: "${photoConsent}".`,
-        tone: "success"
+        badge: "Checkout Unavailable",
+        title: "Could Not Start Grading Payment",
+        message: "Stripe checkout could not be opened right now. No money was taken. Please try again shortly.",
+        tone: "low"
       });
     }
 
     async function buyEquipmentItem(itemId) {
-      const stu = state.students.find(s => s.id === session.studentId);
+      const stu = getStudentByKey(session.studentId);
       if (!stu) return;
       const item = state.equipmentCatalog[itemId];
       if (!item) return;
@@ -2264,16 +2299,9 @@ service cloud.firestore {
       const size = sizeSel ? sizeSel.value : "";
       const stock = Number(item.stockBySize?.[size] ?? 0);
       if (!size || stock <= 0) {
-        showCenterModal({
-          badge: "Out of Stock",
-          title: "Size Unavailable",
-          message: "Please choose a size that is currently in stock.",
-          tone: "low"
-        });
+        showCenterModal({ badge: "Out of Stock", title: "Size Unavailable", message: "Please choose a size that is currently in stock.", tone: "low" });
         return;
       }
-
-      const price = Number(item.pricePounds || 0);
 
       try {
         const res = await fetch("/.netlify/functions/create-checkout", {
@@ -2285,6 +2313,7 @@ service cloud.firestore {
             size,
             quantity: 1,
             studentId: stu.id,
+            studentUid: stu.uid || session.studentId,
             studentName: stu.name,
             returnUrl: window.location.origin + window.location.pathname
           })
@@ -2298,97 +2327,72 @@ service cloud.firestore {
         }
       } catch (e) {}
 
-      item.stockBySize[size] = Math.max(0, stock - 1);
-      state.equipmentOrders.unshift({
-        id: "ORD-" + Date.now().toString().slice(-5),
-        studentId: stu.id,
-        studentName: stu.name,
-        itemId: item.id,
-        itemName: item.name,
-        size,
-        amount: price,
-        status: "paid_verified",
-        date: todayISO()
-      });
-      state.payments.unshift({
-        id: "PAY-" + Date.now().toString().slice(-5),
-        studentId: stu.id,
-        category: "equipment",
-        description: `${item.name} (Size ${size})`,
-        amount: price,
-        credits: 0,
-        method: "Stripe",
-        date: todayISO(),
-        note: `Equipment size ${size}`,
-        status: "verified"
-      });
-      saveState();
-
       showCenterModal({
-        badge: "Order Confirmed",
-        title: `${item.name} Ordered!`,
-        message: `Your order for ${item.name} (Size ${size}) for ${formatGBP(price)} is confirmed. Your coach will bring it to class.`,
-        tone: "success"
+        badge: "Checkout Unavailable",
+        title: "Could Not Start Equipment Payment",
+        message: "Stripe checkout could not be opened right now. No money was taken. Please try again shortly.",
+        tone: "low"
       });
     }
 
     function submitAttendanceQuery() {
-      const stu = state.students.find(s => s.id === session.studentId);
+      const stu = getStudentByKey(session.studentId);
       if (!stu) return;
       const date = document.getElementById("attQueryDate").value || todayISO();
       const requestType = document.getElementById("attQueryType").value;
       const note = document.getElementById("attQueryNote").value.trim();
 
       if (!note) {
-        showCenterModal({
-          badge: "Note Required",
-          title: "Enter Your Question",
-          message: "Please write a brief message so your coach knows what to check.",
-          tone: "low"
-        });
+        showCenterModal({ badge: "Note Required", title: "Enter Your Question", message: "Please write a brief message so your coach knows what to check.", tone: "low" });
         return;
       }
 
-      state.attendanceQueries.unshift({
-        id: "ATQ-" + Date.now().toString().slice(-5),
+      const qId = "ATQ-" + Date.now().toString().slice(-5);
+      const qObj = {
+        id: qId,
         studentId: stu.id,
+        studentUid: stu.uid || session.studentId,
         studentName: stu.name,
         date,
         requestType,
         note,
         submittedAt: todayISO(),
         status: "pending"
-      });
-
+      };
+      state.attendanceQueries.unshift(qObj);
       document.getElementById("attQueryNote").value = "";
-      saveState();
+      renderAll();
 
       showCenterModal({
         badge: "Query Sent",
         title: "Lesson Query Sent to Coach",
-        message: `Your "${requestType}" query for ${date} has been logged for your coach to review.`,
+        message: `Your "${requestType}" query for ${date} has been noted.`,
         tone: "success"
       });
     }
 
-    function saveStudentWelfare() {
-      const stu = state.students.find(s => s.id === session.studentId);
+    async function saveStudentWelfare() {
+      const stu = getStudentByKey(session.studentId);
       if (!stu) return;
-      stu.emergency = document.getElementById("stuEditEmergency").value.trim() || "Not provided";
-      stu.medical = document.getElementById("stuEditMedical").value.trim() || "None";
-      saveState();
-      showCenterModal({
-        badge: "Saved",
-        title: "Welfare Details Updated",
-        message: "Your emergency contact and medical notes have been updated.",
-        tone: "success"
-      });
+      const emergency = document.getElementById("stuEditEmergency").value.trim() || "Not provided";
+      const medical = document.getElementById("stuEditMedical").value.trim() || "None";
+      stu.emergency = emergency;
+      stu.medical = medical;
+      if (window.__authApi && stu.uid) {
+        try {
+          await window.__authApi.saveStudentWelfare(stu.uid, emergency, medical);
+        } catch (err) {
+          console.warn("Welfare update failed:", err);
+        }
+      }
+      renderAll();
+      showCenterModal({ badge: "Saved", title: "Welfare Details Updated", message: "Your emergency contact and medical notes have been updated.", tone: "success" });
     }
 
     /* ========================================================================
        COACH NAVIGATION & ACTIONS
        ======================================================================== */
-    function switchCoachTab(tabName, btn) {
+    function switchCoachTab(tabName) {
       ["overview", "attendance", "roster", "gradings-gear", "payments", "expenses", "syllabus", "settings"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
       });
@@ -2405,10 +2409,11 @@ service cloud.firestore {
       document.getElementById("attSubHistoryBtn").className = !isReg ? "btn-primary btn-sm" : "btn-secondary btn-sm";
     }
 
-    function toggleAttendance(studentId) {
+    async function toggleAttendance(studentId) {
       const date = document.getElementById("attDate").value || todayISO();
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       if (!stu) return;
+      if (!Array.isArray(stu.attendance)) stu.attendance = [];
       const idx = stu.attendance.indexOf(date);
       const singlePrice = Number(state.settings.singlePrice || 11);
       if (idx === -1) {
@@ -2427,14 +2432,17 @@ service cloud.firestore {
           stu.credits += 1;
         }
       }
-      saveState();
+      if (window.__authApi && stu.uid) {
+        window.__authApi.upsertStudentDoc(stu.uid, stu).catch(err => console.warn(err));
+      }
+      renderAll();
     }
 
     function applyCreditsToStudent(stu, creditsToAdd) {
       const singlePrice = Number(state.settings.singlePrice || 11);
       let remaining = Number(creditsToAdd || 0);
-      while (remaining > 0 && Number(stu.owed || 0) >= singlePrice) {
-        stu.owed -= singlePrice;
+      while (remaining > 0 && Number(stu.owed || 0) > 0) {
+        stu.owed = Math.max(0, Number(stu.owed) - singlePrice);
         remaining -= 1;
       }
       stu.credits = Number(stu.credits || 0) + remaining;
@@ -2448,12 +2456,7 @@ service cloud.firestore {
       const openNow = document.getElementById("newGradingOpenNow").checked;
 
       if (!title) {
-        showCenterModal({
-          badge: "Title Required",
-          title: "Enter Grading Title",
-          message: "Give this grading session a name (e.g. Spring Belt Grading).",
-          tone: "low"
-        });
+        showCenterModal({ badge: "Title Required", title: "Enter Grading Title", message: "Give this grading session a name (e.g. Spring Belt Grading).", tone: "low" });
         return;
       }
 
@@ -2501,31 +2504,29 @@ service cloud.firestore {
         });
       });
       saveState();
-      showCenterModal({
-        badge: "Updated",
-        title: "Equipment Stock & Prices Saved",
-        message: "Live equipment prices and per-size stock counts are now updated for students.",
-        tone: "success"
-      });
+      showCenterModal({ badge: "Updated", title: "Equipment Stock & Prices Saved", message: "Live equipment prices and per-size stock counts are now updated for students.", tone: "success" });
     }
 
     function markEquipmentOrderFulfilled(orderId) {
       const ord = (state.equipmentOrders || []).find(o => o.id === orderId);
       if (!ord) return;
       ord.status = "handed_over";
-      saveState();
+      if (window.__authApi) window.__authApi.upsertOrderDoc(ord.id, ord).catch(err => console.warn(err));
+      renderAll();
     }
 
     function resolveAttendanceQuery(queryId, newStatus) {
       const q = (state.attendanceQueries || []).find(item => item.id === queryId);
       if (!q) return;
       q.status = newStatus;
-      saveState();
+      if (window.__authApi) window.__authApi.upsertQueryDoc(q.id, q).catch(err => console.warn(err));
+      renderAll();
     }
 
     function deleteAttendanceQuery(queryId) {
       state.attendanceQueries = (state.attendanceQueries || []).filter(item => item.id !== queryId);
-      saveState();
+      if (window.__authApi) window.__authApi.deleteQueryDoc(queryId).catch(err => console.warn(err));
+      renderAll();
     }
 
     function jumpToAttendanceDate(dateStr) {
@@ -2541,15 +2542,20 @@ service cloud.firestore {
     function verifyPayment(payId) {
       const pay = state.payments.find(p => p.id === payId);
       if (!pay || pay.status === "verified") return;
-      const stu = state.students.find(s => s.id === pay.studentId);
+      const stu = getStudentByKey(pay.studentId);
       pay.status = "verified";
-      if (stu && pay.credits > 0) applyCreditsToStudent(stu, pay.credits);
-      saveState();
+      if (stu && pay.credits > 0) {
+        applyCreditsToStudent(stu, pay.credits);
+        if (window.__authApi && stu.uid) window.__authApi.upsertStudentDoc(stu.uid, stu).catch(err => console.warn(err));
+      }
+      if (window.__authApi) window.__authApi.upsertPaymentDoc(pay.id, pay).catch(err => console.warn(err));
+      renderAll();
     }
 
     function deletePayment(payId) {
       state.payments = state.payments.filter(p => p.id !== payId);
-      saveState();
+      if (window.__authApi) window.__authApi.deletePaymentDoc(payId).catch(err => console.warn(err));
+      renderAll();
     }
 
     function coachPresetChanged() {
@@ -2565,15 +2571,16 @@ service cloud.firestore {
 
     function coachLogPayment() {
       const studentId = document.getElementById("coachPayStudent").value;
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       if (!stu) return;
       const amount = Number(document.getElementById("coachPayAmount").value || 0);
       const credits = Number(document.getElementById("coachPayCredits").value || 0);
       const method = document.getElementById("coachPayMethod").value;
       const date = document.getElementById("coachPayDate").value || todayISO();
-      state.payments.unshift({
+      const payObj = {
         id: "PAY-" + Date.now().toString().slice(-5),
         studentId: stu.id,
+        studentUid: stu.uid || stu.id,
         category: "lesson",
         description: credits === 4 ? `4-Class Pack (£${amount})` : `Lesson Payment (£${amount})`,
         amount,
@@ -2582,87 +2589,82 @@ service cloud.firestore {
         date,
         note: "Logged by coach",
         status: "verified"
-      });
+      };
+      state.payments.unshift(payObj);
       applyCreditsToStudent(stu, credits);
-      saveState();
+      if (window.__authApi) {
+        window.__authApi.upsertPaymentDoc(payObj.id, payObj).catch(err => console.warn(err));
+        if (stu.uid) window.__authApi.upsertStudentDoc(stu.uid, stu).catch(err => console.warn(err));
+      }
+      renderAll();
     }
 
     function coachAddStudent() {
       const name = document.getElementById("newStuName").value.trim();
       const email = document.getElementById("newStuEmail").value.trim().toLowerCase();
-      const pin = document.getElementById("newStuPin").value.trim();
       const belt = document.getElementById("newStuBelt").value;
       const startedDate = document.getElementById("newStuStartDate").value || todayISO();
       const emergency = document.getElementById("newStuEmergency").value.trim() || "Not provided";
       const medical = document.getElementById("newStuMedical").value.trim() || "None";
 
-      if (!name || !email || !isValidEmail(email) || !/^\d{4}$/.test(pin)) {
-        showCenterModal({
-          badge: "Missing Info",
-          title: "Check Student Details",
-          message: "Provide Full Name, valid Email Address, and a 4-digit PIN.",
-          tone: "low"
-        });
+      if (!name || !isValidEmail(email)) {
+        showCenterModal({ badge: "Missing Info", title: "Check Student Details", message: "Provide Full Name and a valid Email Address.", tone: "low" });
         return;
       }
 
       const id = generateUniqueStudentId();
-      state.students.push({
-        id, name, email, pin, belt, startedDate, beltDate: todayISO(),
+      const record = {
+        id, uid: id, studentUid: id, name, email, belt, startedDate, beltDate: todayISO(),
         credits: 0, owed: 0, emergency, medical, attendance: []
-      });
-      ["newStuName", "newStuEmail", "newStuPin", "newStuEmergency", "newStuMedical"].forEach(fid => {
+      };
+      state.students.push(record);
+      if (window.__authApi) window.__authApi.upsertStudentDoc(id, record).catch(err => console.warn(err));
+      ["newStuName", "newStuEmail", "newStuEmergency", "newStuMedical"].forEach(fid => {
         document.getElementById(fid).value = "";
       });
-      saveState();
+      renderAll();
     }
 
     function updateStudentStartDate(studentId, newDate) {
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       if (!stu || !newDate) return;
       stu.startedDate = newDate;
-      saveState();
+      if (window.__authApi && stu.uid) window.__authApi.upsertStudentDoc(stu.uid, stu).catch(err => console.warn(err));
+      renderAll();
     }
 
     function updateStudentBelt(studentId, newBelt) {
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       if (!stu) return;
       stu.belt = newBelt;
       stu.beltDate = todayISO();
-      saveState();
+      if (window.__authApi && stu.uid) window.__authApi.upsertStudentDoc(stu.uid, stu).catch(err => console.warn(err));
+      renderAll();
     }
 
     function adjustCredits(studentId, delta) {
-      const stu = state.students.find(s => s.id === studentId);
+      const stu = getStudentByKey(studentId);
       if (!stu) return;
-      if (delta > 0) {
-        applyCreditsToStudent(stu, delta);
-      } else {
-        stu.credits = Math.max(0, Number(stu.credits || 0) + delta);
-      }
-      saveState();
+      if (delta > 0) applyCreditsToStudent(stu, delta);
+      else stu.credits = Math.max(0, Number(stu.credits || 0) + delta);
+      if (window.__authApi && stu.uid) window.__authApi.upsertStudentDoc(stu.uid, stu).catch(err => console.warn(err));
+      renderAll();
     }
 
     function deleteStudent(studentId) {
-      state.students = state.students.filter(s => s.id !== studentId);
+      const stu = getStudentByKey(studentId);
+      state.students = state.students.filter(s => s.id !== studentId && s.uid !== studentId);
       state.payments = (state.payments || []).filter(p => p.studentId !== studentId);
       state.attendanceQueries = (state.attendanceQueries || []).filter(q => q.studentId !== studentId);
-      saveState();
+      if (window.__authApi && stu && stu.uid) window.__authApi.deleteStudentDoc(stu.uid).catch(err => console.warn(err));
+      renderAll();
     }
 
     function saveClubSettings() {
-      const newPin = document.getElementById("setCoachPin").value.trim();
-      if (newPin) state.settings.coachPin = newPin;
       state.settings.singlePrice = Number(document.getElementById("setSinglePrice").value || 11);
       state.settings.pack4Price = Number(document.getElementById("setPack4Price").value || 38);
-      document.getElementById("setCoachPin").value = "";
       saveState();
-      showCenterModal({
-        badge: "Saved",
-        title: "Settings Updated",
-        message: "Club PIN and lesson prices have been saved.",
-        tone: "success"
-      });
+      showCenterModal({ badge: "Saved", title: "Settings Updated", message: "Lesson prices have been saved.", tone: "success" });
     }
 
     function formatMonthLabel(ym) {
@@ -2716,22 +2718,13 @@ service cloud.firestore {
       const notes = document.getElementById("sylNotes").value.trim();
 
       if (!title || !/^https?:\/\//i.test(url)) {
-        showCenterModal({
-          badge: "Check Link",
-          title: "Enter Title and Valid URL",
-          message: "Provide a resource title and a link starting with https://",
-          tone: "low"
-        });
+        showCenterModal({ badge: "Check Link", title: "Enter Title and Valid URL", message: "Provide a resource title and a link starting with https://", tone: "low" });
         return;
       }
 
       state.syllabusItems.unshift({
         id: "SYL-" + Date.now().toString().slice(-5),
-        belt,
-        type,
-        title,
-        url,
-        notes
+        belt, type, title, url, notes
       });
 
       document.getElementById("sylTitle").value = "";
@@ -2818,7 +2811,7 @@ service cloud.firestore {
 
     function resetDemoData() {
       state = defaultState();
-      saveState();
+      renderAll();
     }
 
     /* ========================================================================
@@ -2830,10 +2823,10 @@ service cloud.firestore {
       const coachEl = document.getElementById("coachView");
       const logoutBtn = document.getElementById("logoutBtn");
 
-      authEl.classList.toggle("hidden", session.role !== null);
-      stuEl.classList.toggle("hidden", session.role !== "student");
-      coachEl.classList.toggle("hidden", session.role !== "coach");
-      logoutBtn.classList.toggle("hidden", session.role === null);
+      if (authEl) authEl.classList.toggle("hidden", session.role !== null);
+      if (stuEl) stuEl.classList.toggle("hidden", session.role !== "student");
+      if (coachEl) coachEl.classList.toggle("hidden", session.role !== "coach");
+      if (logoutBtn) logoutBtn.classList.toggle("hidden", session.role === null);
 
       if (session.role === "student") renderStudent();
       if (session.role === "coach") renderCoach();
@@ -2841,14 +2834,14 @@ service cloud.firestore {
     }
 
     function renderStudent() {
-      const stu = state.students.find(s => s.id === session.studentId);
-      if (!stu) return logout();
+      const stu = getStudentByKey(session.studentId);
+      if (!stu) return;
 
       const welcomeBox = document.getElementById("signupWelcomeBox");
       if (pendingWelcomeCreds && pendingWelcomeCreds.id === stu.id) {
         document.getElementById("newAccountIdText").textContent = pendingWelcomeCreds.id;
         document.getElementById("newAccountEmailText").textContent = pendingWelcomeCreds.email || stu.email || "";
-        document.getElementById("newAccountPinText").textContent = pendingWelcomeCreds.pin;
+        document.getElementById("newAccountPinText").textContent = pendingWelcomeCreds.label || "Set by you";
         welcomeBox.classList.remove("hidden");
       } else {
         welcomeBox.classList.add("hidden");
@@ -2870,14 +2863,13 @@ service cloud.firestore {
         banner.className = "owed-alert-banner hidden";
       }
 
-      document.getElementById("stuCredits").textContent = stu.credits;
+      document.getElementById("stuCredits").textContent = stu.credits || 0;
       document.getElementById("stuOwed").textContent = formatGBP(owedVal);
       document.getElementById("stuAttendedCount").textContent = (stu.attendance || []).length;
       document.getElementById("stuEditEmergency").value = stu.emergency || "";
       document.getElementById("stuEditMedical").value = stu.medical || "";
 
-      // Lesson payments
-      const myPays = (state.payments || []).filter(p => p.studentId === stu.id);
+      const myPays = (state.payments || []).filter(p => p.studentId === stu.id || (stu.uid && p.studentUid === stu.uid));
       document.getElementById("stuPaymentsBody").innerHTML = myPays.length
         ? myPays.map(p => `<tr>
             <td>${esc(p.date)}</td>
@@ -2888,7 +2880,6 @@ service cloud.firestore {
           </tr>`).join("")
         : `<tr><td colspan="5" style="color:var(--muted);">No payments recorded yet.</td></tr>`;
 
-      // Gradings Tab (Open Event Check)
       const openEvent = state.gradingEvents.find(ev => ev.isOpen);
       document.getElementById("stuGradingClosedNotice").classList.toggle("hidden", Boolean(openEvent));
       document.getElementById("stuGradingOpenForm").classList.toggle("hidden", !openEvent);
@@ -2909,7 +2900,7 @@ service cloud.firestore {
         tgtSel.innerHTML = lowToHigh.map(b => `<option value="${esc(b.name)}" ${b.name === nextBelt ? "selected" : ""}>${esc(b.name)}</option>`).join("");
       }
 
-      const myGrads = (state.gradingRegistrations || []).filter(r => r.studentId === stu.id);
+      const myGrads = (state.gradingRegistrations || []).filter(r => r.studentId === stu.id || (stu.uid && r.studentUid === stu.uid));
       document.getElementById("stuGradingHistoryBody").innerHTML = myGrads.length
         ? myGrads.map(r => `<tr>
             <td><strong>${esc(r.eventTitle)}</strong></td>
@@ -2920,7 +2911,6 @@ service cloud.firestore {
           </tr>`).join("")
         : `<tr><td colspan="5" style="color:var(--muted);">No grading sign-ups yet.</td></tr>`;
 
-      // Equipment Catalog
       const eqGrid = document.getElementById("stuEquipmentGrid");
       eqGrid.innerHTML = Object.values(state.equipmentCatalog).map(item => {
         const opts = (item.sizes || []).map(sz => {
@@ -2943,7 +2933,7 @@ service cloud.firestore {
         </div>`;
       }).join("");
 
-      const myOrders = (state.equipmentOrders || []).filter(o => o.studentId === stu.id);
+      const myOrders = (state.equipmentOrders || []).filter(o => o.studentId === stu.id || (stu.uid && o.studentUid === stu.uid));
       document.getElementById("stuEquipmentOrdersBody").innerHTML = myOrders.length
         ? myOrders.map(o => `<tr>
             <td>${esc(o.date)}</td>
@@ -2954,12 +2944,11 @@ service cloud.firestore {
           </tr>`).join("")
         : `<tr><td colspan="5" style="color:var(--muted);">No equipment orders yet.</td></tr>`;
 
-      // Attendance Log & Queries
       document.getElementById("stuAttendanceBody").innerHTML = (stu.attendance || []).length
         ? stu.attendance.map((d, i) => `<tr><td>${stu.attendance.length - i}</td><td>${esc(d)}</td></tr>`).join("")
         : `<tr><td colspan="2" style="color:var(--muted);">No classes attended yet.</td></tr>`;
 
-      const myQueries = (state.attendanceQueries || []).filter(q => q.studentId === stu.id);
+      const myQueries = (state.attendanceQueries || []).filter(q => q.studentId === stu.id || (stu.uid && q.studentUid === stu.uid));
       document.getElementById("stuAttQueriesBody").innerHTML = myQueries.length
         ? myQueries.map(q => `<tr>
             <td>${esc(q.date)}</td>
@@ -2973,14 +2962,12 @@ service cloud.firestore {
     }
 
     function renderCoach() {
-      // Sort students highest belt at top (2nd Dan -> White Belt)
       const sortedStudents = [...state.students].sort((a, b) => {
         const diff = beltRankIndex(a.belt) - beltRankIndex(b.belt);
         if (diff !== 0) return diff;
         return String(a.name || "").localeCompare(String(b.name || ""));
       });
 
-      // 0. COACH OVERVIEW LANDING PAGE
       const newOrders = (state.equipmentOrders || []).filter(o => o.status !== "handed_over");
       const openQueries = (state.attendanceQueries || []).filter(q => q.status === "pending");
       const recentSignups = [...state.students]
@@ -3027,7 +3014,6 @@ service cloud.firestore {
           </div>`).join("")
         : `<p class="sub" style="margin:0;">No students registered yet.</p>`;
 
-      // 1A. ATTENDANCE REGISTER VIEW (BELT-SORTED MOBILE ROWS)
       const attDate = document.getElementById("attDate").value || todayISO();
       const attQuery = (document.getElementById("attSearch").value || "").toLowerCase();
       const filteredAtt = sortedStudents.filter(s =>
@@ -3051,7 +3037,6 @@ service cloud.firestore {
         </div>`;
       }).join("");
 
-      // 1B. PRIOR CLASS MATRIX & 2-MONTH ANALYTICS
       const cutoff60 = new Date();
       cutoff60.setDate(cutoff60.getDate() - 60);
       const cutoffISO = cutoff60.toISOString().slice(0, 10);
@@ -3062,7 +3047,7 @@ service cloud.firestore {
           if (d >= cutoffISO) allDatesSet.add(d);
         });
       });
-      const recentDates = Array.from(allDatesSet).sort().reverse(); // Newest date column first
+      const recentDates = Array.from(allDatesSet).sort().reverse();
 
       const sessionCounts = recentDates.map(d => ({
         date: d,
@@ -3108,7 +3093,6 @@ service cloud.firestore {
         }).join("")}
       </tr>`).join("");
 
-      // Queries table on attendance page
       const allQueries = state.attendanceQueries || [];
       document.getElementById("coachAttQueriesBody").innerHTML = allQueries.length
         ? allQueries.map(q => `<tr>
@@ -3125,7 +3109,6 @@ service cloud.firestore {
           </tr>`).join("")
         : `<tr><td colspan="6" style="color:var(--muted);">No student queries right now.</td></tr>`;
 
-      // 2. ROSTER TAB (WITH STARTED DATE & ROLLING 2-MONTH ATTENDANCE)
       const rSearch = (document.getElementById("rosterSearch").value || "").toLowerCase();
       const rBelt = document.getElementById("rosterBeltFilter").value;
       const rosterList = sortedStudents.filter(s => {
@@ -3140,7 +3123,7 @@ service cloud.firestore {
         return `<tr>
           <td>
             ${studentLinkHTML(s.id, s.name)}<br />
-            <span style="font-size:12px;color:var(--muted);">ID: ${esc(s.id)} • PIN: ${esc(s.pin)}</span>
+            <span style="font-size:12px;color:var(--muted);">ID: ${esc(s.id)}</span>
             <div style="margin-top:6px;">
               <label style="font-size:11px;margin-bottom:2px;">Started Training</label>
               <input type="date" value="${esc(s.startedDate || "")}" style="margin:0;padding:4px 7px;font-size:12px;" onchange="updateStudentStartDate('${esc(s.id)}', this.value)" />
@@ -3176,7 +3159,6 @@ service cloud.firestore {
         </tr>`;
       }).join("");
 
-      // 3. GRADINGS & EQUIPMENT TAB
       document.getElementById("coachGradingEventsList").innerHTML = state.gradingEvents.map(ev => {
         const eventRegs = (state.gradingRegistrations || []).filter(r => r.eventId === ev.id);
         return `<div class="card" style="padding:14px;margin-bottom:12px;">
@@ -3235,7 +3217,6 @@ service cloud.firestore {
           </tr>`).join("")
         : `<tr><td colspan="6" style="color:var(--muted);">No equipment orders logged yet.</td></tr>`;
 
-      // 4 & 5. PAYMENTS & EXPENSES
       const stuSelect = document.getElementById("coachPayStudent");
       const prevSelected = stuSelect.value;
       stuSelect.innerHTML = sortedStudents.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join("");
@@ -3379,19 +3360,9 @@ service cloud.firestore {
             : category === "equipment"
             ? "Your equipment order payment is confirmed! Your coach will bring your gear to class."
             : "Your lesson payment is confirmed and your class credits have been updated.";
-        showCenterModal({
-          badge: "Stripe Payment Confirmed",
-          title: "Payment Complete",
-          message: msg,
-          tone: "success"
-        });
+        showCenterModal({ badge: "Stripe Payment Confirmed", title: "Payment Complete", message: msg, tone: "success" });
       } else if (status === "cancelled") {
-        showCenterModal({
-          badge: "Payment Cancelled",
-          title: "Checkout Cancelled",
-          message: "No money was taken. You can complete your purchase anytime.",
-          tone: "low"
-        });
+        showCenterModal({ badge: "Payment Cancelled", title: "Checkout Cancelled", message: "No money was taken. You can complete your purchase anytime.", tone: "low" });
       }
 
       window.history.replaceState({}, document.title, window.location.pathname);
