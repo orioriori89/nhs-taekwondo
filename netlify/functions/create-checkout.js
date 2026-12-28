@@ -97,7 +97,7 @@ const studentUid = String(body.studentUid || "").trim();
       metadata.packageKey = pkgKey;
       metadata.credits = String(pkg.credits);
     }
-    } else if (category === "grading") {
+     else if (category === "grading") {
       const feePounds = Number(body.feePounds || 14);
       if (!(feePounds > 0)) {
         return {
