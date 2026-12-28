@@ -6,6 +6,7 @@ const admin = require("firebase-admin");
 
 const CLUB_ID = "nhs_taekwondo";
 
+
 function getDb() {
   if (!admin.apps.length) {
     const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
