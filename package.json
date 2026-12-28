@@ -5,6 +5,7 @@
   "description": "NHS Taekwondo Club Manager with Stripe Checkout and webhook handlers",
   "dependencies": {
     "firebase": "^10.14.1",
+    "firebase-admin": "^13.0.0",
     "stripe": "^17.5.0"
   }
 }
