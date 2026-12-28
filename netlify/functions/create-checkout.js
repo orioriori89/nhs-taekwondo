@@ -55,11 +55,7 @@ exports.handler = async (event) => {
 
     let productName = "NHS Taekwondo Club Payment";
     let unitAmountPence = 0;
-    const metadata = {
-      category,
-      studentId,
-      studentName
-    };
+   
 const studentUid = String(body.studentUid || "").trim();
     const metadata = {
       category,
