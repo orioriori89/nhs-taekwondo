@@ -785,6 +785,15 @@
           </div>
         </div>
 
+        <div class="equip-card">
+  <div>
+    <span class="badge badge-info">Save more • 7 Credits</span>
+    <h3 style="margin-top:8px;">7-Class Pack — <span id="pack7PriceLabel">£62</span></h3>
+    <p class="sub" style="margin-bottom:0;">7 session credits for regular training.</p>
+  </div>
+  <button class="btn-primary" style="width:100%;" onclick="buyLessonPackage('pack7')">Pay via Stripe</button>
+</div>
+
         <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
         <h3>My Lesson Payment History</h3>
         <div class="table-wrap">
@@ -1430,6 +1439,10 @@
                 <label for="setPack4Price">4-Class Pack (£)</label>
                 <input id="setPack4Price" type="number" />
               </div>
+              <div>
+  <label for="setPack7Price">7-Class Pack (£)</label>
+  <input id="setPack7Price" type="number" />
+</div>
             </div>
             <button class="btn-primary" onclick="saveClubSettings()">Save Club Settings</button>
             <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -1780,7 +1793,8 @@ service cloud.firestore {
       return {
         settings: {
           singlePrice: 11,
-          pack4Price: 38
+          pack4Price: 38, 
+          pack7Price: 62
         },
         gradingEvents: [
           {
@@ -2662,6 +2676,7 @@ service cloud.firestore {
     function saveClubSettings() {
       state.settings.singlePrice = Number(document.getElementById("setSinglePrice").value || 11);
       state.settings.pack4Price = Number(document.getElementById("setPack4Price").value || 38);
+      state.settings.pack7Price = Number(document.getElementById("setPack7Price").value || 62);
       saveState();
       showCenterModal({ badge: "Saved", title: "Settings Updated", message: "Lesson prices have been saved.", tone: "success" });
     }
@@ -2849,6 +2864,7 @@ service cloud.firestore {
       document.getElementById("stuWelcome").textContent = `Welcome, ${stu.name}`;
       document.getElementById("stuMeta").textContent = `ID: ${stu.id} • Started: ${stu.startedDate || "N/A"} • Last graded: ${stu.beltDate || "N/A"}`;
       document.getElementById("stuBeltBadge").innerHTML = beltBadgeHTML(stu.belt);
+      document.getElementById("pack7PriceLabel").textContent = formatGBP(state.settings.pack7Price || 62);
 
       const owedVal = Number(stu.owed || 0);
       document.body.classList.remove("student-owed-low", "student-owed-high");
@@ -3342,6 +3358,7 @@ service cloud.firestore {
 
       document.getElementById("setSinglePrice").value = state.settings.singlePrice;
       document.getElementById("setPack4Price").value = state.settings.pack4Price;
+      document.getElementById("setPack7Price").value = state.settings.pack7Price || 62;
 
       renderSyllabusViews();
     }
