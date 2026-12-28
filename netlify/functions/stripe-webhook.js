@@ -1,24 +1,23 @@
-// Netlify Function: verifies Stripe webhook signatures and records completed
-// checkout sessions into Firestore (clubs/nhs_taekwondo) so credits, grading
-// registrations, and equipment stock stay in sync across devices.
+// Netlify Function: verifies Stripe webhook signatures and writes completed
+// checkout sessions directly to scoped Firestore subcollections using firebase-admin.
 
 const Stripe = require("stripe");
-const { initializeApp, getApps } = require("firebase/app");
-const { getFirestore, doc, getDoc, setDoc } = require("firebase/firestore");
+const admin = require("firebase-admin");
 
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBcu_bb7JiqbKTz5gx7RZL-2gwS4ykh6g8",
-  authDomain: "nhs-taekwondo.firebaseapp.com",
-  projectId: "nhs-taekwondo",
-  storageBucket: "nhs-taekwondo.firebasestorage.app",
-  messagingSenderId: "970147674958",
-  appId: "1:970147674958:web:34c35c5b8190327a28fc1f",
-  measurementId: "G-GWXGF9FPT7"
-};
+const CLUB_ID = "nhs_taekwondo";
 
 function getDb() {
-  const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
-  return getFirestore(app);
+  if (!admin.apps.length) {
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
+    if (!raw) {
+      throw new Error("FIREBASE_SERVICE_ACCOUNT is not configured in Netlify");
+    }
+    const serviceAccount = JSON.parse(raw);
+    admin.initializeApp({
+      credential: admin.credential.cert(serviceAccount)
+    });
+  }
+  return admin.firestore();
 }
 
 function todayISO() {
@@ -60,59 +59,67 @@ exports.handler = async (event) => {
 
     try {
       const db = getDb();
-      const clubRef = doc(db, "clubs", "nhs_taekwondo");
-      const snap = await getDoc(clubRef);
-
-      let state = {
-        settings: { coachPin: "1234", singlePrice: 11, pack4Price: 38 },
-        gradingEvents: [],
-        gradingRegistrations: [],
-        equipmentCatalog: {},
-        equipmentOrders: [],
-        students: [],
-        payments: [],
-        expenses: [],
-        attendanceQueries: [],
-        processedStripeEvents: []
-      };
-
-      if (snap.exists() && snap.data().payload) {
-        state = { ...state, ...JSON.parse(snap.data().payload) };
-      }
-
-      state.processedStripeEvents = Array.isArray(state.processedStripeEvents)
-        ? state.processedStripeEvents
-        : [];
+      const clubRef = db.collection("clubs").doc(CLUB_ID);
+      const eventRef = clubRef.collection("processedStripeEvents").doc(eventId);
 
       // Idempotency guard: ignore duplicate deliveries of the same Stripe event
-      if (state.processedStripeEvents.includes(eventId)) {
+      const existingEvent = await eventRef.get();
+      if (existingEvent.exists) {
         return { statusCode: 200, body: JSON.stringify({ received: true, duplicate: true }) };
       }
-      state.processedStripeEvents.push(eventId);
 
-      const studentId = String(meta.studentId || "").trim();
       const category = String(meta.category || "").trim();
-      const stu = state.students.find(s => s.id === studentId);
-      const singlePrice = Number(state.settings?.singlePrice || 11);
+      const studentId = String(meta.studentId || "").trim();
+      const studentUid = String(meta.studentUid || "").trim();
+      const studentName = String(meta.studentName || "").trim();
+      const paymentId = `STR-${eventId.slice(-6)}`;
+
+      const clubSnap = await clubRef.get();
+      const clubData = clubSnap.exists ? clubSnap.data() : {};
+      const singlePrice = Number(clubData.settings?.singlePrice || 11);
+
+      const batch = db.batch();
+      batch.set(eventRef, {
+        eventId,
+        type: stripeEvent.type,
+        category,
+        studentUid,
+        processedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
 
       if (category === "lesson") {
         const creditsToAdd = Math.max(0, parseInt(meta.credits || "1", 10));
-        const desc = meta.packageKey === "pack4"
-          ? `4-Class Pack (£${amountPounds})`
-          : `Single Class (£${amountPounds})`;
+        const desc =
+          meta.packageKey === "pack7"
+            ? `7-Class Pack (£${amountPounds})`
+            : meta.packageKey === "pack4"
+              ? `4-Class Pack (£${amountPounds})`
+              : `Single Class (£${amountPounds})`;
 
-        if (stu) {
-          let rem = creditsToAdd;
-          while (rem > 0 && Number(stu.owed || 0) >= singlePrice) {
-            stu.owed = Number(stu.owed || 0) - singlePrice;
-            rem -= 1;
+        if (studentUid) {
+          const stuRef = clubRef.collection("students").doc(studentUid);
+          const stuSnap = await stuRef.get();
+          if (stuSnap.exists) {
+            const stu = stuSnap.data();
+            let owed = Number(stu.owed || 0);
+            let credits = Number(stu.credits || 0);
+            let rem = creditsToAdd;
+
+            while (rem > 0 && owed >= singlePrice) {
+              owed -= singlePrice;
+              rem -= 1;
+            }
+            credits += rem;
+
+            batch.set(stuRef, { owed, credits }, { merge: true });
           }
-          stu.credits = Number(stu.credits || 0) + rem;
         }
 
-        state.payments.unshift({
-          id: `STR-${eventId.slice(-6)}`,
+        const payRef = clubRef.collection("payments").doc(paymentId);
+        batch.set(payRef, {
+          id: paymentId,
           studentId,
+          studentUid,
           category: "lesson",
           description: desc,
           amount: amountPounds,
@@ -123,18 +130,21 @@ exports.handler = async (event) => {
           status: "verified"
         });
       } else if (category === "grading") {
-        const regId = meta.registrationId || `GREG-${eventId.slice(-5)}`;
-        const existingReg = state.gradingRegistrations.find(r => r.id === regId);
-        if (existingReg) {
-          existingReg.status = "paid_verified";
+        const regId = String(meta.registrationId || `GREG-${eventId.slice(-5)}`).trim();
+        const regRef = clubRef.collection("gradingRegistrations").doc(regId);
+        const regSnap = await regRef.get();
+
+        if (regSnap.exists) {
+          batch.set(regRef, { status: "paid_verified", studentUid }, { merge: true });
         } else {
-          state.gradingRegistrations.unshift({
+          batch.set(regRef, {
             id: regId,
             eventId: meta.eventId || "",
             eventTitle: meta.eventTitle || "Club Belt Grading",
             studentId,
-            studentName: meta.studentName || (stu ? stu.name : studentId),
-            currentBelt: meta.currentBelt || (stu ? stu.belt : "White"),
+            studentUid,
+            studentName: studentName || studentId,
+            currentBelt: meta.currentBelt || "White",
             targetBelt: meta.targetBelt || "Belt Grading",
             requests: "",
             photoConsent: meta.photoConsent || "Consent to share, ask permission first",
@@ -144,9 +154,11 @@ exports.handler = async (event) => {
           });
         }
 
-        state.payments.unshift({
-          id: `STR-${eventId.slice(-6)}`,
+        const payRef = clubRef.collection("payments").doc(paymentId);
+        batch.set(payRef, {
+          id: paymentId,
           studentId,
+          studentUid,
           category: "grading",
           description: `${meta.eventTitle || "Grading"} (${meta.targetBelt || ""})`,
           amount: amountPounds,
@@ -157,22 +169,35 @@ exports.handler = async (event) => {
           status: "verified"
         });
       } else if (category === "equipment") {
-        const itemId = meta.itemId || "";
-        const size = meta.size || "";
+        const itemId = String(meta.itemId || "").trim();
+        const size = String(meta.size || "").trim();
         const qty = Math.max(1, parseInt(meta.quantity || "1", 10));
-        const itemName = meta.itemName || itemId;
+        const itemName = String(meta.itemName || itemId).trim();
+        const orderId = `ORD-${eventId.slice(-5)}`;
 
-        if (state.equipmentCatalog?.[itemId]?.stockBySize?.[size] !== undefined) {
-          state.equipmentCatalog[itemId].stockBySize[size] = Math.max(
-            0,
-            Number(state.equipmentCatalog[itemId].stockBySize[size]) - qty
-          );
+        if (itemId && size) {
+          const itemRef = clubRef.collection("equipmentCatalog").doc(itemId);
+          const itemSnap = await itemRef.get();
+          if (itemSnap.exists) {
+            const currentStock = Number(itemSnap.data()?.stockBySize?.[size] ?? 0);
+            batch.set(
+              itemRef,
+              {
+                stockBySize: {
+                  [size]: Math.max(0, currentStock - qty)
+                }
+              },
+              { merge: true }
+            );
+          }
         }
 
-        state.equipmentOrders.unshift({
-          id: `ORD-${eventId.slice(-5)}`,
+        const orderRef = clubRef.collection("equipmentOrders").doc(orderId);
+        batch.set(orderRef, {
+          id: orderId,
           studentId,
-          studentName: meta.studentName || (stu ? stu.name : studentId),
+          studentUid,
+          studentName: studentName || studentId,
           itemId,
           itemName,
           size,
@@ -181,9 +206,11 @@ exports.handler = async (event) => {
           date: todayISO()
         });
 
-        state.payments.unshift({
-          id: `STR-${eventId.slice(-6)}`,
+        const payRef = clubRef.collection("payments").doc(paymentId);
+        batch.set(payRef, {
+          id: paymentId,
           studentId,
+          studentUid,
           category: "equipment",
           description: `${itemName} (Size ${size})`,
           amount: amountPounds,
@@ -195,11 +222,7 @@ exports.handler = async (event) => {
         });
       }
 
-      await setDoc(
-        clubRef,
-        { payload: JSON.stringify(state), updatedAt: Date.now() },
-        { merge: true }
-      );
+      await batch.commit();
     } catch (err) {
       console.error("Failed updating Firestore from webhook:", err);
       return { statusCode: 500, body: "Failed updating club state" };
