@@ -13,17 +13,15 @@ function getDb() {
       throw new Error("FIREBASE_SERVICE_ACCOUNT is not configured in Netlify");
     }
     const serviceAccount = JSON.parse(raw);
+    if (typeof serviceAccount.private_key === "string") {
+      serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, "\n");
+    }
     admin.initializeApp({
       credential: admin.credential.cert(serviceAccount)
     });
   }
   return admin.firestore();
 }
-
-function todayISO() {
-  return new Date().toISOString().slice(0, 10);
-}
-
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method not allowed" };
@@ -223,9 +221,12 @@ exports.handler = async (event) => {
       }
 
       await batch.commit();
-    } catch (err) {
+  } catch (err) {
       console.error("Failed updating Firestore from webhook:", err);
-      return { statusCode: 500, body: "Failed updating club state" };
+      return {
+        statusCode: 500,
+        body: `Failed updating club state: ${err.message}`
+      };
     }
   }
 
