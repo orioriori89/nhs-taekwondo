@@ -2065,16 +2065,15 @@ service cloud.firestore {
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
     }
 
-    function generateUniqueStudentId() {
-      const used = new Set(state.students.map(s => String(s.id || "").toUpperCase()));
-      let num = state.students.length + 1;
-      let candidate = "";
-      do {
-        candidate = "TKD" + String(num).padStart(2, "0");
-        num += 1;
-      } while (used.has(candidate));
-      return candidate;
-    }
+  function generateUniqueStudentId() {
+  const used = new Set(state.students.map(s => String(s.id || "").toUpperCase()));
+  let candidate = "";
+  do {
+    const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+    candidate = "TKD-" + suffix;
+  } while (used.has(candidate));
+  return candidate;
+}
 
     async function studentLogin() {
       const email = document.getElementById("loginEmail").value.trim();
