@@ -23,6 +23,9 @@ function getDb() {
   }
   return admin.firestore();
 }
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") {
     return { statusCode: 405, body: "Method not allowed" };
