@@ -60,17 +60,47 @@ exports.handler = async (event) => {
       studentId,
       studentName
     };
+const studentUid = String(body.studentUid || "").trim();
+    const metadata = {
+      category,
+      studentId,
+      studentUid,
+      studentName
+    };
+   if (category === "lesson") {
+      const LESSON_PACKS = {
+        single: {
+          pounds: 11,
+          credits: 1,
+          name: "NHS Taekwondo — Single Lesson Credit (1 Credit)"
+        },
+        pack4: {
+          pounds: 38,
+          credits: 4,
+          name: "NHS Taekwondo — 4-Class Lesson Pack (4 Credits)"
+        },
+        pack7: {
+          pounds: 62, // update this number if you want a different 7-class price
+          credits: 7,
+          name: "NHS Taekwondo — 7-Class Lesson Pack (7 Credits)"
+        }
+      };
 
-    if (category === "lesson") {
-      const isPack = body.packageKey === "pack4";
-      const pounds = isPack ? 38 : 11;
-      const credits = isPack ? 4 : 1;
-      productName = isPack
-        ? "NHS Taekwondo — 4-Class Lesson Pack (4 Credits)"
-        : "NHS Taekwondo — Single Lesson Credit (1 Credit)";
-      unitAmountPence = Math.round(pounds * 100);
-      metadata.packageKey = isPack ? "pack4" : "single";
-      metadata.credits = String(credits);
+      const pkgKey = String(body.packageKey || "single").trim();
+      const pkg = LESSON_PACKS[pkgKey];
+      if (!pkg) {
+        return {
+          statusCode: 400,
+          headers: CORS_HEADERS,
+          body: JSON.stringify({ error: "Invalid lesson package" })
+        };
+      }
+
+      productName = pkg.name;
+      unitAmountPence = Math.round(pkg.pounds * 100);
+      metadata.packageKey = pkgKey;
+      metadata.credits = String(pkg.credits);
+    }
     } else if (category === "grading") {
       const feePounds = Number(body.feePounds || 14);
       if (!(feePounds > 0)) {
